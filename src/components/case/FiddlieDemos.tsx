@@ -20,10 +20,18 @@ function snapHome(els: Iterable<HTMLElement>) {
  * Drag a node (pointer or touch) or focus it and use the arrow keys to reorder. Statuses belong
  * to the slot (1 complete, 2 in progress, 3 upcoming), so only the names move and the timeline
  * can't have a gap. Horizontal from 640px, vertical below. One level of undo.
- * `tone="light"` is the home page's Fiddlie-styled version (pink and blue rings on white).
+ * `tone="light"` is a Fiddlie-styled card (pink and blue rings on white); `tone="embedded"` is the same
+ * without a box of its own, for placing inside a screenshot of the real app.
  */
-export function ReorderDemo({ tone = "dark", className = "" }: { tone?: "dark" | "light"; className?: string }) {
-  const light = tone === "light";
+export function ReorderDemo({
+  tone = "dark",
+  className = "",
+}: {
+  tone?: "dark" | "light" | "embedded";
+  className?: string;
+}) {
+  const light = tone !== "dark";
+  const embedded = tone === "embedded";
   const hintId = useId();
   const D = fiddlieDemos.reorder;
   const [order, setOrder] = useState<string[]>(D.milestones);
@@ -157,11 +165,15 @@ export function ReorderDemo({ tone = "dark", className = "" }: { tone?: "dark" |
   return (
     <div
       className={`${
-        light ? "rounded-[18px] border border-hair bg-white p-4 shadow-[0_30px_56px_-26px_rgb(80_30_50/0.5)] sm:px-6" : "mt-6 rounded-[16px] border border-line-dark bg-[#161618]"
-      } p-4 sm:p-5 ${className}`}
+        embedded
+          ? "bg-white px-[4%] pt-1 pb-5"
+          : light
+            ? "rounded-[18px] border border-hair bg-white p-4 shadow-[0_30px_56px_-26px_rgb(80_30_50/0.5)] sm:p-5 sm:px-6"
+            : "mt-6 rounded-[16px] border border-line-dark bg-[#161618] p-4 sm:p-5"
+      } ${className}`}
     >
-      <div className="flex items-center justify-between gap-3">
-        <p className={`font-mono text-[11px] tracking-[0.14em] ${light ? "text-[#A63E66]" : "text-muted-dark"}`}>{D.eyebrow}</p>
+      <div className={`flex items-center gap-3 ${embedded ? "justify-end" : "justify-between"}`}>
+        <p className={`font-mono text-[11px] tracking-[0.14em] ${embedded ? "sr-only" : light ? "text-[#A63E66]" : "text-muted-dark"}`}>{D.eyebrow}</p>
         <button
           type="button"
           onClick={undo}
@@ -174,7 +186,7 @@ export function ReorderDemo({ tone = "dark", className = "" }: { tone?: "dark" |
         </button>
       </div>
 
-      <div className="relative mt-7 sm:mt-9">
+      <div className={`relative ${embedded ? "mt-4 sm:mt-2" : "mt-7 sm:mt-9"}`}>
         {/* Track: muted behind all three nodes, lilac from node 1 to node 2 (progress so far).
             Horizontal from 640px (node centres at 1/6, 1/2, 5/6), vertical below. */}
         <div aria-hidden="true" className={`absolute top-[22px] bottom-[22px] left-[20px] w-1 rounded-full ${light ? "bg-[#E9E6EC]" : "bg-[#2C2B2A]"} sm:top-[20px] sm:right-[16.67%] sm:bottom-auto sm:left-[16.67%] sm:h-1 sm:w-auto`} />
@@ -237,7 +249,17 @@ export function ReorderDemo({ tone = "dark", className = "" }: { tone?: "dark" |
         </ol>
       </div>
 
-      <p className={light ? "mt-5 border-t border-hair pt-3 text-sm text-fg-2" : "mt-6 font-mono text-xs text-muted-dark"}>{D.caption}</p>
+      <p
+        className={
+          embedded
+            ? "mt-5 text-center text-[13px] text-fg-2"
+            : light
+              ? "mt-5 border-t border-hair pt-3 text-sm text-fg-2"
+              : "mt-6 font-mono text-xs text-muted-dark"
+        }
+      >
+        {D.caption}
+      </p>
       <p id={hintId} className="sr-only">
         {D.hint}
       </p>

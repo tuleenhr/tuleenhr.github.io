@@ -53,7 +53,7 @@ export function FitFigure({
     <div>
       <div
         ref={frameRef}
-        className="relative overflow-hidden rounded-[22px] bg-[#f2ede7] [container-type:inline-size]"
+        className="relative overflow-hidden rounded-[16px] bg-[#f2ede7] [container-type:inline-size]"
         style={{ aspectRatio: `${IW} / ${IH}` }}
       >
         <Image

@@ -431,6 +431,19 @@ export const work = {
     shortStack: ["Next.js", "Supabase", "TypeScript"],
     story: { label: "Open the case study", href: "/fiddlie" },
     screen: { label: "Fiddlie · client view of a project's progress", image: images.fiddlieProgress },
+    /** The same real screen, cut around its stage timeline so the live demo can sit where the timeline is. */
+    screenHead: {
+      src: "/fiddlie/fiddlie-progress-head.jpg",
+      alt: "Fiddlie client view: the project's progress page, with the Product design workstream in progress",
+      width: 1100,
+      height: 118,
+    },
+    screenDetail: {
+      src: "/fiddlie/fiddlie-progress-detail.jpg",
+      alt: "The Design review milestone open below the timeline, with its latest update, feedback request, linked files and deliverables",
+      width: 1100,
+      height: 339,
+    },
   },
   respawn: {
     title: "Respawn",
@@ -520,8 +533,7 @@ export const path = {
       dates: "2026 – 2027",
       title: "Exchange year",
       place: "UC San Diego",
-      // TODO(Tuleen): confirm this photo is California.
-      photo: { src: "/photos/california.jpg", alt: "Painted palm trunks beside a beach at dusk, in California", caption: "California" },
+      photo: { src: "/photos/california.jpg", alt: "Painted palm trunks beside a beach at dusk" },
     },
   ],
 };

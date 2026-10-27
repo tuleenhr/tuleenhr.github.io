@@ -20,12 +20,12 @@ export function Editorial() {
 
   return (
     <div className="theme-light px-5 sm:px-8 xl:px-12">
-      <div className="mx-auto mt-10 grid max-w-[1344px] gap-7 lg:mt-12 lg:grid-cols-12 lg:items-start">
-        <div className="grid gap-7 lg:col-span-8">
+      <div className="mx-auto mt-8 grid max-w-[1344px] gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="grid gap-8 lg:col-span-8">
           <Reveal>
             <Fiddlie />
           </Reveal>
-          <div className="grid gap-7 md:grid-cols-2">
+          <div className="grid gap-8 md:grid-cols-2">
             <Reveal>
               <Respawn project={respawn} />
             </Reveal>
@@ -34,7 +34,7 @@ export function Editorial() {
             </Reveal>
           </div>
         </div>
-        <div className="grid gap-7 lg:col-span-4 lg:pt-8">
+        <div className="grid gap-8 lg:col-span-4 lg:pt-8">
           <Reveal>
             <About />
           </Reveal>
@@ -52,46 +52,44 @@ export function Editorial() {
 function Fiddlie() {
   const f = work.fiddlie;
   return (
-    <article id={f.id} aria-labelledby="fiddlie-title" className="grid gap-8 rounded-[32px] bg-[#f6e3e8] p-5 sm:p-7 xl:grid-cols-12 xl:gap-6">
-      {/* One large, real Fiddlie screen with the real reorder demo docked to it as the studio's lane */}
-      <div className="xl:col-span-7">
-        <figure className="overflow-hidden rounded-[14px] bg-white shadow-[0_30px_60px_-32px_rgb(80_30_50/0.5)]">
-          <figcaption className="flex h-8 items-center gap-1.5 border-b border-hair bg-[#f6f5f8] px-3 text-[12.5px] text-fg-2">
-            <span aria-hidden="true" className="flex gap-1.5">
-              <span className="size-2 rounded-full bg-fg/15" />
-              <span className="size-2 rounded-full bg-fg/15" />
-              <span className="size-2 rounded-full bg-fg/15" />
-            </span>
-            <span className="ml-2 truncate">{f.screen.label}</span>
-          </figcaption>
-          <Image
-            src={f.screen.image.src}
-            alt={f.screen.image.alt}
-            width={f.screen.image.width}
-            height={f.screen.image.height}
-            sizes="(min-width: 1280px) 520px, (min-width: 1024px) 760px, 92vw"
-            className="h-auto w-full"
-          />
-        </figure>
-        <ReorderDemo tone="light" className="relative z-10 mx-2 -mt-10 sm:mx-5 sm:-mt-16" />
-      </div>
-
-      <div className="px-1 xl:col-span-5 xl:pt-2">
-        <h3 id="fiddlie-title" className="text-[clamp(2.6rem,4.5vw,3.25rem)] leading-none font-bold tracking-[-0.055em]">
-          {f.title}
-        </h3>
-        <p className="mt-3 text-[15px] font-medium text-[#8e3557]">
-          {f.status} · {f.role} · {f.duration}
-        </p>
-        <p className="mt-5 text-[1.35rem] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">{f.tagline}</p>
-        <p className="mt-3 leading-relaxed text-[#574a50]">{f.summary}</p>
-        <p className="mt-4 font-mono text-[12.5px] text-[#574a50]">{f.shortStack.join(" · ")}</p>
-        <div className="mt-7">
-          <ButtonLink href={f.story.href} variant="primary">
-            {f.story.label} <ArrowRight className="size-4" aria-hidden="true" />
-          </ButtonLink>
+    <article id={f.id} aria-labelledby="fiddlie-title" className="rounded-[24px] bg-[#f6e3e8] p-6 sm:p-8">
+      {/* Copy first, in two columns: the name and promise, then the summary and the way in. */}
+      <div className="grid gap-6 md:grid-cols-12 md:gap-8">
+        <div className="md:col-span-6">
+          <h3 id="fiddlie-title" className="text-[clamp(2.6rem,4.5vw,3.25rem)] leading-none font-bold tracking-[-0.055em]">
+            {f.title}
+          </h3>
+          <p className="mt-3 text-[15px] font-medium text-[#8e3557]">
+            {f.status} · {f.role} · {f.duration}
+          </p>
+          <p className="mt-6 max-w-[24rem] text-[1.35rem] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">{f.tagline}</p>
+        </div>
+        <div className="md:col-span-6">
+          <p className="leading-relaxed text-[#574a50]">{f.summary}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <ButtonLink href={f.story.href} variant="primary">
+              {f.story.label} <ArrowRight className="size-4" aria-hidden="true" />
+            </ButtonLink>
+            <p className="font-mono text-[12.5px] text-[#574a50]">{f.shortStack.join(" · ")}</p>
+          </div>
         </div>
       </div>
+
+      {/* One product window: the real screen's header, the live reorder demo exactly where the real
+          stage timeline sits, then the real milestone detail below it. */}
+      <figure className="mt-8 overflow-hidden rounded-[12px] bg-white shadow-[0_30px_60px_-36px_rgb(80_30_50/0.45)] ring-1 ring-[#e9d3da]">
+        <figcaption className="flex h-9 items-center gap-1.5 border-b border-hair bg-[#f6f5f8] px-4 text-[12.5px] text-fg-2">
+          <span aria-hidden="true" className="flex gap-1.5">
+            <span className="size-2.5 rounded-full bg-fg/15" />
+            <span className="size-2.5 rounded-full bg-fg/15" />
+            <span className="size-2.5 rounded-full bg-fg/15" />
+          </span>
+          <span className="ml-3 truncate">{f.screen.label}</span>
+        </figcaption>
+        <Image src={f.screenHead.src} alt={f.screenHead.alt} width={f.screenHead.width} height={f.screenHead.height} sizes="(min-width: 1024px) 820px, 92vw" className="h-auto w-full" />
+        <ReorderDemo tone="embedded" />
+        <Image src={f.screenDetail.src} alt={f.screenDetail.alt} width={f.screenDetail.width} height={f.screenDetail.height} sizes="(min-width: 1024px) 820px, 92vw" className="h-auto w-full" />
+      </figure>
     </article>
   );
 }
@@ -221,9 +219,6 @@ function Journey() {
               {"photo" in r && r.photo && (
                 <figure className="relative w-[72px] shrink-0">
                   <Image src={r.photo.src} alt={r.photo.alt} width={480} height={640} sizes="72px" className="aspect-square h-auto w-full rounded-[12px] object-cover" />
-                  {"caption" in r.photo && r.photo.caption && (
-                    <figcaption className="mt-1 text-center text-[12px] text-fg-2">{r.photo.caption}</figcaption>
-                  )}
                 </figure>
               )}
             </div>
