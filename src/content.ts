@@ -487,7 +487,7 @@ export const personal = {
   photobooth: {
     image: { src: "/photos/photobooth.jpg", alt: "A hand holding two black-and-white photobooth strips", width: 360, height: 638 },
     title: "Photobooth with friends",
-    open: "Open the gallery",
+    open: "Open gallery",
   },
   gallery: {
     title: "A few more photos",
@@ -504,13 +504,13 @@ export const personal = {
       { src: "/photos/gallery/elephant.jpg", alt: "An elephant up close", caption: "Elephant", width: 666, height: 1182 },
     ],
   },
-  clocksLabel: "Local times in San Diego, London and Riyadh",
-  nowLabel: "Now:",
-  /** One confirmed line per city, shown when that clock is selected. */
+  clocksLabel: "San Diego, London and Riyadh, with their local times. Choose a city to see what it means to me.",
+  currentLabel: "now",
+  /** West to east along the route. One confirmed line per city, shown when it's selected. */
   cities: [
-    { name: "San Diego", timeZone: "America/Los_Angeles", detail: "UC San Diego, exchange year 2026 – 27" },
-    { name: "London", timeZone: "Europe/London", detail: "King's College London, since 2023" },
-    { name: "Riyadh", timeZone: "Asia/Riyadh", detail: "Consulting internship, Aug 2023" },
+    { name: "San Diego", timeZone: "America/Los_Angeles", detail: "UC San Diego, exchange year 2026 – 27", current: true },
+    { name: "London", timeZone: "Europe/London", detail: "King's College London, since 2023", current: false },
+    { name: "Riyadh", timeZone: "Asia/Riyadh", detail: "Consulting internship, Aug 2023", current: false },
   ],
   languages: "English and Arabic · learning Mandarin and French",
 };

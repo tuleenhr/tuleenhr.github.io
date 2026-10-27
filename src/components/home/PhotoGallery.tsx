@@ -9,9 +9,9 @@ const G = personal.gallery;
 const P = personal.photobooth;
 
 /**
- * The photobooth strip opens a small gallery in a native <dialog> (focus is trapped and Escape
- * closes it for free). Arrow keys and the buttons move between photos; closing returns focus
- * to the strip.
+ * The photobooth strip opens the gallery in a native <dialog> (focus is trapped and Escape closes it).
+ * The dialog sizes itself to the photo, so portrait photos don't float in empty margins.
+ * Arrow keys, the buttons or the thumbnails move between photos; closing returns focus to the strip.
  */
 export function PhotoGallery() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -39,21 +39,17 @@ export function PhotoGallery() {
 
   return (
     <>
-      <button
-        ref={trigger}
-        type="button"
-        onClick={open}
-        aria-haspopup="dialog"
-        className="group mt-5 flex cursor-zoom-in items-center gap-4 rounded-[14px] text-left"
-      >
-        <span className="w-[58px] shrink-0 -rotate-6 bg-white p-1.5 shadow-[0_14px_26px_-14px_rgb(43_40_48/0.55)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:-rotate-3 motion-reduce:transition-none">
-          <Image src={P.image.src} alt={P.image.alt} width={P.image.width} height={P.image.height} sizes="58px" className="h-auto w-full" />
-        </span>
-        <span>
-          <span className="block text-[15px] font-semibold">{P.title}</span>
-          <span className="mt-0.5 block text-[14px] font-semibold text-accent-deep underline decoration-accent decoration-[1.5px] underline-offset-4">
-            {P.open} ({n})
-          </span>
+      <button ref={trigger} type="button" onClick={open} aria-haspopup="dialog" className="group relative block cursor-zoom-in rounded-[16px] text-left">
+        <Image
+          src={P.image.src}
+          alt={P.image.alt}
+          width={P.image.width}
+          height={P.image.height}
+          sizes="(min-width: 1280px) 150px, (min-width: 768px) 20vw, 38vw"
+          className="h-auto w-full rounded-[16px] transition-[filter] duration-200 group-hover:brightness-[1.04]"
+        />
+        <span className="absolute inset-x-2 bottom-2 rounded-full bg-white/92 px-2 py-1.5 text-center text-[12.5px] leading-tight font-semibold whitespace-nowrap text-fg shadow-sm backdrop-blur">
+          {P.open} ({n})
         </span>
       </button>
 
@@ -63,36 +59,58 @@ export function PhotoGallery() {
         onKeyDown={onKey}
         onClose={() => trigger.current?.focus()}
         onClick={(e) => e.target === dialog.current && close()}
-        className="gallery-dialog m-auto w-[min(92vw,720px)] rounded-[28px] bg-page p-0 text-fg backdrop:bg-[#1e1b22]/60"
+        className="gallery-dialog m-auto max-w-[92vw] overflow-visible rounded-[20px] bg-page p-3 text-fg backdrop:bg-[#1e1b22]/70 sm:p-4"
       >
-        <div className="p-5 sm:p-7">
-          <div className="flex items-center justify-between gap-4">
-            <h2 id="gallery-title" className="text-2xl font-bold tracking-[-0.03em]">
-              {G.title}
-            </h2>
-            <button type="button" onClick={close} aria-label={G.close} className="flex size-11 items-center justify-center rounded-full border border-hair bg-white">
-              <X className="size-5" aria-hidden="true" />
-            </button>
-          </div>
-          <figure className="mt-4">
-            <div className="relative flex h-[min(62vh,560px)] items-center justify-center overflow-hidden rounded-[18px] bg-[#efece8]">
-              <Image key={photo.src} src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 768px) 680px, 90vw" className="h-full w-auto object-contain" />
-            </div>
-            <figcaption className="mt-3 flex items-center justify-between gap-3">
-              <span className="text-[15px]">
-                <b>{photo.caption}</b> <span className="text-fg-2">· {i + 1} of {n}</span>
-              </span>
-              <span className="flex gap-2">
-                <button type="button" onClick={() => go(-1)} aria-label={G.prev} className="flex size-11 items-center justify-center rounded-full border border-hair bg-white">
-                  <ChevronLeft className="size-5" aria-hidden="true" />
-                </button>
-                <button type="button" onClick={() => go(1)} aria-label={G.next} className="flex size-11 items-center justify-center rounded-full border border-hair bg-white">
-                  <ChevronRight className="size-5" aria-hidden="true" />
-                </button>
-              </span>
-            </figcaption>
-          </figure>
+        <h2 id="gallery-title" className="sr-only">
+          {G.title}
+        </h2>
+        <div className="relative">
+          <Image
+            key={photo.src}
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            sizes="(min-width: 768px) 520px, 88vw"
+            className="block h-[min(70vh,640px)] w-auto max-w-full rounded-[12px] object-contain"
+          />
+          <button
+            type="button"
+            onClick={close}
+            aria-label={G.close}
+            className="absolute top-3 right-3 flex size-11 items-center justify-center rounded-full bg-white/90 shadow-sm backdrop-blur"
+          >
+            <X className="size-5" aria-hidden="true" />
+          </button>
         </div>
+        <div className="mt-3 flex items-center justify-between gap-4 px-1">
+          <p className="text-[15px]">
+            <span className="font-semibold">{photo.caption}</span> <span className="text-fg-2">· {i + 1} of {n}</span>
+          </p>
+          <span className="flex gap-2">
+            <button type="button" onClick={() => go(-1)} aria-label={G.prev} className="flex size-11 items-center justify-center rounded-full border border-hair bg-white">
+              <ChevronLeft className="size-5" aria-hidden="true" />
+            </button>
+            <button type="button" onClick={() => go(1)} aria-label={G.next} className="flex size-11 items-center justify-center rounded-full border border-hair bg-white">
+              <ChevronRight className="size-5" aria-hidden="true" />
+            </button>
+          </span>
+        </div>
+        <ul className="mt-3 flex gap-2 px-1" aria-label={G.title}>
+          {G.photos.map((p, j) => (
+            <li key={p.src}>
+              <button
+                type="button"
+                onClick={() => setI(j)}
+                aria-current={j === i}
+                aria-label={`${p.caption}, ${j + 1} of ${n}`}
+                className={`block size-11 overflow-hidden rounded-[8px] transition-opacity ${j === i ? "opacity-100 ring-2 ring-accent-deep ring-offset-2 ring-offset-page" : "opacity-55 hover:opacity-90"}`}
+              >
+                <Image src={p.src} alt="" width={p.width} height={p.height} sizes="44px" className="size-full object-cover" />
+              </button>
+            </li>
+          ))}
+        </ul>
       </dialog>
     </>
   );

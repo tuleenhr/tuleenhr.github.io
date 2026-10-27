@@ -4,14 +4,15 @@ import { path, personal, projects, work, type Project } from "@/content";
 import { ButtonLink } from "../ButtonLink";
 import { ReorderDemo } from "../case/FiddlieDemos";
 import { GitHubIcon, Reveal } from "../ui";
-import { CityClocks } from "./CityClocks";
+import { CityRoute } from "./CityRoute";
 import { PhotoGallery } from "./PhotoGallery";
 import { RespawnDemo, SidekickBrief } from "./ProjectDemos";
 
 /**
- * The editorial grid under KBT. On a 12-column grid from 1024px:
+ * The editorial grid under KBT. On a 12-column grid from 1280px:
  * left 8 — Fiddlie, then Respawn and Sidekick side by side; right 4 — About, then Journey.
- * Below 1024px everything stacks in reading order.
+ * From 768px to 1280px the projects run full width and About and Journey sit side by side under them;
+ * below 768px everything stacks in reading order.
  */
 export function Editorial() {
   const grid: Project[] = projects.grid;
@@ -20,8 +21,8 @@ export function Editorial() {
 
   return (
     <div className="theme-light px-5 sm:px-8 xl:px-12">
-      <div className="mx-auto mt-8 grid max-w-[1344px] gap-8 lg:grid-cols-12 lg:items-start">
-        <div className="grid gap-8 lg:col-span-8">
+      <div className="mx-auto mt-8 grid max-w-[1344px] gap-8 xl:grid-cols-12 xl:items-start">
+        <div className="grid gap-8 xl:col-span-8">
           <Reveal>
             <Fiddlie />
           </Reveal>
@@ -34,7 +35,7 @@ export function Editorial() {
             </Reveal>
           </div>
         </div>
-        <div className="grid gap-8 lg:col-span-4 lg:pt-8">
+        <div className="grid items-start gap-8 md:grid-cols-2 xl:col-span-4 xl:grid-cols-1">
           <Reveal>
             <About />
           </Reveal>
@@ -158,74 +159,111 @@ function Sidekick({ project: p }: { project: Project }) {
 
 /* ---------------- About & Journey ---------------- */
 
+function SectionTitle({ id, number, children }: { id: string; number: string; children: string }) {
+  return (
+    <h2 id={id} className="flex items-baseline gap-3 text-[1.85rem] leading-none font-bold tracking-[-0.035em] whitespace-nowrap sm:text-[2rem]">
+      <span className="font-mono text-[13px] font-normal tracking-normal text-fg-2">{number}</span>
+      {children}
+    </h2>
+  );
+}
+
 function About() {
   const a = personal;
   return (
-    <section id="about" aria-labelledby="about-title" className="relative rounded-[30px] bg-[#f3eee8] p-6 sm:p-7">
-      {/* The portrait breaks over the card's top edge. */}
-      <div className="absolute -top-10 right-5 w-[44%] max-w-[200px] rotate-[4deg] bg-white p-2 pb-6 shadow-[0_26px_48px_-24px_rgb(43_40_48/0.5)]">
+    <section id="about" aria-labelledby="about-title" className="rounded-[24px] bg-[#f3eee8] p-6 sm:p-8">
+      <SectionTitle id="about-title" number={a.number}>
+        {a.heading}
+      </SectionTitle>
+
+      {/* Two photos as one pair of equal height: the portrait (4:5) and the whole photobooth strip,
+          which opens the gallery. Column widths follow the two aspect ratios, so neither is cropped oddly. */}
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)_minmax(0,0.705fr)] gap-4">
         <Image
           src={a.portrait.src}
           alt={a.portrait.alt}
           width={a.portrait.width}
           height={a.portrait.height}
-          sizes="200px"
-          className="aspect-[4/5] h-auto w-full object-cover object-[45%_30%]"
+          sizes="(min-width: 1280px) 220px, (min-width: 768px) 28vw, 52vw"
+          className="aspect-[4/5] h-auto w-full rounded-[16px] object-cover object-[45%_25%]"
         />
+        <PhotoGallery />
       </div>
-      <div className="min-h-[150px] w-[52%] sm:min-h-[180px]">
-        <h2 id="about-title" className="flex items-baseline gap-3 text-[1.75rem] leading-none font-bold tracking-[-0.035em] whitespace-nowrap sm:text-[2rem]">
-          <span className="font-mono text-[13px] font-normal tracking-normal text-fg-2">{a.number}</span>
-          {a.heading}
-        </h2>
-        <p className="mt-6 text-[1.4rem] leading-[1.15] font-bold tracking-[-0.02em]">{a.hello}</p>
+      <p className="mt-6 text-[1.45rem] leading-[1.15] font-bold tracking-[-0.02em]">{a.hello}</p>
+      <p className="mt-3 text-[15.5px] leading-[1.65] text-fg-2">{a.body}</p>
+
+      <div className="mt-7 border-t border-[#e4dcd2] pt-6">
+        <p className="font-hand text-[1.6rem] leading-none font-semibold text-accent-deep">{a.note}</p>
+        <div className="mt-4">
+          <CityRoute />
+        </div>
+        <p className="mt-4 text-[13.5px] text-fg-2">{a.languages}</p>
       </div>
-      <p className="mt-4 text-[15.5px] leading-[1.65] text-fg-2">{a.body}</p>
-      <PhotoGallery />
-      <CityClocks />
-      <p className="mt-3 text-[13.5px] text-fg-2">{a.languages}</p>
-      <p className="font-hand mt-3 text-2xl leading-none font-semibold text-accent-deep" style={{ transform: "rotate(-2deg)" }}>
-        {a.note}
-      </p>
     </section>
   );
 }
 
-function Journey() {
+// The connector between two journey markers: a dashed line that bends gently, like the route in About.
+// It stretches to each row's height; the stroke keeps its width (non-scaling-stroke).
+function Connector({ flip }: { flip: boolean }) {
   return (
-    <section id="journey" aria-labelledby="journey-title" className="rounded-[30px] bg-[#f1eff5] p-6 sm:p-7">
-      <h2 id="journey-title" className="flex items-baseline gap-3 text-[2rem] leading-none font-bold tracking-[-0.035em]">
-        <span className="font-mono text-[13px] font-normal tracking-normal text-fg-2">{path.number}</span>
+    <span aria-hidden="true" className="absolute top-[17px] -bottom-[17px] left-0 w-7">
+    <svg viewBox="0 0 28 100" preserveAspectRatio="none" className="block h-full w-full overflow-visible">
+      <path
+        d={flip ? "M14 0 C 26 30, 26 70, 14 100" : "M14 0 C 2 30, 2 70, 14 100"}
+        fill="none"
+        stroke="#a594ee"
+        strokeWidth="1.5"
+        strokeDasharray="4 5"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+    </span>
+  );
+}
+
+const PLANE_PATH = "M7 0 2 -1 -1 -6 -3 -6 -1.5 -1 -5 -1 -6.5 -3 -8 -3 -7 0 -8 3 -6.5 3 -5 1 -1.5 1 -3 6 -1 6 2 1Z";
+
+function Journey() {
+  const rows = path.rows;
+  return (
+    <section id="journey" aria-labelledby="journey-title" className="rounded-[24px] bg-[#f1eff5] p-6 sm:p-8">
+      <SectionTitle id="journey-title" number={path.number}>
         {path.heading}
-      </h2>
-      <div className="relative mt-6">
-        {/* The connecting line draws down once as the card is revealed (globals.css: .journey-line). */}
-        <div aria-hidden="true" className="journey-line absolute top-3 bottom-3 left-[9px] w-0.5 origin-top rounded-full bg-gradient-to-b from-[#c9bef5] to-[#e8a6ba]" />
-        <ol className="relative">
-        {path.rows.map((r) => (
-          <li key={r.title + r.dates} className="group relative flex gap-4 pb-4 last:pb-0">
-            <span
-              aria-hidden="true"
-              className={`relative mt-0.5 size-5 shrink-0 rounded-full border-[3px] transition-transform duration-200 group-hover:scale-110 ${
-                "current" in r && r.current ? "border-white bg-accent ring-2 ring-accent" : "border-accent bg-white"
-              }`}
-            />
-            <div className="flex min-w-0 flex-1 items-center gap-3">
-              <div className="min-w-0 flex-1">
-                <p className="text-[13px] text-fg-2">{r.dates}</p>
-                <p className="text-[15.5px] leading-snug font-semibold">{r.title}</p>
-                <p className="text-[14px] text-fg-2">{r.place}</p>
+      </SectionTitle>
+      <ol className="mt-7">
+        {rows.map((r, i) => {
+          const current = "current" in r && r.current;
+          const last = i === rows.length - 1;
+          const photo = "photo" in r ? r.photo : undefined;
+          return (
+            <li key={r.title + r.dates} className={`relative grid grid-cols-[28px_minmax(0,1fr)_auto] gap-x-4 ${last ? "" : "pb-7"}`}>
+              {!last && <Connector flip={i % 2 === 1} />}
+              {/* Marker: a ring, filled for the role I'm in now; the exchange year ends the path with the route's plane. */}
+              <span aria-hidden="true" className="relative z-10 mt-[3px] flex size-7 items-center justify-center">
+                {last ? (
+                  <svg viewBox="-9 -7 18 14" className="size-5 rotate-90 fill-accent-deep">
+                    <path d={PLANE_PATH} />
+                  </svg>
+                ) : (
+                  <span className={`size-3.5 rounded-full border-2 border-accent-deep ${current ? "bg-accent-deep" : "bg-[#f1eff5]"}`} />
+                )}
+              </span>
+              <div className="min-w-0">
+                <p className="font-mono text-[12.5px] text-fg-2">{r.dates}</p>
+                <p className="mt-1 text-[16px] leading-snug font-semibold">{r.title}</p>
+                <p className="text-[14.5px] text-fg-2">{r.place}</p>
               </div>
-              {"photo" in r && r.photo && (
-                <figure className="relative w-[72px] shrink-0">
-                  <Image src={r.photo.src} alt={r.photo.alt} width={480} height={640} sizes="72px" className="aspect-square h-auto w-full rounded-[12px] object-cover" />
-                </figure>
+              {photo ? (
+                <Image src={photo.src} alt={photo.alt} width={480} height={640} sizes="96px" className="aspect-[4/5] h-auto w-[84px] rounded-[12px] object-cover sm:w-24" />
+              ) : (
+                <span />
               )}
-            </div>
-          </li>
-        ))}
-        </ol>
-      </div>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }
