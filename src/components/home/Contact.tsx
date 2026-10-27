@@ -1,79 +1,61 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import Image from "next/image";
 import { contact } from "@/content";
+import { ResumeMenu } from "../ResumeMenu";
+import { GitHubIcon, LinkedInIcon, Reveal } from "../ui";
 import { CopyEmail } from "./CopyEmail";
-import {
-  DisplayHeading,
-  Eyebrow,
-  GitHubIcon,
-  LinkedInIcon,
-  Reveal,
-  Section,
-} from "../ui";
 
-const linkIcons = {
-  mail: Mail,
-  linkedin: LinkedInIcon,
-  github: GitHubIcon,
-} as const;
+const email = contact.links.find((l) => l.icon === "mail")!;
+const others = contact.links.filter((l) => l.icon !== "mail");
+const icons = { linkedin: LinkedInIcon, github: GitHubIcon } as const;
 
+/**
+ * Contact: a deep-plum band with the text on the left and the real rocky-coast photo on the right,
+ * shown at its natural scale (the source is 666px wide, so it's never stretched) and blended in at its edge.
+ */
 export function Contact() {
+  const photo = contact.photo;
   return (
-    <Section
-      id="contact"
-      theme="cream"
-      labelledBy="contact-title"
-      className="pb-12 md:pb-16"
-    >
-      {/* Heading and links side by side from 1024px, stacked below */}
-      <Reveal className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-end lg:gap-16">
-        <div>
-          <Eyebrow theme="cream">{contact.eyebrow}</Eyebrow>
-          <DisplayHeading id="contact-title" className="mt-4 max-w-3xl">
-            {contact.heading}
-          </DisplayHeading>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-text/85">
-            {contact.body}
-          </p>
-        </div>
-
-        <ul className="max-w-xl divide-y-2 divide-ink-text/10 border-y-2 border-ink-text/10">
-          {contact.links.map((l) => {
-            const Icon = linkIcons[l.icon];
-            const external = l.href.startsWith("http");
-            return (
-              <li key={l.label} className="flex items-center gap-3">
-                <a
-                  href={l.href}
-                  {...(external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className="group flex min-w-0 flex-1 items-center gap-4 py-4"
-                >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-lilac">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm text-muted-cream">
-                      {l.label}
-                    </span>
-                    <span className="block truncate font-semibold decoration-lilac decoration-[3px] underline-offset-[5px] group-hover:underline">
-                      {l.value}
-                    </span>
-                  </span>
-                  <ArrowUpRight
-                    className="size-5 shrink-0 transition-transform delay-[40ms] duration-[180ms] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                  {external && (
+    <section id="contact" aria-labelledby="contact-title" className="relative mt-20 overflow-hidden bg-[#2a2433] text-[#faf8f5] lg:mt-24">
+      <div className="relative h-64 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[42%] lg:max-w-[620px]">
+        <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover object-[50%_58%]" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,#2a2433)] lg:bg-[linear-gradient(90deg,#2a2433_0%,rgb(42_36_51/0.55)_18%,transparent_42%)]"
+        />
+      </div>
+      <Reveal className="relative px-5 pt-4 pb-14 sm:px-8 lg:px-12 lg:py-24 xl:px-24">
+        <div className="mx-auto max-w-[1344px]">
+          <div className="max-w-[720px]">
+            <h2 id="contact-title" className="text-[clamp(2.6rem,5vw,3.75rem)] leading-none font-bold tracking-[-0.045em]">
+              {contact.heading}
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-[#faf8f5]/88">{contact.body}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3 [--focus:#cfc4f7]">
+              <a href={email.href} className="rounded-full bg-[#faf8f5] px-5 py-3 font-semibold text-[#2a2433] transition-colors hover:bg-white">
+                {email.value}
+              </a>
+              <CopyEmail email={email.value} className="border border-[#faf8f5]/60 px-4 py-3 text-[15px] text-[#faf8f5] hover:border-[#faf8f5]" />
+              {others.map((l) => {
+                const Icon = icons[l.icon];
+                return (
+                  <a
+                    key={l.label}
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#faf8f5]/60 px-4 py-3 text-[15px] font-semibold transition-colors hover:border-[#faf8f5]"
+                  >
+                    <Icon className="size-4" />
+                    {l.label} <span aria-hidden="true">↗</span>
                     <span className="sr-only">(opens in a new tab)</span>
-                  )}
-                </a>
-                {l.icon === "mail" && <CopyEmail email={l.value} />}
-              </li>
-            );
-          })}
-        </ul>
+                  </a>
+                );
+              })}
+              <ResumeMenu label={contact.resume} variant="button" />
+            </div>
+          </div>
+        </div>
       </Reveal>
-    </Section>
+    </section>
   );
 }

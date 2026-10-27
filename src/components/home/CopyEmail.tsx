@@ -5,7 +5,14 @@ import { useEffect, useState } from "react";
 import { contact } from "@/content";
 
 /** Copies the email address and confirms for 2s (announced politely to screen readers). */
-export function CopyEmail({ email }: { email: string }) {
+export function CopyEmail({
+  email,
+  className = "border-2 border-ink-text px-3 py-1.5 text-sm",
+}: {
+  email: string;
+  /** Border, padding and colour; the default suits the legacy cream sections. */
+  className?: string;
+}) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -27,7 +34,7 @@ export function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-ink-text px-3 py-1.5 text-sm font-semibold"
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full font-semibold ${className}`}
     >
       {/* The "Copied ✓" text carries its own tick */}
       {!copied && <Copy className="size-4" aria-hidden="true" />}

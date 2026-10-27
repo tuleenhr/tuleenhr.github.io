@@ -189,6 +189,7 @@ export const intro = {
     { place: "UC San Diego", detail: "Exchange year, 2026 – 2027" },
   ],
   primary: { label: "See my work", href: "#work" },
+  secondary: { label: "Get in touch", href: "#contact" },
   resume: "Résumé",
   /** The one handwritten note in the hero; it labels the demo beside it. */
   note: "my startup's fit figure: try a size",
@@ -275,6 +276,9 @@ export const respawnDemo = {
   barLabel: "Respawn level progress",
   groupLabel: "Log a habit",
   caption: "Demo: the real app has nine categories",
+  levelLabel: "Level",
+  progressLabel: "Level progress",
+  hint: "Log the same habit twice and it earns less.",
 };
 
 /** Sidekick card: an example of the morning brief. */
@@ -284,6 +288,21 @@ export const sidekickDemo = {
   skip: "Show all",
   label: "Sample brief (not real data)",
   text: "Morning. Two things matter today: send the COGS 108 draft before 5pm, and reply to the landlord about the move-out date. You're free 2–4pm, so that's your writing block. First step: open the draft and fix the intro.",
+  /** The same sample brief, broken into its parts for the home card. */
+  brief: {
+    eyebrow: "Morning brief",
+    sample: "Sample, not real data",
+    headline: "Two things matter today.",
+    priorities: [
+      { text: "Send the COGS 108 draft", tag: "before 5pm", urgent: true },
+      { text: "Reply to the landlord", tag: "move-out date", urgent: false },
+    ],
+    day: { start: 9, end: 18, ticks: [9, 12, 14, 16, 18] },
+    free: { from: 14, to: 16, label: "free", sr: "You're free 2–4pm: that's your writing block." },
+    firstStepLabel: "First step:",
+    firstStep: "open the draft and fix the intro.",
+    replay: "Replay the brief",
+  },
 };
 
 export type Project = {
@@ -384,9 +403,9 @@ export const work = {
     myPart:
       "I lead product and engineering. I built the fit engine, which compares a scan with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow, the brand dashboard and the AWS deployment.",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Bodygram", "AWS"],
-    story: { label: "View case study", href: "/kbt" },
+    story: { label: "Open the case study", href: "/kbt" },
     live: { label: "Try it live", href: liveKbtUrl },
-    backPhone: images.kbtFitDetails,
+    qr: { url: liveKbtUrl, caption: "Scan to try it on your phone" },
     detail: images.kbtFitByArea,
   },
   fiddlie: {
@@ -407,18 +426,18 @@ export const work = {
       "Versioned files and one-click handover",
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase (Postgres)", "Vitest", "Vercel"],
-    story: { label: "View case study", href: "/fiddlie" },
-    demos: { label: "See it in action", href: "/fiddlie/#how-it-works" },
-    windows: {
-      back: { label: "Studio · proposal import", image: images.fiddlieStepImport },
-      front: { label: "Client view", image: images.fiddlieProgress },
-    },
+    summary:
+      "My summer internship: a client portal for a London product studio. The studio plans in workstream lanes; clients follow progress, give feedback and only ever see their own company, enforced by Postgres row-level security.",
+    shortStack: ["Next.js", "Supabase", "TypeScript"],
+    story: { label: "Open the case study", href: "/fiddlie" },
+    screen: { label: "Fiddlie · client view of a project's progress", image: images.fiddlieProgress },
   },
   respawn: {
     title: "Respawn",
     label: "Personal project",
     tagline: "My habits, as a game.",
     href: "https://github.com/tuleenhr/respawn",
+    note: "level up your real life",
   },
   sidekick: {
     title: "Sidekick",
@@ -427,13 +446,84 @@ export const work = {
     href: "https://github.com/tuleenhr/sidekick",
     /** Only integrations that are built. */
     integrations: ["Gmail", "iCloud Calendar"],
-    integrationsLabel: "Connected to",
+    integrationsLabel: "Reads",
+    model: "Llama 3.3 on Groq",
   },
+  codeLabel: "View code",
   more: {
     heading: "More things I've built",
-    // Indexes into projects.grid, in display order (recipes last).
-    order: ["Live classroom polling", "London air-pollution explorer", "Recipe discovery"],
+    subheading: "Smaller and team projects",
+    illustration: "Illustration",
+    // Titles from projects.grid, in display order (recipes last), each with its illustration and colour.
+    tiles: [
+      { title: "Live classroom polling", art: "polling", tone: "butter" },
+      { title: "London air-pollution explorer", art: "heatmap", tone: "sky" },
+      { title: "Recipe discovery", art: "recipes", tone: "peach" },
+    ] as const,
   },
+};
+
+/** Home About card (redesign). Facts only from the confirmed list. */
+export const personal = {
+  number: "02",
+  heading: "About me",
+  hello: "Hi, I'm Tuleen.",
+  body: "My favourite part of building is the bit before the code: working out what someone actually needs. Most of what I build starts as a small annoyance in my own life. Off the clock I'm baking, planning a trip, or halfway through a film.",
+  portrait: { src: "/me.jpg", alt: "Tuleen wearing a black blazer outdoors", width: 900, height: 866 },
+  note: "home is a bit of everywhere",
+  photobooth: {
+    image: { src: "/photos/photobooth.jpg", alt: "A hand holding two black-and-white photobooth strips", width: 360, height: 638 },
+    title: "Photobooth with friends",
+    open: "Open the gallery",
+  },
+  gallery: {
+    title: "A few more photos",
+    close: "Close gallery",
+    prev: "Previous photo",
+    next: "Next photo",
+    photos: [
+      { src: "/photos/gallery/baking.jpg", alt: "Cookie dough on a baking tray beside a kitchen scale", caption: "Baking cookies", width: 665, height: 1182 },
+      { src: "/photos/photobooth.jpg", alt: "A hand holding two black-and-white photobooth strips", caption: "Photobooth with friends", width: 360, height: 638 },
+      { src: "/photos/gallery/photobooth-two.jpg", alt: "A hand holding a black-and-white photobooth strip of two people", caption: "Photobooth", width: 768, height: 1024 },
+      { src: "/photos/gallery/hiking.jpg", alt: "Three people walking up a dirt hiking trail under a blue sky", caption: "Hiking", width: 768, height: 1024 },
+      { src: "/photos/gallery/sunset.jpg", alt: "A city street under a pink sunset sky", caption: "Sunset", width: 1000, height: 1333 },
+      { src: "/photos/gallery/safari.jpg", alt: "A safari vehicle on a dirt road", caption: "Safari", width: 1000, height: 1333 },
+      { src: "/photos/gallery/elephant.jpg", alt: "An elephant up close", caption: "Elephant", width: 666, height: 1182 },
+    ],
+  },
+  clocksLabel: "Local times in San Diego, London and Riyadh",
+  nowLabel: "Now:",
+  /** One confirmed line per city, shown when that clock is selected. */
+  cities: [
+    { name: "San Diego", timeZone: "America/Los_Angeles", detail: "UC San Diego, exchange year 2026 – 27" },
+    { name: "London", timeZone: "Europe/London", detail: "King's College London, since 2023" },
+    { name: "Riyadh", timeZone: "Asia/Riyadh", detail: "Consulting internship, Aug 2023" },
+  ],
+  languages: "English and Arabic · learning Mandarin and French",
+};
+
+/** Home Journey card: the confirmed milestones, oldest first. */
+export const path = {
+  number: "03",
+  heading: "My journey",
+  rows: [
+    { dates: "2023 – 2024", title: "International Foundation Programme", place: "King's College London" },
+    {
+      dates: "2024 – 2028",
+      title: "BSc Computer Science with Management",
+      place: "King's College London",
+      photo: { src: "/photos/kings.jpg", alt: "King's College London building on the Strand, with a red bus outside" },
+    },
+    { dates: "Mar 2026 – now", title: "Co-founder & CTO", place: "KBT", current: true },
+    { dates: "Jul – Aug 2026", title: "Software Engineering Intern", place: "Fiddlie, London" },
+    {
+      dates: "2026 – 2027",
+      title: "Exchange year",
+      place: "UC San Diego",
+      // TODO(Tuleen): confirm this photo is California.
+      photo: { src: "/photos/california.jpg", alt: "Painted palm trunks beside a beach at dusk, in California", caption: "California" },
+    },
+  ],
 };
 
 export const about = {
@@ -511,7 +601,9 @@ export const journey = {
 
 export const contact = {
   eyebrow: "05 · CONTACT",
-  heading: "Let's build something together.",
+  heading: "Let's talk.",
+  photo: { src: "/photos/coast.jpg", alt: "Rock formations in turquoise seawater", width: 666, height: 1182 },
+  resume: "Résumé",
   body: "Looking for a summer 2027 software engineering internship, or just up for a chat about fit tech and startups.",
   links: [
     { icon: "mail", label: "Email", value: "tuleenhr@gmail.com", href: "mailto:tuleenhr@gmail.com" },

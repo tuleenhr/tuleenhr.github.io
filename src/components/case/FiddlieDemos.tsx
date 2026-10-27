@@ -1,7 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { fiddlieDemos } from "@/content";
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -20,8 +20,11 @@ function snapHome(els: Iterable<HTMLElement>) {
  * Drag a node (pointer or touch) or focus it and use the arrow keys to reorder. Statuses belong
  * to the slot (1 complete, 2 in progress, 3 upcoming), so only the names move and the timeline
  * can't have a gap. Horizontal from 640px, vertical below. One level of undo.
+ * `tone="light"` is the home page's Fiddlie-styled version (pink and blue rings on white).
  */
-export function ReorderDemo() {
+export function ReorderDemo({ tone = "dark", className = "" }: { tone?: "dark" | "light"; className?: string }) {
+  const light = tone === "light";
+  const hintId = useId();
   const D = fiddlieDemos.reorder;
   const [order, setOrder] = useState<string[]>(D.milestones);
   const [prev, setPrev] = useState<string[] | null>(null);
@@ -152,14 +155,20 @@ export function ReorderDemo() {
   }
 
   return (
-    <div className="mt-6 rounded-[16px] border border-line-dark bg-[#161618] p-4 sm:p-5">
+    <div
+      className={`${
+        light ? "rounded-[18px] border border-hair bg-white p-4 shadow-[0_30px_56px_-26px_rgb(80_30_50/0.5)] sm:px-6" : "mt-6 rounded-[16px] border border-line-dark bg-[#161618]"
+      } p-4 sm:p-5 ${className}`}
+    >
       <div className="flex items-center justify-between gap-3">
-        <p className="font-mono text-[11px] tracking-[0.14em] text-muted-dark">{D.eyebrow}</p>
+        <p className={`font-mono text-[11px] tracking-[0.14em] ${light ? "text-[#A63E66]" : "text-muted-dark"}`}>{D.eyebrow}</p>
         <button
           type="button"
           onClick={undo}
           disabled={!prev}
-          className="rounded-full border border-cream/60 px-3 py-1 text-xs font-semibold text-cream disabled:opacity-35"
+          className={`rounded-full border px-3 py-1 text-xs font-semibold disabled:opacity-35 ${
+            light ? "border-fg/40 px-3.5 py-1.5 text-sm text-fg hover:border-fg" : "border-cream/60 text-cream"
+          }`}
         >
           {D.undo}
         </button>
@@ -168,8 +177,8 @@ export function ReorderDemo() {
       <div className="relative mt-7 sm:mt-9">
         {/* Track: muted behind all three nodes, lilac from node 1 to node 2 (progress so far).
             Horizontal from 640px (node centres at 1/6, 1/2, 5/6), vertical below. */}
-        <div aria-hidden="true" className="absolute top-[22px] bottom-[22px] left-[20px] w-1 rounded-full bg-[#2C2B2A] sm:top-[20px] sm:right-[16.67%] sm:bottom-auto sm:left-[16.67%] sm:h-1 sm:w-auto" />
-        <div aria-hidden="true" className="absolute top-[22px] left-[20px] h-[calc(50%-22px)] w-1 rounded-full bg-lilac sm:top-[20px] sm:left-[16.67%] sm:h-1 sm:w-[33.33%]" />
+        <div aria-hidden="true" className={`absolute top-[22px] bottom-[22px] left-[20px] w-1 rounded-full ${light ? "bg-[#E9E6EC]" : "bg-[#2C2B2A]"} sm:top-[20px] sm:right-[16.67%] sm:bottom-auto sm:left-[16.67%] sm:h-1 sm:w-auto`} />
+        <div aria-hidden="true" className={`absolute top-[22px] left-[20px] h-[calc(50%-22px)] w-1 rounded-full ${light ? "bg-[#E0457B]" : "bg-lilac"} sm:top-[20px] sm:left-[16.67%] sm:h-1 sm:w-[33.33%]`} />
 
         <ol aria-label={D.listLabel} className="relative grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-0">
           {order.map((id, slot) => {
@@ -183,7 +192,7 @@ export function ReorderDemo() {
                     else nodes.current.delete(id);
                   }}
                   type="button"
-                  aria-describedby="reorder-hint"
+                  aria-describedby={hintId}
                   onPointerDown={(e) => onPointerDown(e, id)}
                   onPointerMove={onPointerMove}
                   onPointerUp={onPointerUp}
@@ -199,10 +208,24 @@ export function ReorderDemo() {
                   >
                     ⋮⋮
                   </span>
-                  <StageNode slot={slot} lifted={lifted} />
+                  <StageNode slot={slot} lifted={lifted} light={light} />
                   <span className="flex flex-col">
-                    <span className={`text-[15px] leading-tight font-medium ${slot === 2 ? "text-muted-dark" : "text-cream"}`}>{id}</span>
-                    <span className="mt-1 font-mono text-[11px] tracking-[0.12em] text-muted-dark uppercase">{status}</span>
+                    <span
+                      className={`text-[15px] leading-tight font-medium ${
+                        light ? (slot === 2 ? "text-fg-2" : "font-semibold text-fg") : slot === 2 ? "text-muted-dark" : "text-cream"
+                      }`}
+                    >
+                      {id}
+                    </span>
+                    <span
+                      className={
+                        light
+                          ? `mt-0.5 text-[13px] lowercase ${slot === 1 ? "text-[#3966AE]" : "text-fg-2"}`
+                          : "mt-1 font-mono text-[11px] tracking-[0.12em] text-muted-dark uppercase"
+                      }
+                    >
+                      {status}
+                    </span>
                     <span className="sr-only">
                       , stage {slot + 1} of {order.length}
                     </span>
@@ -214,8 +237,8 @@ export function ReorderDemo() {
         </ol>
       </div>
 
-      <p className="mt-6 font-mono text-xs text-muted-dark">{D.caption}</p>
-      <p id="reorder-hint" className="sr-only">
+      <p className={light ? "mt-5 border-t border-hair pt-3 text-sm text-fg-2" : "mt-6 font-mono text-xs text-muted-dark"}>{D.caption}</p>
+      <p id={hintId} className="sr-only">
         {D.hint}
       </p>
       <p aria-live="polite" className="sr-only">
@@ -226,8 +249,24 @@ export function ReorderDemo() {
 }
 
 /** The circle for a slot: 1 complete (lilac + check), 2 in progress (lilac ring + badge), 3 upcoming (muted ring). */
-function StageNode({ slot, lifted }: { slot: number; lifted: boolean }) {
+function StageNode({ slot, lifted, light = false }: { slot: number; lifted: boolean; light?: boolean }) {
   const shadow = lifted ? "shadow-[0_10px_24px_-8px_rgb(0_0_0/0.7)]" : "";
+  // Light: Fiddlie's own rings (pink complete with a check, blue in progress with a yellow badge, grey upcoming).
+  if (light) {
+    if (slot === 0)
+      return (
+        <span className={`flex size-11 shrink-0 items-center justify-center rounded-full border-[3px] border-[#E0457B] bg-white text-[#E0457B] ${shadow}`}>
+          <Check className="size-5" strokeWidth={3} aria-hidden="true" />
+        </span>
+      );
+    if (slot === 1)
+      return (
+        <span className={`relative flex size-11 shrink-0 rounded-full border-[3px] border-[#3B6FE0] bg-white ${shadow}`}>
+          <span className="absolute -top-1 -right-1 size-3.5 rounded-full border-2 border-white bg-[#F2C14E]" />
+        </span>
+      );
+    return <span className={`size-11 shrink-0 rounded-full border-[3px] border-[#D9D5DE] bg-white ${shadow}`} />;
+  }
   if (slot === 0) {
     return (
       <span className={`flex size-11 shrink-0 items-center justify-center rounded-full bg-lilac text-ink-text ${shadow}`}>

@@ -49,9 +49,9 @@ export function Nav({ home = false }: { home?: boolean }) {
   const hrefFor = (id: string) => (home ? `#${id}` : `/#${id}`);
 
   return (
-    // Same container as every section (px-4/sm:px-8 outside, max-w-6xl inside) so the wordmark lines up with content.
-    <header className="theme-light sticky top-0 z-50 border-b border-hair bg-page/90 px-4 backdrop-blur-md sm:px-8">
-      <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4">
+    // Same container as every section (px-4/sm:px-8 outside, max-w-[1344px] inside) so the wordmark lines up with content.
+    <header className="theme-light sticky top-0 z-50 border-b border-hair bg-page/90 px-5 backdrop-blur-md sm:px-8 xl:px-12">
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-[1344px] items-center justify-between gap-4">
         <Link href="/" className="text-[17px] font-bold tracking-[-0.01em]">
           {site.name}
         </Link>
@@ -105,8 +105,8 @@ export function Nav({ home = false }: { home?: boolean }) {
         </div>
       </nav>
 
-      <div id="mobile-menu" hidden={!open} className="-mx-4 border-t border-hair px-4 sm:-mx-8 sm:px-8 md:hidden">
-        <ul className="mx-auto max-w-6xl py-2">
+      <div id="mobile-menu" hidden={!open} className="-mx-5 border-t border-hair px-5 sm:-mx-8 sm:px-8 md:hidden">
+        <ul className="mx-auto max-w-[1344px] py-2">
           {nav.links.map((l) => (
             <li key={l.id}>
               <a
@@ -135,7 +135,7 @@ export function Nav({ home = false }: { home?: boolean }) {
             </li>
           ))}
         </ul>
-        <p className="mx-auto flex max-w-6xl items-center gap-2 border-t border-hair py-4 text-sm text-fg-2">
+        <p className="mx-auto flex max-w-[1344px] items-center gap-2 border-t border-hair py-4 text-sm text-fg-2">
           <span aria-hidden="true" className="size-2 rounded-full bg-go" />
           {nav.status}
         </p>

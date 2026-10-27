@@ -1,9 +1,9 @@
 import { Footer } from "@/components/Footer";
-import { About } from "@/components/home/About";
 import { Contact } from "@/components/home/Contact";
+import { Editorial } from "@/components/home/Editorial";
 import { Hero } from "@/components/home/Hero";
-import { Journey } from "@/components/home/Journey";
-import { Work } from "@/components/home/Work";
+import { KbtFeature } from "@/components/home/KbtFeature";
+import { MoreProjects } from "@/components/home/MoreProjects";
 import { Nav } from "@/components/Nav";
 import { SkipLink } from "@/components/SkipLink";
 
@@ -14,10 +14,9 @@ export default function Home() {
       <Nav home />
       <main id="top" tabIndex={-1} className="outline-none">
         <Hero />
-        <Work />
-        {/* Phase 2 restyles these three to the gallery design. */}
-        <About />
-        <Journey />
+        <KbtFeature />
+        <Editorial />
+        <MoreProjects />
         <Contact />
       </main>
       <Footer />

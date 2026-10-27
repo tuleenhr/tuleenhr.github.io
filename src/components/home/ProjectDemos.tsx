@@ -9,12 +9,16 @@ const prefersReducedMotion = () =>
 /** Called from the click handler only (kept outside the component so render stays pure). */
 const rollRareDrop = () => Math.random() < R.rareDropChance;
 
+const SEGMENTS = 5;
+
 /**
- * Respawn card: log habits for XP. Repeating the same habit gives less each time
- * (10 → 8 → 5 → 3); switching resets it. 50 XP per level, with a 10% rare drop.
+ * Respawn: log habits for XP. Repeating the same habit gives less each time (10 → 8 → 5 → 3);
+ * switching resets it. 50 XP per level, with a 10% rare drop. Drawn as a small game HUD:
+ * a level badge, a segmented XP bar and chunky habit tiles.
  */
 export function RespawnDemo() {
   const [xp, setXp] = useState(0); // XP within the current level
+  const [level, setLevel] = useState(1);
   const [last, setLast] = useState<{ habit: string; repeats: number } | null>(null);
   const [levelUp, setLevelUp] = useState(false);
   const [floats, setFloats] = useState<{ id: number; habit: string; amount: number }[]>([]);
@@ -48,6 +52,7 @@ export function RespawnDemo() {
       setLevelUp(true);
       later(() => {
         setLevelUp(false);
+        setLevel((l) => l + 1);
         setXp(0);
         setLast(null);
       }, 1500);
@@ -55,119 +60,207 @@ export function RespawnDemo() {
   }
 
   const status = levelUp ? R.levelUp : drop ? R.rareDrop : last && last.repeats >= 2 ? R.diminishing : "";
+  const per = R.xpPerLevel / SEGMENTS;
 
   return (
-    <div className="mt-5">
-      <div role="group" aria-label={R.groupLabel} className="flex flex-wrap gap-2">
-        {R.habits.map((h) => (
-          <span key={h} className="relative inline-flex">
-            <button
-              type="button"
-              onClick={() => log(h)}
-              aria-pressed={last?.habit === h}
-              className={`rounded-full border px-3 py-1 font-mono text-xs ${
-                last?.habit === h ? "border-rs-violet bg-rs-violet text-rs-bg" : "border-rs-violet/45 text-rs-violet hover:border-rs-violet hover:bg-rs-violet/10"
-              }`}
-            >
-              {h}
-            </button>
-            {floats
-              .filter((f) => f.habit === h)
-              .map((f) => (
-                <span
-                  key={f.id}
-                  aria-hidden="true"
-                  className="xp-float pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 font-mono text-xs font-semibold whitespace-nowrap text-rs-pink"
-                >
-                  +{f.amount} XP
-                </span>
-              ))}
+    <div>
+      <div className={`rounded-[22px] bg-[#2a2152] p-4 text-white transition-shadow sm:p-5 ${levelUp ? "respawn-levelup" : ""}`}>
+        <div className="flex items-center gap-3">
+          <span
+            className={`flex size-12 shrink-0 flex-col items-center justify-center rounded-[14px] leading-none text-[#2a2152] transition-colors ${
+              levelUp ? "bg-white" : "bg-rs-pink"
+            }`}
+          >
+            <span className="font-mono text-[11px]">LV</span>
+            <span className="text-[22px] font-extrabold">{level}</span>
+            <span className="sr-only">{R.levelLabel} {level}</span>
           </span>
-        ))}
-      </div>
-      <div className="mt-3 flex items-center gap-3">
-        <div
-          role="progressbar"
-          aria-label={R.barLabel}
-          aria-valuemin={0}
-          aria-valuemax={R.xpPerLevel}
-          aria-valuenow={xp}
-          className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10"
-        >
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-rs-violet to-rs-pink motion-safe:transition-[width] motion-safe:duration-300"
-            style={{ width: `${(xp / R.xpPerLevel) * 100}%` }}
-          />
+          <div className="min-w-0 flex-1">
+            <div className="flex justify-between text-[13px]">
+              <span className="font-semibold">{R.progressLabel}</span>
+              <span className="font-mono tabular-nums">
+                {xp} / {R.xpPerLevel} XP
+              </span>
+            </div>
+            <div
+              role="progressbar"
+              aria-label={R.barLabel}
+              aria-valuemin={0}
+              aria-valuemax={R.xpPerLevel}
+              aria-valuenow={xp}
+              className="mt-2 grid grid-cols-5 gap-1"
+            >
+              {Array.from({ length: SEGMENTS }, (_, i) => {
+                const fill = Math.max(0, Math.min(1, (xp - i * per) / per));
+                return (
+                  <span key={i} className="h-3 overflow-hidden rounded-[4px] bg-white/15">
+                    <span
+                      className="block h-full rounded-[4px] bg-gradient-to-r from-rs-violet to-rs-pink motion-safe:transition-[width] motion-safe:duration-300"
+                      style={{ width: `${fill * 100}%` }}
+                    />
+                  </span>
+                );
+              })}
+            </div>
+          </div>
         </div>
-        <span className="font-mono text-xs text-white/60 tabular-nums">
-          {xp}/{R.xpPerLevel} XP
-        </span>
+
+        <div role="group" aria-label={R.groupLabel} className="mt-7 grid grid-cols-3 gap-2">
+          {R.habits.map((h) => {
+            const on = last?.habit === h;
+            return (
+              <span key={h} className="relative flex">
+                <button
+                  type="button"
+                  onClick={() => log(h)}
+                  aria-pressed={on}
+                  className={`w-full rounded-[14px] py-3 text-sm font-semibold transition-[transform,background-color,box-shadow] duration-150 active:translate-y-1 active:shadow-none ${
+                    on
+                      ? "bg-rs-violet text-[#1a1625] shadow-[0_4px_0_#7c5ce6]"
+                      : "bg-[#3a3070] text-white shadow-[0_4px_0_#1a1440] hover:bg-[#463b84]"
+                  } [--focus:#f9a8d4]`}
+                >
+                  {on && <span aria-hidden="true">✓ </span>}
+                  {h}
+                </button>
+                {floats
+                  .filter((f) => f.habit === h)
+                  .map((f) => (
+                    <span
+                      key={f.id}
+                      aria-hidden="true"
+                      className="xp-float pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 font-mono text-[13px] font-semibold whitespace-nowrap text-[#f9a8d4]"
+                    >
+                      +{f.amount} XP
+                    </span>
+                  ))}
+              </span>
+            );
+          })}
+          <span aria-live="polite" className="flex items-center justify-center px-1 text-center text-[12.5px] leading-tight text-white/80">
+            {status || R.hint}
+          </span>
+        </div>
       </div>
-      <p aria-live="polite" className="mt-2 min-h-5 font-mono text-xs text-rs-pink">
-        {status}
-      </p>
-      <p className="font-mono text-xs text-white/55">{R.caption}</p>
+      <p className="mt-2.5 text-[13px] text-fg-2">{R.caption}</p>
     </div>
   );
 }
 
-/**
- * Sidekick card body: the description, or (toggled) a sample morning brief that types out.
- * Screen readers get the whole brief at once; the typing is visual only.
- */
-export function SidekickBody({ description }: { description: string }) {
-  const [open, setOpen] = useState(false);
-  const [shown, setShown] = useState(0);
-  const full = S.text.length;
+const B = S.brief;
+const span = B.day.end - B.day.start;
+const at = (h: number) => `${((h - B.day.start) / span) * 100}%`;
+const hourLabel = (h: number) => (h === 12 ? "12" : h < 12 ? `${h}am` : `${h - 12}pm`);
 
-  useEffect(() => {
-    if (!open) return;
+/**
+ * Sidekick's sample morning brief, in parts: headline, priorities, the free block on today's
+ * timeline and the first step. It assembles once when it scrolls into view (under 600ms, no typing)
+ * and can be replayed. Screen readers get the whole brief at once.
+ */
+export function SidekickBrief() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [step, setStep] = useState(4); // fully shown until JS decides otherwise
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  function play() {
+    timers.current.forEach(clearTimeout);
     if (prefersReducedMotion()) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setShown(full);
+      setStep(4);
       return;
     }
-    setShown(0);
-    const id = setInterval(() => {
-      setShown((n) => {
-        if (n >= full) {
-          clearInterval(id);
-          return n;
+    setStep(0);
+    timers.current = [1, 2, 3, 4].map((n) => setTimeout(() => setStep(n), n * 120));
+  }
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          play();
+          io.disconnect();
         }
-        return n + 1;
-      });
-    }, 30);
-    return () => clearInterval(id);
-  }, [open, full]);
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    const t = timers.current;
+    return () => {
+      io.disconnect();
+      t.forEach(clearTimeout);
+    };
+  }, []);
+
+  const show = (n: number) =>
+    `transition-[opacity,transform] duration-300 ease-out ${step >= n ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1.5"}`;
 
   return (
-    <>
-      {open ? (
-        <div id="sidekick-brief" className="mt-4 rounded-[14px] border border-hair bg-page p-4">
-          <p className="font-mono text-[11px] tracking-[0.08em] text-accent-deep">{S.label}</p>
-          <p className="sr-only">{S.text}</p>
-          <p aria-hidden="true" className="mt-2 min-h-[7.5rem] leading-relaxed text-fg">
-            {S.text.slice(0, shown)}
-            {shown < full && <span className="ml-0.5 inline-block h-4 w-px translate-y-0.5 bg-accent-deep" />}
+    <div ref={ref}>
+      <div className="rounded-[22px] bg-white p-4 shadow-[0_22px_44px_-30px_rgb(20_60_50/0.55)] sm:p-5">
+        <p className="sr-only">
+          {S.label}: {S.text}
+        </p>
+        <div aria-hidden="true">
+          <div className="flex items-center justify-between gap-3">
+            <span className="font-mono text-xs tracking-[0.06em] text-[#1f5c4a] uppercase">{B.eyebrow}</span>
+            <span className="text-xs text-fg-2">{B.sample}</span>
+          </div>
+          <p className={`mt-2 text-lg leading-snug font-bold ${show(1)}`}>{B.headline}</p>
+          <ol className="mt-3 grid gap-2">
+            {B.priorities.map((p, i) => (
+              <li key={p.text} className={`flex items-center gap-2.5 text-[15px] ${show(2)}`} style={{ transitionDelay: `${i * 60}ms` }}>
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-[#e2efea] text-[13px] font-extrabold text-[#1f5c4a]">
+                  {i + 1}
+                </span>
+                <span className="min-w-0 flex-1">{p.text}</span>
+                <span
+                  className={`shrink-0 text-[12.5px] ${p.urgent ? "rounded-full bg-[#f6e3e8] px-2 py-0.5 font-semibold text-[#a63e66]" : "text-fg-2"}`}
+                >
+                  {p.tag}
+                </span>
+              </li>
+            ))}
+          </ol>
+          <div className={`mt-4 ${show(3)}`}>
+            <div className="relative h-4 font-mono text-xs text-fg-2">
+              {B.day.ticks.map((h, i) => (
+                <span
+                  key={h}
+                  className="absolute"
+                  style={
+                    i === 0
+                      ? { left: 0 }
+                      : i === B.day.ticks.length - 1
+                        ? { right: 0 }
+                        : { left: at(h), transform: "translateX(-50%)" }
+                  }
+                >
+                  {hourLabel(h)}
+                </span>
+              ))}
+            </div>
+            <div className="relative mt-1 h-7 rounded-lg bg-[#f1eff5]">
+              <span
+                className="absolute inset-y-0 flex items-center justify-center rounded-lg bg-[#1f5c4a] text-xs font-semibold whitespace-nowrap text-white"
+                style={{ left: at(B.free.from), width: `${((B.free.to - B.free.from) / span) * 100}%` }}
+              >
+                {B.free.label}
+              </span>
+            </div>
+          </div>
+          <p className={`mt-3 text-[14px] text-fg-2 ${show(4)}`}>
+            <b className="text-fg">{B.firstStepLabel}</b> {B.firstStep}
           </p>
-          {shown < full && (
-            <button type="button" onClick={() => setShown(full)} className="mt-2 font-mono text-xs text-fg-2 underline underline-offset-4">
-              {S.skip}
-            </button>
-          )}
         </div>
-      ) : (
-        <p className="mt-4 leading-relaxed text-fg-2">{description}</p>
-      )}
+      </div>
       <button
         type="button"
-        aria-expanded={open}
-        aria-controls="sidekick-brief"
-        onClick={() => setOpen((o) => !o)}
-        className="mt-5 self-start rounded-full border border-accent-deep/40 px-4 py-1.5 text-sm font-semibold text-accent-deep transition-colors hover:border-accent-deep hover:bg-wash"
+        onClick={play}
+        className="mt-3 rounded-full border border-[#1f5c4a]/40 px-4 py-2 text-sm font-semibold text-[#1f5c4a] transition-colors hover:border-[#1f5c4a] hover:bg-white"
       >
-        {open ? S.close : S.open}
+        {B.replay}
       </button>
-    </>
+    </div>
   );
 }
