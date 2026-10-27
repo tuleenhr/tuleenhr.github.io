@@ -12,7 +12,16 @@ import { PhoneFrame } from "./PhoneFrame";
  * (Playback is started from JS rather than the autoplay attribute, because autoplay
  * makes the browser download the whole video on page load, even below the fold.)
  */
-export function PhoneVideo({ onDark = false, className = "" }: { onDark?: boolean; className?: string }) {
+export function PhoneVideo({
+  onDark = false,
+  gallery = false,
+  className = "",
+}: {
+  onDark?: boolean;
+  /** Light gallery styling for the play/pause control (home page). */
+  gallery?: boolean;
+  className?: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -125,7 +134,11 @@ export function PhoneVideo({ onDark = false, className = "" }: { onDark?: boolea
             className="absolute inset-0 flex items-center justify-center bg-ink/20"
             aria-label="Play the KBT demo video"
           >
-            <span className="flex size-16 items-center justify-center rounded-full bg-lilac text-ink-text shadow-lg">
+            <span
+              className={`flex size-16 items-center justify-center rounded-full shadow-lg ${
+                gallery ? "bg-accent text-fg" : "bg-lilac text-ink-text"
+              }`}
+            >
               <Play className="size-7 translate-x-0.5" aria-hidden="true" />
             </span>
           </button>
@@ -138,8 +151,12 @@ export function PhoneVideo({ onDark = false, className = "" }: { onDark?: boolea
           type="button"
           onClick={toggle}
           // Hidden (but keeps its space) while the big play overlay is showing.
-          className={`inline-flex items-center gap-2 rounded-full border-2 px-4 py-1.5 text-sm font-semibold ${
-            onDark ? "border-cream/70 text-cream" : "border-ink-text text-ink-text"
+          className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold ${
+            gallery
+              ? "border border-fg/20 bg-white text-fg hover:border-fg/50"
+              : onDark
+                ? "border-2 border-cream/70 text-cream"
+                : "border-2 border-ink-text text-ink-text"
           } ${showOverlay ? "invisible" : ""}`}
           // Accessible name starts with the visible text (WCAG label-in-name).
           aria-label={playing ? "Pause demo video" : "Play demo video"}

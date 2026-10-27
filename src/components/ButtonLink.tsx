@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, type PointerEvent, type ReactNode } from "react";
 
-type Variant = "lilac" | "outline-dark" | "outline-cream" | "ink";
+type Variant = "lilac" | "outline-dark" | "outline-cream" | "ink" | "primary" | "secondary";
 
 // Hover colours key off the outer link (group-hover), not the face, so they never flicker as the face lifts.
 const variants: Record<Variant, string> = {
@@ -11,12 +11,16 @@ const variants: Record<Variant, string> = {
   "outline-dark": "border-cream/70 text-cream group-hover:border-cream",
   "outline-cream": "border-ink-text text-ink-text",
   ink: "bg-ink-text text-cream border-ink-text",
+  // Gallery (light) buttons: near-black primary, hairline secondary.
+  primary: "border! bg-fg text-page border-fg group-hover:bg-[#2a2830]",
+  secondary: "border! border-fg/25 bg-white/60 text-fg group-hover:border-fg/60 group-hover:bg-white",
 };
 
 const MAX_PULL = 5;
 
 /**
- * Pill-shaped link with a gentle lift on hover and a subtle magnetic pull for mouse pointers.
+ * Pill-shaped link with a gentle lift on hover. The legacy variants also have a subtle magnetic
+ * pull for mouse pointers; the gallery variants (primary, secondary) don't.
  * The outer <a> is the hover target and never moves; only the inner .btn-face lifts and
  * drifts (see .btn / .btn-face in globals.css), so hovering along the bottom edge can't flicker.
  * Internal routes use next/link; everything else is a plain <a>.
@@ -41,6 +45,7 @@ export function ButtonLink({
   const face = useRef<HTMLSpanElement>(null);
 
   function onMove(e: PointerEvent<HTMLElement>) {
+    if (variant === "primary" || variant === "secondary") return;
     if (e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches || !face.current) return;
     const r = e.currentTarget.getBoundingClientRect();
     const clamp = (n: number) => Math.max(-MAX_PULL, Math.min(MAX_PULL, n));

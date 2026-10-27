@@ -87,7 +87,7 @@ export function CaseStudyLayout({
         </Section>
 
         {/* How it works (dark) */}
-        <Section theme="dark" labelledBy="how-title">
+        <Section id="how-it-works" theme="dark" labelledBy="how-title">
           <Reveal>
             <DisplayHeading id="how-title">{L.howItWorks}</DisplayHeading>
           </Reveal>

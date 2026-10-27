@@ -41,12 +41,15 @@ export const notFound = {
 
 export const nav = {
   links: [
-    { label: "Startup", id: "startup" },
-    { label: "Projects", id: "projects" },
+    { label: "Work", id: "work" },
     { label: "About", id: "about" },
     { label: "Journey", id: "journey" },
   ],
-  cta: { label: "Let's talk", href: `mailto:${site.email}` },
+  resume: "Résumé",
+  // TODO(Tuleen): confirm the availability wording (and whether to mention ML roles).
+  status: "Looking for a summer 2027 internship",
+  cta: { label: "Contact", id: "contact" },
+  menu: { open: "Open menu", close: "Close menu" },
 };
 
 export const images = {
@@ -73,6 +76,13 @@ export const images = {
     alt: "KBT result when a shopper is outside the size range: “Closest fit S” and “This style runs large on you”, explaining their measurements are below the brand's sizing for this shirt so S is the closest and will fit loose, with a “Get size S on Hajruss” button.",
     width: 600,
     height: 1302,
+  },
+  // Cropped from kbt-size-result.jpg: the real "Fit by body area" card.
+  kbtFitByArea: {
+    src: "/kbt/kbt-fit-by-area.jpg",
+    alt: "KBT “Fit by body area” card: chest Good, bicep More fitted.",
+    width: 564,
+    height: 196,
   },
   kbtFitDetails: {
     src: "/kbt/kbt-fit-details.jpg",
@@ -168,6 +178,21 @@ export const kbtVideo = {
 };
 
 export const liveKbtUrl = "https://fit.kbtcloset.com/hajruss";
+
+/** Home hero (redesign). The old headline below is kept for og.png and the meta description. */
+export const intro = {
+  label: "Software engineer & co-founder",
+  name: ["Tuleen", "Rowaihy"],
+  line: "I build products that solve real problems, from a fashion fit engine to a client portal for a London product studio.",
+  study: [
+    { place: "King's College London", detail: "BSc Computer Science with Management" },
+    { place: "UC San Diego", detail: "Exchange year, 2026 – 2027" },
+  ],
+  primary: { label: "See my work", href: "#work" },
+  resume: "Résumé",
+  /** The one handwritten note in the hero; it labels the demo beside it. */
+  note: "my startup's fit figure: try a size",
+};
 
 export const hero = {
   status: "Looking for a summer 2027 internship",
@@ -336,6 +361,79 @@ export const projects = {
       href: null,
     },
   ] satisfies Project[],
+};
+
+/* ---------- Featured work (redesign) ----------
+   Facts only from the confirmed list in the redesign brief. No homepage metrics until confirmed:
+   TODO(Tuleen): confirm "17 pilot products", "90 variant SKUs", "650+ automated tests" (on /kbt/ only for now). */
+
+export const work = {
+  number: "01",
+  heading: "Featured work",
+  kicker: { before: "From “what if” to “", highlight: "it’s live", after: ".”" } satisfies Highlighted,
+  stackLabel: "Built with",
+  myPartLabel: "My part",
+  kbt: {
+    id: "kbt",
+    title: "KBT",
+    status: "Live pilot",
+    role: "Co-founder & CTO",
+    dates: "Mar 2026 – now",
+    tagline: "Your size for every piece, from one scan.",
+    body: "Fashion brands add a “Check My Fit” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. It's live with our launch partner, Hajruss.",
+    myPart:
+      "I lead product and engineering. I built the fit engine, which compares a scan with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow, the brand dashboard and the AWS deployment.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Bodygram", "AWS"],
+    story: { label: "View case study", href: "/kbt" },
+    live: { label: "Try it live", href: liveKbtUrl },
+    backPhone: images.kbtFitDetails,
+    detail: images.kbtFitByArea,
+  },
+  fiddlie: {
+    id: "fiddlie",
+    title: "Fiddlie",
+    status: "Shipped",
+    role: "Internship · Sole developer",
+    duration: "6 weeks",
+    dates: "Jul – Aug 2026",
+    tagline: "One portal, from the first proposal to the final handover.",
+    body: "Fiddlie is a product and innovation studio in London, and their client work was spread across email, shared drives and PDFs. In six weeks, as the only developer, I built them a client portal for all of it.",
+    builtLabel: "What I built",
+    built: [
+      "Proposal import into workstreams and milestones",
+      "Workstream lanes with draggable milestones, undo and autosave",
+      "A client view scoped by Postgres row-level security",
+      "Annotation pins on images and PDFs",
+      "Versioned files and one-click handover",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase (Postgres)", "Vitest", "Vercel"],
+    story: { label: "View case study", href: "/fiddlie" },
+    demos: { label: "See it in action", href: "/fiddlie/#how-it-works" },
+    windows: {
+      back: { label: "Studio · proposal import", image: images.fiddlieStepImport },
+      front: { label: "Client view", image: images.fiddlieProgress },
+    },
+  },
+  respawn: {
+    title: "Respawn",
+    label: "Personal project",
+    tagline: "My habits, as a game.",
+    href: "https://github.com/tuleenhr/respawn",
+  },
+  sidekick: {
+    title: "Sidekick",
+    label: "Personal project",
+    tagline: "An AI chief of staff.",
+    href: "https://github.com/tuleenhr/sidekick",
+    /** Only integrations that are built. */
+    integrations: ["Gmail", "iCloud Calendar"],
+    integrationsLabel: "Connected to",
+  },
+  more: {
+    heading: "More things I've built",
+    // Indexes into projects.grid, in display order (recipes last).
+    order: ["Live classroom polling", "London air-pollution explorer", "Recipe discovery"],
+  },
 };
 
 export const about = {
@@ -514,7 +612,7 @@ export const fiddlieCase: CaseStudy & {
   heroImage: Img;
   outcome: { text: string; small: string };
 } = {
-  backHref: "/#projects",
+  backHref: "/#fiddlie",
   eyebrow: "CASE STUDY · SOFTWARE ENGINEERING INTERN · SUMMER 2026",
   heading: {
     before: "A client portal that turns a proposal into a ",
@@ -612,7 +710,7 @@ export const kbtCase: CaseStudy & {
   whatsNext: string;
   live: { label: string; href: string };
 } = {
-  backHref: "/#startup",
+  backHref: "/#kbt",
   eyebrow: "CASE STUDY · CO-FOUNDER & CTO · 2026 – NOW",
   heading: { before: "Find ", highlight: "your size", after: " before you buy." },
   intro:

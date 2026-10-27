@@ -8,7 +8,14 @@ import { site } from "@/content";
  * "Résumé" menu with the UK CV and the US résumé. Opens on click, Enter or Space
  * (or ArrowDown); arrow keys move between options; Escape or a click outside closes it.
  */
-export function ResumeMenu({ label, variant }: { label: string; variant: "button" | "link" }) {
+export function ResumeMenu({
+  label,
+  variant,
+}: {
+  label: string;
+  /** button / link: legacy dark & cream sections. light: gallery outline button. nav: compact nav item. */
+  variant: "button" | "link" | "light" | "nav";
+}) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -47,9 +54,19 @@ export function ResumeMenu({ label, variant }: { label: string; variant: "button
   }
 
   // The button variant lifts its inner face only (see .btn / .btn-face in globals.css).
-  const triggerCls = variant === "button" ? "btn group inline-flex rounded-full" : "u-lilac inline-flex items-center gap-1";
+  const asButton = variant === "button" || variant === "light";
+  const triggerCls = asButton
+    ? "btn group inline-flex rounded-full"
+    : variant === "nav"
+      ? "inline-flex items-center gap-1 rounded-full px-1 py-1 text-sm font-medium text-fg-2 hover:text-fg aria-expanded:text-fg"
+      : "u-lilac inline-flex items-center gap-1";
   const faceCls =
-    "btn-face inline-flex items-center gap-2 rounded-full border-2 border-cream/70 px-6 py-3 font-semibold text-cream group-hover:border-cream";
+    variant === "light"
+      ? "btn-face inline-flex items-center gap-2 rounded-full border border-fg/25 bg-white/60 px-6 py-3 font-semibold text-fg group-hover:border-fg/60 group-hover:bg-white"
+      : "btn-face inline-flex items-center gap-2 rounded-full border-2 border-cream/70 px-6 py-3 font-semibold text-cream group-hover:border-cream";
+  const light = variant === "light" || variant === "nav";
+  const menuPos =
+    variant === "link" ? "right-0 bottom-full mb-2" : variant === "nav" ? "top-full right-0 mt-3" : "top-full left-0 mt-2";
 
   return (
     <div ref={wrap} className="relative inline-flex">
@@ -68,7 +85,7 @@ export function ResumeMenu({ label, variant }: { label: string; variant: "button
         }}
         className={triggerCls}
       >
-        {variant === "button" ? (
+        {asButton ? (
           <span className={faceCls}>
             {label}
             <ChevronDown className={`size-4 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
@@ -86,8 +103,10 @@ export function ResumeMenu({ label, variant }: { label: string; variant: "button
           role="menu"
           aria-label={label}
           onKeyDown={onMenuKey}
-          className={`absolute z-40 min-w-[13rem] rounded-2xl border-2 border-ink-text bg-panel p-1.5 text-ink-text shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)] [--focus:#141414] ${
-            variant === "button" ? "top-full left-0 mt-2" : "right-0 bottom-full mb-2"
+          className={`absolute z-40 min-w-[13rem] p-1.5 ${menuPos} ${
+            light
+              ? "rounded-2xl border border-hair bg-white text-fg shadow-[0_18px_40px_-20px_rgb(20_19_23/0.35)] [--focus:#5b4bb7]"
+              : "rounded-2xl border-2 border-ink-text bg-panel text-ink-text shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)] [--focus:#141414]"
           }`}
         >
           {site.resumes.map((r, i) => (
@@ -101,7 +120,9 @@ export function ResumeMenu({ label, variant }: { label: string; variant: "button
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between gap-4 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-lilac focus:bg-lilac"
+                className={`flex items-center justify-between gap-4 rounded-xl px-3 py-2 text-sm font-semibold ${
+                  light ? "hover:bg-wash focus:bg-wash" : "hover:bg-lilac focus:bg-lilac"
+                }`}
               >
                 {r.label}
                 <span aria-hidden="true">↗</span>

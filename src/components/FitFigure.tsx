@@ -53,7 +53,7 @@ export function FitFigure({
     <div>
       <div
         ref={frameRef}
-        className="relative overflow-hidden rounded-[28px] border-2 border-cream/80 bg-[#f2ede7] [container-type:inline-size]"
+        className="relative overflow-hidden rounded-[22px] bg-[#f2ede7] [container-type:inline-size]"
         style={{ aspectRatio: `${IW} / ${IH}` }}
       >
         <Image
@@ -157,7 +157,7 @@ export function FitFigure({
         <div
           role="radiogroup"
           aria-label={F.groupLabel}
-          className="inline-flex rounded-full border border-line-dark bg-[#18181a] p-1"
+          className="inline-flex rounded-full border border-hair bg-white p-1 shadow-[0_1px_2px_rgb(20_19_23/0.04)]"
         >
           {F.sizes.map((s, i) => {
             const on = s === size;
@@ -175,8 +175,8 @@ export function FitFigure({
                 onKeyDown={(e) => onKey(e, i)}
                 className={`min-w-11 rounded-full px-3 py-1 font-mono text-sm font-semibold transition-colors duration-150 ${
                   on
-                    ? "bg-lilac text-ink-text"
-                    : "text-muted-dark hover:text-cream"
+                    ? "bg-accent text-fg"
+                    : "text-fg-2 hover:text-fg"
                 }`}
               >
                 {s}
@@ -184,7 +184,7 @@ export function FitFigure({
             );
           })}
         </div>
-        <p className="text-center font-mono text-xs text-muted-dark">{F.caption}</p>
+        <p className="text-center font-mono text-xs text-fg-2">{F.caption}</p>
       </div>
     </div>
   );

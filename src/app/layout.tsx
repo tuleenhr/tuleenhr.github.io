@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo_Black, Caveat, Inter_Tight } from "next/font/google";
+import { Archivo_Black, Caveat } from "next/font/google";
 import { RevealObserver } from "@/components/RevealObserver";
 import { SmoothAnchors } from "@/components/SmoothAnchors";
 import { site } from "@/content";
 import "./globals.css";
 
+// Satoshi, the primary sans, comes from Fontshare's CSS API (see <head> below). Its licence
+// allows self-hosting on our own site but not redistributing the files, and this repo is
+// public, so the font files are never committed here.
+const SATOSHI_CSS = "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap";
+// Legacy display face for the sections not yet redesigned (About, Journey, Contact, case studies).
 const archivoBlack = Archivo_Black({
   variable: "--font-archivo-black",
   weight: "400",
   subsets: ["latin"],
   display: "swap",
-});
-
-const interTight = Inter_Tight({
-  variable: "--font-inter-tight",
-  subsets: ["latin"],
-  display: "swap",
+  preload: false,
 });
 
 const caveat = Caveat({
@@ -48,19 +48,31 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f0f10",
+  themeColor: "#faf9f7",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-GB"
-      className={`${archivoBlack.variable} ${interTight.variable} ${caveat.variable} antialiased`}
+      className={`${archivoBlack.variable} ${caveat.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
-        {/* Marks that JS is running so scroll reveals only hide content when they can show it again. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />        {/* Marks that JS is running so scroll reveals only hide content when they can show it again.
+            Also attaches the Satoshi stylesheet without blocking the first paint (a third-party
+            stylesheet in <head> would hold back all text); text shows in the metric-matched
+            fallback for a moment, then swaps. <noscript> keeps the font without JS. */}
+        <script
+          dangerouslySetInnerHTML={{
+            // media=print is never render-blocking; it switches to all once loaded.
+            __html: `document.documentElement.classList.add('js');var l=document.createElement('link');l.rel='stylesheet';l.media='print';l.onload=function(){l.media='all'};l.href=${JSON.stringify(SATOSHI_CSS)};document.head.appendChild(l);`,
+          }}
+        />
+        <noscript>
+          <link rel="stylesheet" href={SATOSHI_CSS} />
+        </noscript>
       </head>
       <body>
         {children}
