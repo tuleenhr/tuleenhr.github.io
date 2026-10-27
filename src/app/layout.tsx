@@ -60,7 +60,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />        {/* Marks that JS is running so scroll reveals only hide content when they can show it again.
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
+        {/* Marks that JS is running so scroll reveals only hide content when they can show it again.
             Also attaches the Satoshi stylesheet without blocking the first paint (a third-party
             stylesheet in <head> would hold back all text); text shows in the metric-matched
             fallback for a moment, then swaps. <noscript> keeps the font without JS. */}
