@@ -9,6 +9,8 @@
   --color-accent: #a594ee; /* fills, chips, active states; never text */
   --color-accent-deep: #5b4bb7; /* lilac text, links, focus ring */
   --color-hair: #e5e2e8; /* hairlines */
+  --color-paper: #f3eee8; /* warm paper: the hero band and About (matches the KBT figure's backdrop) */
+  --color-hair-paper: #e2dbd1; /* hairlines on paper */
   /* Respawn's own palette (from the Respawn app), used only on its tile. */
   --color-rs-bg: #1a1625;
   --color-rs-raised: #211d30;
@@ -295,33 +297,19 @@ section[id],
   animation: xp-float 0.6s ease-out forwards;
 }
 
-/* ---------- Hero entrance ----------
-   The name rises inside a mask but starts mostly visible, so it reads from the first frame.
-   The KBT stage follows. Pure CSS, so it runs without JS too; reduced motion turns it off. */
+/* ---------- Hero ----------
+   The name is static. Only the KBT figure fades in, briefly; pure CSS, so it runs without JS too,
+   and reduced motion turns it off. */
 .name-line {
   display: block;
-  overflow: clip;
-  /* room for the descender of the "y" inside the mask */
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
-}
-.name-line > span {
-  display: inline-block;
 }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes name-rise {
-    from { transform: translateY(32%); }
-    to { transform: none; }
-  }
-  .name-line > span {
-    animation: name-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
   @keyframes media-in {
-    from { opacity: 0; transform: translateY(14px); }
+    from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: none; }
   }
   .hero-media {
-    animation: media-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) 260ms both;
+    animation: media-in 500ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
   }
 
   /* Respawn: a short glow on the HUD when a level is reached. */

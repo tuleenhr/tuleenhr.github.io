@@ -183,16 +183,14 @@ export const liveKbtUrl = "https://fit.kbtcloset.com/hajruss";
 export const intro = {
   label: "Software engineer & co-founder",
   name: ["Tuleen", "Rowaihy"],
-  line: "I build products that solve real problems, from a fashion fit engine to a client portal for a London product studio.",
-  study: [
-    { place: "King's College London", detail: "BSc Computer Science with Management" },
-    { place: "UC San Diego", detail: "Exchange year, 2026 – 2027" },
-  ],
+  line: "I like turning ideas into things people can actually use. Right now I'm building KBT and studying Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
+  /** The one personal detail in the hero (from the About biography). */
+  offClock: { label: "Off the clock", text: "Baking, planning a trip, or halfway through a film." },
+  /** Labels the live figure beside the name. */
+  figureLabel: "Fig. 1 — KBT's fit figure",
   primary: { label: "See my work", href: "#work" },
   secondary: { label: "Get in touch", href: "#contact" },
   resume: "Résumé",
-  /** The one handwritten note in the hero; it labels the demo beside it. */
-  note: "my startup's fit figure: try a size",
 };
 
 export const hero = {

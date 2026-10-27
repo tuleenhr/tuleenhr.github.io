@@ -16,6 +16,13 @@ const COLOURS: Record<Fit, { area: string; text: string }> = {
 const IW = F.image.width;
 const IH = F.image.height;
 const CARD_W = 126;
+// The photo fades out over its outer few percent, so its backdrop melts into the paper behind it.
+const EDGE_FADE = {
+  maskImage:
+    "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent)",
+  maskComposite: "intersect",
+  WebkitMaskComposite: "source-in",
+} as const;
 const pctX = (x: number) => `${(x / IW) * 100}%`;
 const pctY = (y: number) => `${(y / IH) * 100}%`;
 
@@ -53,7 +60,7 @@ export function FitFigure({
     <div>
       <div
         ref={frameRef}
-        className="relative overflow-hidden rounded-[16px] bg-[#f2ede7] [container-type:inline-size]"
+        className="relative overflow-hidden rounded-[16px] bg-paper [container-type:inline-size]"
         style={{ aspectRatio: `${IW} / ${IH}` }}
       >
         <Image
@@ -63,8 +70,9 @@ export function FitFigure({
           height={IH}
           loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : undefined}
-          sizes="(min-width: 640px) 360px, 300px"
+          sizes="(min-width: 640px) 480px, 90vw"
           className="absolute inset-0 h-full w-full"
+          style={EDGE_FADE}
         />
         {/* Fit areas: exact shapes from the export, recoloured per fit. */}
         {F.areas.map((a) => (
