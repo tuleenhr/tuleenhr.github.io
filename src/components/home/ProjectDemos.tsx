@@ -137,10 +137,14 @@ export function RespawnDemo() {
               </span>
             );
           })}
-          <span aria-live="polite" className="flex items-center justify-center px-1 text-center text-[12.5px] leading-tight text-white/80">
-            {status || R.hint}
+          {/* The categories the demo leaves out: the real app has nine. */}
+          <span className="flex items-center justify-center rounded-[14px] border border-dashed border-white/25 px-2 text-center text-[13px] leading-tight text-white/70">
+            {R.more}
           </span>
         </div>
+        <p aria-live="polite" className="mt-4 min-h-[1.25rem] text-center text-[13px] leading-tight text-white/80">
+          {status || R.hint}
+        </p>
       </div>
       <p className="mt-2.5 text-[13px] text-fg-2">{R.caption}</p>
     </div>

@@ -63,7 +63,7 @@ export function ResumeMenu({
   const faceCls =
     variant === "light"
       ? "btn-face inline-flex items-center gap-2 rounded-full border border-fg/25 bg-white/60 px-6 py-3 font-semibold text-fg group-hover:border-fg/60 group-hover:bg-white"
-      : "btn-face inline-flex items-center gap-2 rounded-full border-2 border-cream/70 px-6 py-3 font-semibold text-cream group-hover:border-cream";
+      : "btn-face inline-flex items-center gap-2 rounded-full border border-cream/60 px-4 py-3 text-[15px] font-semibold text-cream group-hover:border-cream";
   const light = variant === "light" || variant === "nav";
   const menuPos =
     variant === "link" ? "right-0 bottom-full mb-2" : variant === "nav" ? "top-full right-0 mt-3" : "top-full left-0 mt-2";

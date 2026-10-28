@@ -125,11 +125,13 @@ function Respawn({ project: p }: { project: Project }) {
       <div className="mt-5">
         <RespawnDemo />
       </div>
-      <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+      <p className="mt-5 text-right font-hand text-2xl leading-none font-semibold text-[#4636a0]" style={{ transform: "rotate(-3deg)" }}>
+        {r.note}
+      </p>
+      {/* Same footer as Sidekick's: the code link, then one line of what it runs on. */}
+      <div className="mt-auto flex flex-col items-start gap-2 pt-5">
         <CodeLink href={r.href} title={r.title} className="text-[#4636a0]" />
-        <p className="font-hand text-2xl leading-none font-semibold text-[#4636a0]" style={{ transform: "rotate(-3deg)" }}>
-          {r.note}
-        </p>
+        <p className="text-[13px] text-fg-2">{p.stack.join(" · ")}</p>
       </div>
     </article>
   );
@@ -147,7 +149,7 @@ function Sidekick({ project: p }: { project: Project }) {
       <div className="mt-5">
         <SidekickBrief />
       </div>
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
+      <div className="mt-auto flex flex-col items-start gap-2 pt-5">
         <CodeLink href={s.href} title={s.title} className="text-[#1f5c4a]" />
         <p className="text-[13px] text-[#44524d]">
           {s.integrationsLabel} {s.integrations.join(" and ")} · {s.model}

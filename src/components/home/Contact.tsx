@@ -23,18 +23,23 @@ export function Contact() {
           className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,#2a2433)] lg:bg-[linear-gradient(90deg,#2a2433_0%,rgb(42_36_51/0.55)_18%,transparent_42%)]"
         />
       </div>
-      <Reveal className="relative px-5 pt-4 pb-14 sm:px-8 lg:px-12 lg:py-24 xl:px-24">
+      {/* Same side padding and 1344px container as the rest of the page, so the heading lines up. */}
+      <Reveal className="relative px-5 pt-4 pb-14 sm:px-8 lg:py-24 xl:px-12">
         <div className="mx-auto max-w-[1344px]">
-          <div className="max-w-[720px]">
-            <h2 id="contact-title" className="text-[clamp(2.6rem,5vw,3.75rem)] leading-none font-bold tracking-[-0.045em]">
+          <div className="max-w-[640px]">
+            <h2 id="contact-title" className="flex items-baseline gap-4 text-[clamp(2.6rem,5vw,3.75rem)] leading-none font-bold tracking-[-0.045em]">
+              <span className="font-mono text-sm font-normal tracking-normal text-[#faf8f5]/70">{contact.number}</span>
               {contact.heading}
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-[#faf8f5]/88">{contact.body}</p>
+            <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-[#faf8f5]/88">{contact.body}</p>
+            {/* Two rows by role: the email first, then the profiles and the résumé. */}
             <div className="mt-8 flex flex-wrap items-center gap-3 [--focus:#cfc4f7]">
-              <a href={email.href} className="rounded-full bg-[#faf8f5] px-5 py-3 font-semibold text-[#2a2433] transition-colors hover:bg-white">
+              <a href={email.href} className="min-w-0 flex-1 rounded-full bg-[#faf8f5] px-5 py-3 text-center font-semibold text-[#2a2433] transition-colors hover:bg-white sm:flex-none">
                 {email.value}
               </a>
               <CopyEmail email={email.value} className="border border-[#faf8f5]/60 px-4 py-3 text-[15px] text-[#faf8f5] hover:border-[#faf8f5]" />
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-3 [--focus:#cfc4f7]">
               {others.map((l) => {
                 const Icon = icons[l.icon];
                 return (

@@ -278,7 +278,9 @@ export const respawnDemo = {
   levelUp: "Level up!",
   barLabel: "Respawn level progress",
   groupLabel: "Log a habit",
-  caption: "Demo: the real app has nine categories",
+  caption: "Demo: tap a habit to log it",
+  /** The sixth tile: the four categories the demo leaves out (the real app has nine). */
+  more: "+4 more in the app",
   levelLabel: "Level",
   progressLabel: "Level progress",
   hint: "Log the same habit twice and it earns less.",
@@ -467,6 +469,7 @@ export const work = {
   },
   codeLabel: "View code",
   more: {
+    number: "04",
     heading: "More things I've built",
     subheading: "Smaller and team projects",
     illustration: "Illustration",
@@ -616,6 +619,7 @@ export const journey = {
 
 export const contact = {
   eyebrow: "05 · CONTACT",
+  number: "05",
   heading: "Let's talk.",
   photo: { src: "/photos/coast.jpg", alt: "Rock formations in turquoise seawater", width: 666, height: 1182 },
   resume: "Résumé",
