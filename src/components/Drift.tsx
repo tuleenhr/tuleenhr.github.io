@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { FitFigure } from "./FitFigure";
 
-const MAX_DRIFT = 8;
-
-/** The KBT fit figure, drifting a few pixels with the mouse on desktop. No auto motion. */
-export function HeroFigure({ controlNote }: { controlNote?: ReactNode }) {
+/**
+ * Drifts its children a few pixels with the mouse, on fine-pointer devices with motion allowed.
+ * No auto motion. Transforms go on this wrapper, so a child can keep its own (a rotation, say).
+ */
+export function Drift({ max = 8, className = "", children }: { max?: number; className?: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -24,8 +24,8 @@ export function HeroFigure({ controlNote }: { controlNote?: ReactNode }) {
       frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.05 ? requestAnimationFrame(tick) : 0;
     };
     const onMove = (e: MouseEvent) => {
-      tx = ((e.clientX / innerWidth) * 2 - 1) * MAX_DRIFT;
-      ty = ((e.clientY / innerHeight) * 2 - 1) * MAX_DRIFT;
+      tx = ((e.clientX / innerWidth) * 2 - 1) * max;
+      ty = ((e.clientY / innerHeight) * 2 - 1) * max;
       if (!frame) frame = requestAnimationFrame(tick);
     };
     addEventListener("mousemove", onMove, { passive: true });
@@ -33,8 +33,11 @@ export function HeroFigure({ controlNote }: { controlNote?: ReactNode }) {
       removeEventListener("mousemove", onMove);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [max]);
 
-  // Only the figure frame drifts with the mouse; the size control and caption under it stay put.
-  return <FitFigure eager frameRef={ref} controlNote={controlNote} />;
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  );
 }

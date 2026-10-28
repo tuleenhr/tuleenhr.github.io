@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { fitFigure as F } from "@/content";
 
 type Size = (typeof F.sizes)[number];
@@ -16,30 +16,18 @@ const COLOURS: Record<Fit, { area: string; text: string }> = {
 const IW = F.image.width;
 const IH = F.image.height;
 const CARD_W = 126;
-// The photo fades out over its outer few percent, so its backdrop melts into the paper behind it.
-const EDGE_FADE = {
-  maskImage:
-    "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent)",
-  maskComposite: "intersect",
-  WebkitMaskComposite: "source-in",
-} as const;
 const pctX = (x: number) => `${(x / IW) * 100}%`;
 const pctY = (y: number) => `${(y / IH) * 100}%`;
 
 /**
  * The KBT reference figure with live callouts. The figure image is clean (no labels or tints);
  * each fit area is a mask from the original export, tinted by fit, and the labels are HTML.
- * The S / M / L control is a radio group (arrow keys move between sizes). `controlNote` is placed
- * in a positioned box around the control, for an annotation pointing at it.
+ * The S / M / L control is a radio group (arrow keys move between sizes).
  */
 export function FitFigure({
   eager = false,
-  frameRef,
-  controlNote,
 }: {
   eager?: boolean;
-  frameRef?: Ref<HTMLDivElement>;
-  controlNote?: ReactNode;
 }) {
   const [size, setSize] = useState<Size>(F.defaultSize);
   const radios = useRef<(HTMLButtonElement | null)[]>([]);
@@ -62,7 +50,6 @@ export function FitFigure({
   return (
     <div>
       <div
-        ref={frameRef}
         className="relative overflow-hidden rounded-[16px] bg-paper [container-type:inline-size]"
         style={{ aspectRatio: `${IW} / ${IH}` }}
       >
@@ -75,7 +62,6 @@ export function FitFigure({
           fetchPriority={eager ? "high" : undefined}
           sizes="(min-width: 640px) 480px, 90vw"
           className="absolute inset-0 h-full w-full"
-          style={EDGE_FADE}
         />
         {/* Fit areas: exact shapes from the export, recoloured per fit. */}
         {F.areas.map((a) => (
@@ -165,40 +151,37 @@ export function FitFigure({
       </div>
 
       <div className="mt-4 flex flex-col items-center gap-2">
-        <div className="relative">
-          {controlNote}
-          <div
-            role="radiogroup"
-            aria-label={F.groupLabel}
-            className="inline-flex rounded-full border border-hair bg-white p-1 shadow-[0_1px_2px_rgb(20_19_23/0.04)]"
-          >
-            {F.sizes.map((s, i) => {
-              const on = s === size;
-              return (
-                <button
-                  key={s}
-                  ref={(el) => {
-                    radios.current[i] = el;
-                  }}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  tabIndex={on ? 0 : -1}
-                  onClick={() => setSize(s)}
-                  onKeyDown={(e) => onKey(e, i)}
-                  className={`min-w-11 rounded-full px-3 py-1 font-mono text-sm font-semibold transition-colors duration-150 ${
-                    on
-                      ? "bg-accent text-fg"
-                      : "text-fg-2 hover:text-fg"
-                  }`}
-                >
-                  {s}
-                </button>
-              );
-            })}
-          </div>
+        <div
+          role="radiogroup"
+          aria-label={F.groupLabel}
+          className="inline-flex rounded-full border border-hair bg-white p-1 shadow-[0_1px_2px_rgb(20_19_23/0.04)]"
+        >
+          {F.sizes.map((s, i) => {
+            const on = s === size;
+            return (
+              <button
+                key={s}
+                ref={(el) => {
+                  radios.current[i] = el;
+                }}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                tabIndex={on ? 0 : -1}
+                onClick={() => setSize(s)}
+                onKeyDown={(e) => onKey(e, i)}
+                className={`min-w-11 rounded-full px-3 py-1 font-mono text-sm font-semibold transition-colors duration-150 ${
+                  on
+                    ? "bg-accent text-fg"
+                    : "text-fg-2 hover:text-fg"
+                }`}
+              >
+                {s}
+              </button>
+            );
+          })}
         </div>
-        <p className="text-center font-mono text-xs text-fg-2">{F.caption}</p>
+        <p className="text-center font-mono text-xs text-balance text-fg-2">{F.caption}</p>
       </div>
     </div>
   );

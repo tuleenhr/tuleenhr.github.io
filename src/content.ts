@@ -186,13 +186,21 @@ export const intro = {
   line: "I like turning ideas into things people can actually use. Right now I'm building KBT and studying Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
   /** The same, shortened for phones so the KBT figure comes up sooner. */
   lineShort: "I'm building KBT and studying Computer Science at King's College London, on exchange at UC San Diego.",
-  /** Labels the live figure beside the name: whose it is, and that it's live (launch partner). */
-  figureLabel: "KBT · My startup",
-  figureStatus: { label: "Live with Hajruss", href: liveKbtUrl },
-  /** What KBT does, in one line above the figure. */
-  figureLine: "One scan. Your size for every piece.",
-  /** The one handwritten note, beside the size control. */
-  figureNote: ["pick a size,", "see the difference"],
+  /** The KBT stage beside the name: the app card's header says whose it is and that it's live. */
+  stage: {
+    title: "KBT",
+    role: "My startup",
+    status: { label: "Live with Hajruss", href: liveKbtUrl },
+    /** The one handwritten note, pointing at the real result screen. */
+    note: "one scan, your size for every piece",
+    /** A real screen from the live Hajruss flow. */
+    phone: {
+      src: "/kbt/kbt-size-result.jpg",
+      alt: "KBT on a phone: your best size, Size M, for a Hajruss long sleeve shirt, with a Get size M on Hajruss button",
+      width: 600,
+      height: 1298,
+    },
+  },
   primary: { label: "See my work", href: "#work" },
   secondary: { label: "Get in touch", href: "#contact" },
   resume: "Résumé",
