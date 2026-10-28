@@ -11,6 +11,7 @@
   --color-hair: #e5e2e8; /* hairlines */
   --color-paper: #f3eee8; /* warm paper: the hero band and About (matches the KBT figure's backdrop) */
   --color-hair-paper: #e2dbd1; /* hairlines on paper */
+  --color-cobalt: #2f4bd1; /* drafting ink: the hero ruler and pattern only */
   /* Respawn's own palette (from the Respawn app), used only on its tile. */
   --color-rs-bg: #1a1625;
   --color-rs-raised: #211d30;
@@ -298,12 +299,53 @@ section[id],
 }
 
 /* ---------- Hero ----------
-   The name is static. Only the KBT figure fades in, briefly; pure CSS, so it runs without JS too,
-   and reduced motion turns it off. */
+   The name is static. The ruler draws in once and the KBT figure fades in, briefly; pure CSS, so
+   both run without JS too, and reduced motion turns them off. */
 .name-line {
   display: block;
 }
+/* A tape-measure rule: a cobalt baseline with minor, half and major ticks (no numbers; it is a
+   motif, not a measurement). Below 1024px each label (.ruled) carries its own; from 1024px the
+   labels share a row and the first one's rule (.ruled-span) runs the full width of the hero grid
+   (its container), under both. */
+.ruled {
+  position: relative;
+}
+.ruled::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: var(--rule-w, 100%);
+  height: 9px;
+  pointer-events: none;
+  opacity: 0.55;
+  background:
+    linear-gradient(var(--color-cobalt), var(--color-cobalt)) 0 0 / 100% 1px no-repeat,
+    repeating-linear-gradient(to right, var(--color-cobalt) 0 1px, transparent 1px 60px) 0 0 / 100% 9px no-repeat,
+    repeating-linear-gradient(to right, var(--color-cobalt) 0 1px, transparent 1px 30px) 0 0 / 100% 6px no-repeat,
+    repeating-linear-gradient(to right, var(--color-cobalt) 0 1px, transparent 1px 6px) 0 0 / 100% 3.5px no-repeat;
+}
+@media (min-width: 1024px) {
+  .ruled::after {
+    display: none;
+  }
+  .ruled-span::after {
+    display: block;
+    --rule-w: 100cqw;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
+  /* Drawn left to right by growing its width: the ticks repeat from the left edge, so they appear
+     in place rather than stretching. */
+  @keyframes rule-draw {
+    from { width: 0; }
+    to { width: var(--rule-w, 100%); }
+  }
+  .ruled::after {
+    animation: rule-draw 1100ms cubic-bezier(0.6, 0, 0.2, 1) 100ms both;
+  }
+
   @keyframes media-in {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: none; }

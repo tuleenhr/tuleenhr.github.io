@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type KeyboardEvent, type Ref } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { fitFigure as F } from "@/content";
 
 type Size = (typeof F.sizes)[number];
@@ -29,14 +29,17 @@ const pctY = (y: number) => `${(y / IH) * 100}%`;
 /**
  * The KBT reference figure with live callouts. The figure image is clean (no labels or tints);
  * each fit area is a mask from the original export, tinted by fit, and the labels are HTML.
- * The S / M / L control is a radio group (arrow keys move between sizes).
+ * The S / M / L control is a radio group (arrow keys move between sizes). `controlNote` is placed
+ * in a positioned box around the control, for an annotation pointing at it.
  */
 export function FitFigure({
   eager = false,
   frameRef,
+  controlNote,
 }: {
   eager?: boolean;
   frameRef?: Ref<HTMLDivElement>;
+  controlNote?: ReactNode;
 }) {
   const [size, setSize] = useState<Size>(F.defaultSize);
   const radios = useRef<(HTMLButtonElement | null)[]>([]);
@@ -162,35 +165,38 @@ export function FitFigure({
       </div>
 
       <div className="mt-4 flex flex-col items-center gap-2">
-        <div
-          role="radiogroup"
-          aria-label={F.groupLabel}
-          className="inline-flex rounded-full border border-hair bg-white p-1 shadow-[0_1px_2px_rgb(20_19_23/0.04)]"
-        >
-          {F.sizes.map((s, i) => {
-            const on = s === size;
-            return (
-              <button
-                key={s}
-                ref={(el) => {
-                  radios.current[i] = el;
-                }}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                tabIndex={on ? 0 : -1}
-                onClick={() => setSize(s)}
-                onKeyDown={(e) => onKey(e, i)}
-                className={`min-w-11 rounded-full px-3 py-1 font-mono text-sm font-semibold transition-colors duration-150 ${
-                  on
-                    ? "bg-accent text-fg"
-                    : "text-fg-2 hover:text-fg"
-                }`}
-              >
-                {s}
-              </button>
-            );
-          })}
+        <div className="relative">
+          {controlNote}
+          <div
+            role="radiogroup"
+            aria-label={F.groupLabel}
+            className="inline-flex rounded-full border border-hair bg-white p-1 shadow-[0_1px_2px_rgb(20_19_23/0.04)]"
+          >
+            {F.sizes.map((s, i) => {
+              const on = s === size;
+              return (
+                <button
+                  key={s}
+                  ref={(el) => {
+                    radios.current[i] = el;
+                  }}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  tabIndex={on ? 0 : -1}
+                  onClick={() => setSize(s)}
+                  onKeyDown={(e) => onKey(e, i)}
+                  className={`min-w-11 rounded-full px-3 py-1 font-mono text-sm font-semibold transition-colors duration-150 ${
+                    on
+                      ? "bg-accent text-fg"
+                      : "text-fg-2 hover:text-fg"
+                  }`}
+                >
+                  {s}
+                </button>
+              );
+            })}
+          </div>
         </div>
         <p className="text-center font-mono text-xs text-fg-2">{F.caption}</p>
       </div>

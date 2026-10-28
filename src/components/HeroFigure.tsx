@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { FitFigure } from "./FitFigure";
 
 const MAX_DRIFT = 8;
 
 /** The KBT fit figure, drifting a few pixels with the mouse on desktop. No auto motion. */
-export function HeroFigure() {
+export function HeroFigure({ controlNote }: { controlNote?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -36,5 +36,5 @@ export function HeroFigure() {
   }, []);
 
   // Only the figure frame drifts with the mouse; the size control and caption under it stay put.
-  return <FitFigure eager frameRef={ref} />;
+  return <FitFigure eager frameRef={ref} controlNote={controlNote} />;
 }

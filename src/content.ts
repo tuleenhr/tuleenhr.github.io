@@ -186,8 +186,11 @@ export const intro = {
   line: "I like turning ideas into things people can actually use. Right now I'm building KBT and studying Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
   /** The one personal detail in the hero (from the About biography). */
   offClock: { label: "Off the clock", text: "Baking, planning a trip, or halfway through a film." },
-  /** Labels the live figure beside the name. */
-  figureLabel: "Fig. 1 — KBT's fit figure",
+  /** Labels the live figure beside the name: whose it is, and that it's live (launch partner). */
+  figureLabel: "KBT · My startup",
+  figureStatus: { label: "Live with Hajruss", href: liveKbtUrl },
+  /** The one handwritten note, beside the size control. */
+  figureNote: ["I co-founded this,", "try a size"],
   primary: { label: "See my work", href: "#work" },
   secondary: { label: "Get in touch", href: "#contact" },
   resume: "Résumé",
