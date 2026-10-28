@@ -48,7 +48,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="hero-media sm:mt-6 lg:col-span-5 lg:mt-0">
+        <div className="hero-media w-full sm:mx-auto sm:mt-6 sm:max-w-[560px] lg:col-span-5 lg:mt-0 lg:max-w-none">
           <div className="rounded-[32px] bg-stage px-3 pt-3 sm:rounded-[44px] sm:px-[8%] sm:pt-[8%]">
             <div className="relative z-10 translate-y-6 -rotate-1 rounded-[24px] bg-white p-3 shadow-[var(--shadow-lift)] sm:translate-y-12 sm:-rotate-[1.5deg] sm:rounded-[28px]">
               <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 px-1.5 pt-1">
