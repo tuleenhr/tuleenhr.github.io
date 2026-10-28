@@ -1,14 +1,17 @@
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { work } from "@/content";
 import { ButtonLink } from "../ButtonLink";
+import { PhoneFrame } from "../PhoneFrame";
 import { PhoneVideo } from "../PhoneVideo";
 import { QrCode } from "../QrCode";
 import { Reveal } from "../ui";
 
 /**
- * KBT, full width after the hero. Inside the panel the same 12-column split as the hero:
- * copy in columns 1–6, and in 7–12 the real shopper-flow video as the one focal point,
- * with its play/pause control under it and the QR code aligned to the phone's base (from 768px).
+ * KBT, full width after the hero, on the same lilac as the hero's stage (KBT's colour on the page).
+ * Copy in columns 1–5; in 6–12 the shopper flow as two real phones: the brand's product page
+ * (where the flow starts) behind, tilted and breaking out of the panel's top edge, and the
+ * shopper-flow video in front of it as the main media. The QR code sits under the back phone.
  */
 export function KbtFeature() {
   const k = work.kbt;
@@ -20,30 +23,34 @@ export function KbtFeature() {
           {work.heading}
         </h2>
 
-        <Reveal className="mt-8 lg:mt-10">
-          <article id={k.id} aria-labelledby="kbt-title" className="grid items-center gap-12 rounded-[24px] bg-wash px-6 py-10 sm:px-12 sm:py-12 lg:grid-cols-12 lg:gap-8 lg:px-16 lg:py-14">
-            <div className="lg:col-span-6">
+        <Reveal className="mt-16 lg:mt-24">
+          <article
+            id={k.id}
+            aria-labelledby="kbt-title"
+            className="grid items-center gap-y-14 rounded-[32px] bg-stage px-6 pt-10 pb-8 sm:rounded-[44px] sm:px-12 sm:pt-12 lg:grid-cols-12 lg:gap-x-8 lg:px-16 lg:py-16"
+          >
+            <div className="lg:col-span-5">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <h3 id="kbt-title" className="text-[clamp(3rem,6vw,4.5rem)] leading-none font-bold tracking-[-0.055em]">
+                <h3 id="kbt-title" className="text-[clamp(3rem,6vw,4.75rem)] leading-none font-bold tracking-[-0.055em]">
                   {k.title}
                 </h3>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[13px] font-semibold ring-1 ring-hair">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[13px] font-semibold shadow-[var(--shadow-rest)]">
                   <span aria-hidden="true" className="size-1.5 rounded-full bg-go" />
                   {k.status}
                 </span>
               </div>
-              <p className="mt-3 text-[15px] font-medium text-fg-2">
+              <p className="mt-3 text-[15px] font-semibold text-stage-ink">
                 {k.role} · {k.dates}
               </p>
-              <p className="mt-8 max-w-[34rem] text-[clamp(1.4rem,2.4vw,1.85rem)] leading-[1.18] font-semibold tracking-[-0.02em] text-balance">
+              <p className="mt-8 text-[clamp(1.45rem,2.4vw,2rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-balance">
                 {k.tagline}
               </p>
-              <p className="mt-4 max-w-[32rem] leading-relaxed text-fg-2">{k.body}</p>
-              <p className="mt-4 max-w-[32rem] leading-relaxed">
-                <span className="font-semibold">{work.myPartLabel}: </span>
-                <span className="text-fg-2">{k.myPart}</span>
+              <p className="mt-4 leading-relaxed text-[#3a3449]">{k.body}</p>
+              <p className="mt-4 leading-relaxed text-[#3a3449]">
+                <span className="font-semibold text-fg">{work.myPartLabel}: </span>
+                {k.myPart}
               </p>
-              <p className="mt-6 font-mono text-[12.5px] text-fg-2">{k.stack.join(" · ")}</p>
+              <p className="mt-6 font-mono text-[12.5px] text-stage-ink">{k.stack.join(" · ")}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <ButtonLink href={k.story.href} variant="primary">
                   {k.story.label} <ArrowRight className="size-4" aria-hidden="true" />
@@ -55,10 +62,25 @@ export function KbtFeature() {
               </div>
             </div>
 
-            <div className="flex items-end justify-center gap-8 lg:col-span-6">
-              <PhoneVideo gallery className="mx-0! w-[min(66vw,250px)]!" />
-              {/* Aligned to the bottom of the phone, above the play/pause control row. */}
-              <QrCode url={k.qr.url} caption={k.qr.caption} className="mb-[58px]" />
+            {/* The shopper flow: the product page behind (the one overlap), the video in front. */}
+            <div className="flex justify-center lg:col-span-7">
+              <div className="relative flex items-start">
+                <figure className="relative z-0 -mr-20 w-[132px] -translate-y-8 -rotate-[5deg] sm:-mr-16 sm:w-[clamp(180px,17.5vw,250px)] lg:-translate-y-28">
+                  <PhoneFrame className="shadow-[var(--shadow-lift)]!" screenStyle={{ aspectRatio: `${k.entry.width} / ${k.entry.height}` }}>
+                    <Image
+                      src={k.entry.src}
+                      alt={k.entry.alt}
+                      width={k.entry.width}
+                      height={k.entry.height}
+                      sizes="(min-width: 1024px) 250px, (min-width: 640px) 180px, 132px"
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  </PhoneFrame>
+                </figure>
+                <PhoneVideo gallery className="relative z-10 mx-0! w-[min(60vw,236px)]! sm:w-[clamp(220px,21vw,300px)]!" />
+                {/* Under the back phone, level with the video's base, clear of it (from 768px). */}
+                <QrCode url={k.qr.url} caption={k.qr.caption} className="absolute bottom-[58px] left-0" captionClassName="text-stage-ink" />
+              </div>
             </div>
           </article>
         </Reveal>

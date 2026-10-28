@@ -5,7 +5,18 @@ import QRCode from "qrcode";
  * qrcode package never ships to the browser. Hidden under 768px, where the
  * "Try it live" button does the job.
  */
-export async function QrCode({ url, caption, className = "" }: { url: string; caption: string; className?: string }) {
+export async function QrCode({
+  url,
+  caption,
+  className = "",
+  captionClassName = "text-muted-cream",
+}: {
+  url: string;
+  caption: string;
+  className?: string;
+  /** Caption colour, for contrast on the section behind it. */
+  captionClassName?: string;
+}) {
   const svg = await QRCode.toString(url, {
     type: "svg",
     margin: 0,
@@ -20,7 +31,7 @@ export async function QrCode({ url, caption, className = "" }: { url: string; ca
         aria-label={`QR code for ${url.replace(/^https:\/\//, "")}`}
         dangerouslySetInnerHTML={{ __html: svg }}
       />
-      <figcaption className="text-center font-mono text-xs leading-snug text-muted-cream">{caption}</figcaption>
+      <figcaption className={`text-center font-mono text-xs leading-snug ${captionClassName}`}>{caption}</figcaption>
     </figure>
   );
 }

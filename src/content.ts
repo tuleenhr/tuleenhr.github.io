@@ -90,6 +90,12 @@ export const images = {
     width: 600,
     height: 1298,
   },
+  kbtProduct: {
+    src: "/kbt/kbt-product.jpg",
+    alt: "Where the flow starts: a Hajruss product page for the Long Sleeve Black Shirt (2026), sizes S to XXL, with KBT's “Find my size” button.",
+    width: 600,
+    height: 1334,
+  },
   kbtBackToBrand: {
     src: "/kbt/kbt-back-to-brand.jpg",
     alt: "KBT “Return to Hajruss” screen: the black shirt with the recommended size M, “Also consider size L”, and a “Buy on Hajruss” button.",
@@ -420,6 +426,8 @@ export const work = {
     live: { label: "Try it live", href: liveKbtUrl },
     qr: { url: liveKbtUrl, caption: "Scan to try it on your phone" },
     detail: images.kbtFitByArea,
+    /** Behind the video on the home page: the brand's product page, where the shopper flow starts. */
+    entry: images.kbtProduct,
   },
   fiddlie: {
     id: "fiddlie",
@@ -442,6 +450,8 @@ export const work = {
     summary:
       "My summer internship: a client portal for a London product studio. The studio plans in workstream lanes; clients follow progress, give feedback and only ever see their own company, enforced by Postgres row-level security.",
     shortStack: ["Next.js", "Supabase", "TypeScript"],
+    /** The one handwritten note on the home card, pointing down at the live timeline. */
+    note: "drag, drop, hand over",
     story: { label: "Open the case study", href: "/fiddlie" },
     screen: { label: "Fiddlie · client view of a project's progress", image: images.fiddlieProgress },
     /** The same real screen, cut around its stage timeline so the live demo can sit where the timeline is. */

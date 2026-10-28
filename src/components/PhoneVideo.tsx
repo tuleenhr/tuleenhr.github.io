@@ -11,6 +11,8 @@ import { PhoneFrame } from "./PhoneFrame";
  * except with prefers-reduced-motion, where it shows the poster and a play button.
  * (Playback is started from JS rather than the autoplay attribute, because autoplay
  * makes the browser download the whole video on page load, even below the fold.)
+ * The poster (a real frame, 34 KB) is attached from the start, so the phone never shows an
+ * empty screen: not on a slow connection, a jump to the section or before the first frame.
  */
 export function PhoneVideo({
   onDark = false,
@@ -26,9 +28,6 @@ export function PhoneVideo({
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [reduced, setReduced] = useState(false);
-  // The poster is attached as the phone approaches the screen, so it isn't fetched
-  // on page load (it would compete with the hero for bandwidth).
-  const [near, setNear] = useState(false);
 
   useEffect(() => {
     const v = ref.current;
@@ -79,21 +78,10 @@ export function PhoneVideo({
     window.addEventListener(SCROLL_START, onScrollStart);
     window.addEventListener(SCROLL_END, onScrollEnd);
     io.observe(v);
-    const nearIo = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setNear(true);
-          nearIo.disconnect();
-        }
-      },
-      { rootMargin: "100% 0px" },
-    );
-    nearIo.observe(v);
     return () => {
       window.removeEventListener(SCROLL_START, onScrollStart);
       window.removeEventListener(SCROLL_END, onScrollEnd);
       io.disconnect();
-      nearIo.disconnect();
       v.removeEventListener("play", onPlay);
       v.removeEventListener("pause", onPause);
     };
@@ -120,7 +108,7 @@ export function PhoneVideo({
           ref={ref}
           className="absolute inset-0 h-full w-full object-cover"
           src={kbtVideo.src}
-          poster={near ? kbtVideo.poster : undefined}
+          poster={kbtVideo.poster}
           aria-label={kbtVideo.label}
           muted
           loop

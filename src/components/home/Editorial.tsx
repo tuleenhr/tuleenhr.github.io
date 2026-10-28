@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { path, personal, projects, work, type Project } from "@/content";
+import type { ReactNode } from "react";
+import { fiddlieWindows, path, personal, projects, work, type Project } from "@/content";
 import { ButtonLink } from "../ButtonLink";
 import { ReorderDemo } from "../case/FiddlieDemos";
 import { GitHubIcon, Reveal } from "../ui";
@@ -50,47 +51,85 @@ export function Editorial() {
 
 /* ---------------- Fiddlie ---------------- */
 
+/** A real screen in a browser-window frame: three dots and a label in the title bar. */
+function BrowserWindow({ label, className = "", children }: { label: string; className?: string; children: ReactNode }) {
+  return (
+    <figure className={`overflow-hidden rounded-[12px] bg-white shadow-[var(--shadow-lift)] ${className}`}>
+      <figcaption className="flex h-9 items-center gap-1.5 border-b border-hair bg-[#f6f5f8] px-4 text-[12.5px] text-fg-2">
+        <span aria-hidden="true" className="flex gap-1.5">
+          <span className="size-2.5 rounded-full bg-fg/15" />
+          <span className="size-2.5 rounded-full bg-fg/15" />
+          <span className="size-2.5 rounded-full bg-fg/15" />
+        </span>
+        <span className="ml-3 truncate">{label}</span>
+      </figcaption>
+      {children}
+    </figure>
+  );
+}
+
+/**
+ * Fiddlie: a desktop web app, so desktop windows on dusty pink (KBT is phones on lilac).
+ * The name and promise lead in large type, then the two sides of the portal as real screens:
+ * the studio's project list behind, set right, and the client's view of one project in front,
+ * lower left, with the live milestone-reorder demo where the real stage timeline sits. Only the
+ * front window shows a timeline.
+ */
 function Fiddlie() {
   const f = work.fiddlie;
+  const studio = fiddlieWindows.studio;
   return (
-    <article id={f.id} aria-labelledby="fiddlie-title" className="rounded-[24px] bg-[#f6e3e8] p-6 sm:p-8">
-      {/* Copy first, in two columns: the name and promise, then the summary and the way in. */}
+    <article id={f.id} aria-labelledby="fiddlie-title" className="rounded-[32px] bg-[#f0cbd7] p-6 sm:rounded-[40px] sm:p-10">
       <div className="grid gap-6 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-6">
-          <h3 id="fiddlie-title" className="text-[clamp(2.6rem,4.5vw,3.25rem)] leading-none font-bold tracking-[-0.055em]">
+        <div className="md:col-span-7">
+          <h3 id="fiddlie-title" className="text-[clamp(3rem,6vw,4.75rem)] leading-none font-bold tracking-[-0.055em]">
             {f.title}
           </h3>
-          <p className="mt-3 text-[15px] font-medium text-[#8e3557]">
+          <p className="mt-3 text-[15px] font-semibold text-[#7d2a4b]">
             {f.status} · {f.role} · {f.duration}
           </p>
-          <p className="mt-6 max-w-[24rem] text-[1.35rem] leading-[1.2] font-semibold tracking-[-0.015em] text-balance">{f.tagline}</p>
+          <p className="mt-6 max-w-[26rem] text-[clamp(1.45rem,2.4vw,2rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-balance">
+            {f.tagline}
+          </p>
         </div>
-        <div className="md:col-span-6">
-          <p className="leading-relaxed text-[#574a50]">{f.summary}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="md:col-span-5 md:pt-2">
+          <p className="leading-relaxed text-[#4f3a44]">{f.summary}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
             <ButtonLink href={f.story.href} variant="primary">
               {f.story.label} <ArrowRight className="size-4" aria-hidden="true" />
             </ButtonLink>
-            <p className="font-mono text-[12.5px] text-[#574a50]">{f.shortStack.join(" · ")}</p>
+            <p className="font-mono text-[12.5px] text-[#7d2a4b]">{f.shortStack.join(" · ")}</p>
           </div>
         </div>
       </div>
 
-      {/* One product window: the real screen's header, the live reorder demo exactly where the real
-          stage timeline sits, then the real milestone detail below it. */}
-      <figure className="mt-8 overflow-hidden rounded-[12px] bg-white shadow-[0_30px_60px_-36px_rgb(80_30_50/0.45)] ring-1 ring-[#e9d3da]">
-        <figcaption className="flex h-9 items-center gap-1.5 border-b border-hair bg-[#f6f5f8] px-4 text-[12.5px] text-fg-2">
-          <span aria-hidden="true" className="flex gap-1.5">
-            <span className="size-2.5 rounded-full bg-fg/15" />
-            <span className="size-2.5 rounded-full bg-fg/15" />
-            <span className="size-2.5 rounded-full bg-fg/15" />
-          </span>
-          <span className="ml-3 truncate">{f.screen.label}</span>
-        </figcaption>
-        <Image src={f.screenHead.src} alt={f.screenHead.alt} width={f.screenHead.width} height={f.screenHead.height} sizes="(min-width: 1024px) 820px, 92vw" className="h-auto w-full" />
-        <ReorderDemo tone="embedded" />
-        <Image src={f.screenDetail.src} alt={f.screenDetail.alt} width={f.screenDetail.width} height={f.screenDetail.height} sizes="(min-width: 1024px) 820px, 92vw" className="h-auto w-full" />
-      </figure>
+      {/* The studio's list behind (set right), the client's project in front (the one overlap). */}
+      <div className="relative mt-10 sm:mt-12">
+        {/* In the pink left free by the stagger, pointing down at the live timeline (from 640px). */}
+        <p className="absolute top-[4%] left-[2%] hidden -rotate-3 font-hand text-[clamp(1.6rem,2.4vw,2.1rem)] leading-none font-semibold text-[#7d2a4b] sm:block">
+          {f.note}
+          <svg
+            viewBox="0 0 50 60"
+            aria-hidden="true"
+            className="mt-2 ml-[45%] block w-10"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M8 4 C30 12 40 30 36 54 M28 46 L36 55 L44 46" />
+          </svg>
+        </p>
+        <BrowserWindow label={studio.label} className="ml-auto w-[78%] md:w-[58%]">
+          <Image src={studio.image.src} alt={studio.image.alt} width={studio.image.width} height={studio.image.height} sizes="(min-width: 1280px) 500px, 70vw" className="h-auto w-full" />
+        </BrowserWindow>
+        <BrowserWindow label={f.screen.label} className="relative z-10 -mt-[24%] w-full md:-mt-[19%] md:w-[86%]">
+          <Image src={f.screenHead.src} alt={f.screenHead.alt} width={f.screenHead.width} height={f.screenHead.height} sizes="(min-width: 1280px) 740px, 92vw" className="h-auto w-full" />
+          <ReorderDemo tone="embedded" />
+          <Image src={f.screenDetail.src} alt={f.screenDetail.alt} width={f.screenDetail.width} height={f.screenDetail.height} sizes="(min-width: 1280px) 740px, 92vw" className="h-auto w-full" />
+        </BrowserWindow>
+      </div>
     </article>
   );
 }
