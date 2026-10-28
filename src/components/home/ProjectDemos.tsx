@@ -23,6 +23,7 @@ export function RespawnDemo() {
   const [levelUp, setLevelUp] = useState(false);
   const [floats, setFloats] = useState<{ id: number; habit: string; amount: number }[]>([]);
   const [drop, setDrop] = useState(false);
+  const [bump, setBump] = useState(0);
   const nextId = useRef(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
@@ -35,6 +36,7 @@ export function RespawnDemo() {
     const mult = R.repeatMultipliers[Math.min(repeats, R.repeatMultipliers.length - 1)];
     const amount = Math.round(R.baseXp * mult);
     setLast({ habit, repeats });
+    setBump((b) => b + 1);
 
     if (!prefersReducedMotion()) {
       const id = nextId.current++;
@@ -64,22 +66,25 @@ export function RespawnDemo() {
 
   return (
     <div>
-      <div className={`rounded-[22px] bg-[#2a2152] p-4 text-white transition-shadow sm:p-5 ${levelUp ? "respawn-levelup" : ""}`}>
-        <div className="flex items-center gap-3">
+      <div className={`rounded-[24px] bg-[#251f3a] p-4 text-white ring-1 ring-white/10 transition-shadow sm:p-5 ${levelUp ? "respawn-levelup" : ""}`}>
+        <div className="flex items-center gap-4">
+          {/* Re-keyed on every log, so it bumps (see .respawn-bump). */}
           <span
-            className={`flex size-12 shrink-0 flex-col items-center justify-center rounded-[14px] leading-none text-[#2a2152] transition-colors ${
+            key={bump}
+            className={`flex size-14 shrink-0 flex-col items-center justify-center rounded-[16px] leading-none text-[#1a1625] shadow-[0_4px_0_#b8417f] transition-colors ${
               levelUp ? "bg-white" : "bg-rs-pink"
-            }`}
+            } ${bump ? "respawn-bump" : ""}`}
           >
-            <span className="font-mono text-[11px]">LV</span>
-            <span className="text-[22px] font-extrabold">{level}</span>
+            <span className="font-mono text-[11px] font-semibold">LV</span>
+            <span className="text-[26px] font-extrabold">{level}</span>
             <span className="sr-only">{R.levelLabel} {level}</span>
           </span>
           <div className="min-w-0 flex-1">
-            <div className="flex justify-between text-[13px]">
-              <span className="font-semibold">{R.progressLabel}</span>
-              <span className="font-mono tabular-nums">
-                {xp} / {R.xpPerLevel} XP
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-[13px] font-semibold text-white/75">{R.progressLabel}</span>
+              <span className="font-mono text-[15px] font-semibold tabular-nums">
+                {xp}
+                <span className="text-white/55"> / {R.xpPerLevel} XP</span>
               </span>
             </div>
             <div
@@ -88,14 +93,14 @@ export function RespawnDemo() {
               aria-valuemin={0}
               aria-valuemax={R.xpPerLevel}
               aria-valuenow={xp}
-              className="mt-2 grid grid-cols-5 gap-1"
+              className="mt-2 grid grid-cols-5 gap-1.5"
             >
               {Array.from({ length: SEGMENTS }, (_, i) => {
                 const fill = Math.max(0, Math.min(1, (xp - i * per) / per));
                 return (
-                  <span key={i} className="h-3 overflow-hidden rounded-[4px] bg-white/15">
+                  <span key={i} className="h-4 overflow-hidden rounded-[5px] bg-white/12">
                     <span
-                      className="block h-full rounded-[4px] bg-gradient-to-r from-rs-violet to-rs-pink motion-safe:transition-[width] motion-safe:duration-300"
+                      className="block h-full rounded-[5px] bg-gradient-to-r from-rs-violet to-rs-pink motion-safe:transition-[width] motion-safe:duration-300"
                       style={{ width: `${fill * 100}%` }}
                     />
                   </span>
@@ -105,7 +110,7 @@ export function RespawnDemo() {
           </div>
         </div>
 
-        <div role="group" aria-label={R.groupLabel} className="mt-7 grid grid-cols-3 gap-2">
+        <div role="group" aria-label={R.groupLabel} className="mt-8 grid grid-cols-3 gap-2.5">
           {R.habits.map((h) => {
             const on = last?.habit === h;
             return (
@@ -114,10 +119,10 @@ export function RespawnDemo() {
                   type="button"
                   onClick={() => log(h)}
                   aria-pressed={on}
-                  className={`w-full rounded-[14px] py-3 text-sm font-semibold transition-[transform,background-color,box-shadow] duration-150 active:translate-y-1 active:shadow-none ${
+                  className={`w-full rounded-[14px] py-3.5 text-sm font-semibold transition-[transform,background-color,box-shadow] duration-150 active:translate-y-1 active:shadow-none ${
                     on
                       ? "bg-rs-violet text-[#1a1625] shadow-[0_4px_0_#7c5ce6]"
-                      : "bg-[#3a3070] text-white shadow-[0_4px_0_#1a1440] hover:bg-[#463b84]"
+                      : "bg-[#3a3070] text-white shadow-[0_4px_0_#16112e] hover:bg-[#463b84]"
                   } [--focus:#f9a8d4]`}
                 >
                   {on && <span aria-hidden="true">✓ </span>}
@@ -129,7 +134,7 @@ export function RespawnDemo() {
                     <span
                       key={f.id}
                       aria-hidden="true"
-                      className="xp-float pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 font-mono text-[13px] font-semibold whitespace-nowrap text-[#f9a8d4]"
+                      className="xp-float pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 font-mono text-[13px] font-semibold whitespace-nowrap text-[#f9a8d4]"
                     >
                       +{f.amount} XP
                     </span>
@@ -138,7 +143,7 @@ export function RespawnDemo() {
             );
           })}
           {/* The categories the demo leaves out: the real app has nine. */}
-          <span className="flex items-center justify-center rounded-[14px] border border-dashed border-white/25 px-2 text-center text-[13px] leading-tight text-white/70">
+          <span className="flex items-center justify-center rounded-[14px] border border-dashed border-white/25 px-2 text-center text-[13px] leading-tight text-white/65">
             {R.more}
           </span>
         </div>
@@ -146,7 +151,7 @@ export function RespawnDemo() {
           {status || R.hint}
         </p>
       </div>
-      <p className="mt-2.5 text-[13px] text-fg-2">{R.caption}</p>
+      <p className="mt-3 text-[13px] text-white/60">{R.caption}</p>
     </div>
   );
 }
@@ -161,7 +166,7 @@ const hourLabel = (h: number) => (h === 12 ? "12" : h < 12 ? `${h}am` : `${h - 1
  * timeline and the first step. It assembles once when it scrolls into view (under 600ms, no typing)
  * and can be replayed. Screen readers get the whole brief at once.
  */
-export function SidekickBrief() {
+export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(4); // fully shown until JS decides otherwise
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -201,17 +206,20 @@ export function SidekickBrief() {
 
   return (
     <div ref={ref}>
-      <div className="rounded-[22px] bg-white p-4 shadow-[0_22px_44px_-30px_rgb(20_60_50/0.55)] sm:p-5">
+      <div className={`rounded-[22px] bg-white p-5 shadow-[var(--shadow-lift)] sm:p-6 ${sheetClassName}`}>
         <p className="sr-only">
           {S.label}: {S.text}
         </p>
         <div aria-hidden="true">
-          <div className="flex items-center justify-between gap-3">
-            <span className="font-mono text-xs tracking-[0.06em] text-[#1f5c4a] uppercase">{B.eyebrow}</span>
+          <div className="flex items-center justify-between gap-3 border-b border-[#e3efe9] pb-3">
+            <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.06em] text-[#1f5c4a] uppercase">
+              <span className="size-2 rounded-full bg-[#2f9e78]" />
+              {B.eyebrow}
+            </span>
             <span className="text-xs text-fg-2">{B.sample}</span>
           </div>
-          <p className={`mt-2 text-lg leading-snug font-bold ${show(1)}`}>{B.headline}</p>
-          <ol className="mt-3 grid gap-2">
+          <p className={`mt-4 text-[1.45rem] leading-tight font-bold tracking-[-0.02em] ${show(1)}`}>{B.headline}</p>
+          <ol className="mt-4 grid gap-2.5">
             {B.priorities.map((p, i) => (
               <li key={p.text} className={`flex items-center gap-2.5 text-[15px] ${show(2)}`} style={{ transitionDelay: `${i * 60}ms` }}>
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-[#e2efea] text-[13px] font-extrabold text-[#1f5c4a]">
@@ -261,7 +269,7 @@ export function SidekickBrief() {
       <button
         type="button"
         onClick={play}
-        className="mt-3 rounded-full border border-[#1f5c4a]/40 px-4 py-2 text-sm font-semibold text-[#1f5c4a] transition-colors hover:border-[#1f5c4a] hover:bg-white"
+        className="mt-4 rounded-full border border-[#1f5c4a]/40 px-4 py-2 text-sm font-semibold text-[#1f5c4a] transition-colors hover:border-[#1f5c4a] hover:bg-white"
       >
         {B.replay}
       </button>

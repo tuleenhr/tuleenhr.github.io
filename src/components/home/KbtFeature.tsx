@@ -48,7 +48,7 @@ export function KbtFeature() {
               <p className="mt-4 leading-relaxed text-[#3a3449]">{k.body}</p>
               <p className="mt-4 leading-relaxed text-[#3a3449]">
                 <span className="font-semibold text-fg">{work.myPartLabel}: </span>
-                {k.myPart}
+                {k.myPartShort}
               </p>
               <p className="mt-6 font-mono text-[12.5px] text-stage-ink">{k.stack.join(" · ")}</p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -65,7 +65,8 @@ export function KbtFeature() {
             {/* The shopper flow: the product page behind (the one overlap), the video in front. */}
             <div className="flex justify-center lg:col-span-7">
               <div className="relative flex items-start">
-                <figure className="relative z-0 -mr-20 w-[132px] -translate-y-8 -rotate-[5deg] sm:-mr-16 sm:w-[clamp(180px,17.5vw,250px)] lg:-translate-y-28">
+                {/* From 640px only: on a phone there's room for just a sliver of it beside the video. */}
+                <figure className="relative z-0 -mr-16 hidden w-[clamp(180px,17.5vw,250px)] -rotate-[5deg] sm:block lg:-translate-y-28">
                   <PhoneFrame className="shadow-[var(--shadow-lift)]!" screenStyle={{ aspectRatio: `${k.entry.width} / ${k.entry.height}` }}>
                     <Image
                       src={k.entry.src}
@@ -78,8 +79,11 @@ export function KbtFeature() {
                   </PhoneFrame>
                 </figure>
                 <PhoneVideo gallery className="relative z-10 mx-0! w-[min(60vw,236px)]! sm:w-[clamp(220px,21vw,300px)]!" />
-                {/* Under the back phone, level with the video's base, clear of it (from 768px). */}
-                <QrCode url={k.qr.url} caption={k.qr.caption} className="absolute bottom-[58px] left-0" captionClassName="text-stage-ink" />
+                {/* Centred under the part of the back phone the video leaves visible, level with the
+                    video's base (from 768px). */}
+                <div className="absolute bottom-[58px] left-0 flex w-[calc(clamp(180px,17.5vw,250px)-4rem)] justify-center">
+                  <QrCode url={k.qr.url} caption={k.qr.caption} captionClassName="text-stage-ink" />
+                </div>
               </div>
             </div>
           </article>

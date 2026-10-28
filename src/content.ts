@@ -189,7 +189,7 @@ export const liveKbtUrl = "https://fit.kbtcloset.com/hajruss";
 export const intro = {
   label: "Software engineer & co-founder",
   name: ["Tuleen", "Rowaihy"],
-  line: "I like turning ideas into things people can actually use. Right now I'm building KBT and studying Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
+  line: "I like turning ideas into things people actually use. I'm building KBT while studying Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
   /** The same, shortened for phones so the KBT figure comes up sooner. */
   lineShort: "I'm building KBT and studying Computer Science at King's College London, on exchange at UC San Diego.",
   /** The KBT stage beside the name: the app card's header says whose it is and that it's live. */
@@ -201,6 +201,8 @@ export const intro = {
     note: "one scan, your size for every piece",
     /** A real screen from the live Hajruss flow. */
     phone: {
+      /** Says the phone is a fixed screen, not following the S / M / L control. */
+      label: "Example result",
       src: "/kbt/kbt-size-result.jpg",
       alt: "KBT on a phone: your best size, Size M, for a Hajruss long sleeve shirt, with a Get size M on Hajruss button",
       width: 600,
@@ -421,6 +423,8 @@ export const work = {
     body: "Fashion brands add a “Check My Fit” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. It's live with our launch partner, Hajruss.",
     myPart:
       "I lead product and engineering. I built the fit engine, which compares a scan with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow, the brand dashboard and the AWS deployment.",
+    /** The home card's version of myPart (the full one is on /kbt). */
+    myPartShort: "I lead product and engineering, and built the fit engine, the platform API and the AWS deployment.",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Bodygram", "AWS"],
     story: { label: "Open the case study", href: "/kbt" },
     live: { label: "Try it live", href: liveKbtUrl },

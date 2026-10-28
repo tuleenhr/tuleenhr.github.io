@@ -72,8 +72,8 @@ export function Hero() {
             </p>
 
             {/* In front of the phone, so the phone tucks behind its right edge and never covers a callout. */}
-            <div className="relative z-10 w-full rounded-[24px] bg-white p-3 shadow-[var(--shadow-lift)] sm:w-[64%] sm:rounded-[28px] sm:p-4">
-              <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 px-1 sm:mb-4">
+            <div className="relative z-10 w-full rounded-[24px] bg-white p-3 shadow-[var(--shadow-lift)] sm:w-[64%] sm:rounded-[28px] sm:p-3">
+              <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 px-1.5 pt-1">
                 <span className="text-xl font-bold tracking-[-0.03em]">{s.title}</span>
                 <span className="text-sm text-fg-2">{s.role}</span>
                 <a
@@ -92,16 +92,20 @@ export function Hero() {
             </div>
 
             {/* The one real product screen: KBT's result in the live Hajruss flow. */}
-            <Drift max={10} className="absolute -top-6 right-3 z-20 w-[100px] sm:top-[-7%] sm:right-[15%] sm:z-0 sm:w-[30%]">
-              <div className="rotate-[4deg] rounded-[20px] bg-[#1e1b22] p-[5px] shadow-[var(--shadow-lift)] sm:rounded-[34px] sm:p-[7px]">
+            <Drift max={10} className="absolute -top-6 right-3 z-20 w-[100px] sm:top-[-7%] sm:right-[17%] sm:z-0 sm:w-[26%]">
+              <div className="relative rotate-[4deg] rounded-[20px] bg-[#1e1b22] p-[5px] shadow-[var(--shadow-lift)] sm:rounded-[34px] sm:p-[7px]">
                 <Image
                   src={s.phone.src}
                   alt={s.phone.alt}
                   width={s.phone.width}
                   height={s.phone.height}
-                  sizes="(min-width: 1024px) 220px, (min-width: 640px) 28vw, 100px"
+                  sizes="(min-width: 1024px) 200px, (min-width: 640px) 26vw, 100px"
                   className="block h-auto w-full rounded-[15px] sm:rounded-[27px]"
                 />
+                {/* A fixed screen from the live flow: it doesn't follow the S / M / L control. */}
+                <p className="absolute -bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-fg shadow-[var(--shadow-rest)] sm:text-xs">
+                  {s.phone.label}
+                </p>
               </div>
             </Drift>
           </div>

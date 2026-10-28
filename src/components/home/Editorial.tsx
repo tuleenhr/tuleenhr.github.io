@@ -13,7 +13,8 @@ import { RespawnDemo, SidekickBrief } from "./ProjectDemos";
  * The editorial grid under KBT. On a 12-column grid from 1280px:
  * left 8 — Fiddlie, then Respawn and Sidekick side by side; right 4 — About, then Journey.
  * From 768px to 1280px the projects run full width and About and Journey sit side by side under them;
- * below 768px everything stacks in reading order.
+ * below 768px everything stacks in reading order. From 1280px Journey stretches to the bottom of the
+ * projects column, its rows sharing the extra height, so the two columns end together.
  */
 export function Editorial() {
   const grid: Project[] = projects.grid;
@@ -22,12 +23,13 @@ export function Editorial() {
 
   return (
     <div className="theme-light px-5 sm:px-8 xl:px-12">
-      <div className="mx-auto mt-8 grid max-w-[1344px] gap-8 xl:grid-cols-12 xl:items-start">
+      <div className="mx-auto mt-8 grid max-w-[1344px] gap-8 xl:grid-cols-12">
         <div className="grid gap-8 xl:col-span-8">
           <Reveal>
             <Fiddlie />
           </Reveal>
-          <div className="grid gap-8 md:grid-cols-2">
+          {/* Extra room above, for Sidekick's brief breaking out of its card's top edge. */}
+          <div className="grid gap-x-8 gap-y-16 pt-6 md:grid-cols-2">
             <Reveal>
               <Respawn project={respawn} />
             </Reveal>
@@ -36,11 +38,11 @@ export function Editorial() {
             </Reveal>
           </div>
         </div>
-        <div className="grid items-start gap-8 md:grid-cols-2 xl:col-span-4 xl:grid-cols-1">
+        <div className="grid items-start gap-8 md:grid-cols-2 xl:col-span-4 xl:grid-cols-1 xl:grid-rows-[auto_1fr] xl:items-stretch">
           <Reveal>
             <About />
           </Reveal>
-          <Reveal>
+          <Reveal className="xl:h-full">
             <Journey />
           </Reveal>
         </div>
@@ -85,8 +87,14 @@ function Fiddlie() {
           <h3 id="fiddlie-title" className="text-[clamp(3rem,6vw,4.75rem)] leading-none font-bold tracking-[-0.055em]">
             {f.title}
           </h3>
-          <p className="mt-3 text-[15px] font-semibold text-[#7d2a4b]">
-            {f.status} · {f.role} · {f.duration}
+          {/* Each item stays on one line, so a wrap never splits "6 weeks". */}
+          <p className="mt-3 flex flex-wrap gap-x-1.5 text-[15px] font-semibold text-[#7d2a4b]">
+            {[f.status, ...f.role.split(" · "), f.duration].map((item, i, all) => (
+              <span key={item} className="whitespace-nowrap">
+                {item}
+                {i < all.length - 1 && <span aria-hidden="true"> ·</span>}
+              </span>
+            ))}
           </p>
           <p className="mt-6 max-w-[26rem] text-[clamp(1.45rem,2.4vw,2rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-balance">
             {f.tagline}
@@ -121,10 +129,10 @@ function Fiddlie() {
             <path d="M8 4 C30 12 40 30 36 54 M28 46 L36 55 L44 46" />
           </svg>
         </p>
-        <BrowserWindow label={studio.label} className="ml-auto w-[78%] md:w-[58%]">
+        <BrowserWindow label={studio.label} className="ml-auto w-[82%] md:w-[64%]">
           <Image src={studio.image.src} alt={studio.image.alt} width={studio.image.width} height={studio.image.height} sizes="(min-width: 1280px) 500px, 70vw" className="h-auto w-full" />
         </BrowserWindow>
-        <BrowserWindow label={f.screen.label} className="relative z-10 -mt-[24%] w-full md:-mt-[19%] md:w-[86%]">
+        <BrowserWindow label={f.screen.label} className="relative z-10 -mt-[18%] w-full md:-mt-[15%] md:w-[84%]">
           <Image src={f.screenHead.src} alt={f.screenHead.alt} width={f.screenHead.width} height={f.screenHead.height} sizes="(min-width: 1280px) 740px, 92vw" className="h-auto w-full" />
           <ReorderDemo tone="embedded" />
           <Image src={f.screenDetail.src} alt={f.screenDetail.alt} width={f.screenDetail.width} height={f.screenDetail.height} sizes="(min-width: 1280px) 740px, 92vw" className="h-auto w-full" />
@@ -152,43 +160,51 @@ function CodeLink({ href, title, className }: { href: string; title: string; cla
   );
 }
 
+/**
+ * Respawn: a game, so a dark card in the app's own violet and pink. Copy first, then the live XP
+ * HUD as the main visual (it's the real interaction, not a screenshot).
+ */
 function Respawn({ project: p }: { project: Project }) {
   const r = work.respawn;
   return (
-    <article aria-labelledby="respawn-title" className="flex h-full flex-col rounded-[28px] bg-[#e6e8fa] p-6">
-      <h3 id="respawn-title" className="text-[2.25rem] leading-none font-bold tracking-[-0.05em]">
+    <article aria-labelledby="respawn-title" className="flex h-full flex-col rounded-[32px] bg-rs-bg p-6 text-[#f4f1ff] sm:p-8">
+      <p className="font-mono text-xs tracking-[0.08em] text-rs-violet uppercase">{r.label}</p>
+      <h3 id="respawn-title" className="mt-3 text-[clamp(2.5rem,4vw,3.25rem)] leading-none font-bold tracking-[-0.05em]">
         {r.title}
       </h3>
-      <p className="mt-2 text-[17px] font-semibold">{r.tagline}</p>
-      <p className="mt-2 text-[15px] leading-relaxed text-fg-2">{p.description}</p>
-      <div className="mt-5">
+      <p className="mt-2 text-lg font-semibold text-rs-pink">{r.tagline}</p>
+      <p className="mt-3 text-[15px] leading-relaxed text-white/72">{p.description}</p>
+      <div className="mt-7">
         <RespawnDemo />
       </div>
-      <p className="mt-5 text-right font-hand text-2xl leading-none font-semibold text-[#4636a0]" style={{ transform: "rotate(-3deg)" }}>
-        {r.note}
-      </p>
+      <p className="mt-4 -rotate-3 text-right font-hand text-2xl leading-none font-semibold text-rs-pink">{r.note}</p>
       {/* Same footer as Sidekick's: the code link, then one line of what it runs on. */}
-      <div className="mt-auto flex flex-col items-start gap-2 pt-5">
-        <CodeLink href={r.href} title={r.title} className="text-[#4636a0]" />
-        <p className="text-[13px] text-fg-2">{p.stack.join(" · ")}</p>
+      <div className="mt-auto flex flex-col items-start gap-2 pt-6">
+        <CodeLink href={r.href} title={r.title} className="text-rs-violet [--focus:#f9a8d4]" />
+        <p className="text-[13px] text-white/60">{p.stack.join(" · ")}</p>
       </div>
     </article>
   );
 }
 
+/**
+ * Sidekick: the opposite composition. The sample morning brief leads as a white briefing sheet,
+ * tilted a degree and breaking out of the mint card's top edge (the one overlap); the copy follows.
+ */
 function Sidekick({ project: p }: { project: Project }) {
   const s = work.sidekick;
   return (
-    <article aria-labelledby="sidekick-title" className="flex h-full flex-col rounded-[28px] bg-[#e2efea] p-6">
-      <h3 id="sidekick-title" className="text-[2.25rem] leading-none font-bold tracking-[-0.05em]">
+    <article aria-labelledby="sidekick-title" className="flex h-full flex-col rounded-[32px] bg-[#cfeadf] p-6 sm:p-8">
+      <div className="-mt-16 sm:-mt-[72px]">
+        <SidekickBrief sheetClassName="-rotate-1" />
+      </div>
+      <p className="mt-8 font-mono text-xs tracking-[0.08em] text-[#1f5c4a] uppercase">{s.label}</p>
+      <h3 id="sidekick-title" className="mt-3 text-[clamp(2.5rem,4vw,3.25rem)] leading-none font-bold tracking-[-0.05em] text-[#10382c]">
         {s.title}
       </h3>
-      <p className="mt-2 text-[17px] font-semibold">{s.tagline}</p>
-      <p className="mt-2 text-[15px] leading-relaxed text-[#44524d]">{p.description}</p>
-      <div className="mt-5">
-        <SidekickBrief />
-      </div>
-      <div className="mt-auto flex flex-col items-start gap-2 pt-5">
+      <p className="mt-2 text-lg font-semibold text-[#1f5c4a]">{s.tagline}</p>
+      <p className="mt-3 text-[15px] leading-relaxed text-[#36514a]">{p.description}</p>
+      <div className="mt-auto flex flex-col items-start gap-2 pt-6">
         <CodeLink href={s.href} title={s.title} className="text-[#1f5c4a]" />
         <p className="text-[13px] text-[#44524d]">
           {s.integrationsLabel} {s.integrations.join(" and ")} · {s.model}
@@ -269,17 +285,17 @@ const PLANE_PATH = "M7 0 2 -1 -1 -6 -3 -6 -1.5 -1 -5 -1 -6.5 -3 -8 -3 -7 0 -8 3 
 function Journey() {
   const rows = path.rows;
   return (
-    <section id="journey" aria-labelledby="journey-title" className="rounded-[24px] bg-[#f1eff5] p-6 sm:p-8">
+    <section id="journey" aria-labelledby="journey-title" className="rounded-[24px] bg-[#f1eff5] p-6 sm:p-8 xl:flex xl:h-full xl:flex-col">
       <SectionTitle id="journey-title" number={path.number}>
         {path.heading}
       </SectionTitle>
-      <ol className="mt-7">
+      <ol className="mt-7 xl:flex xl:flex-1 xl:flex-col">
         {rows.map((r, i) => {
           const current = "current" in r && r.current;
           const last = i === rows.length - 1;
           const photo = "photo" in r ? r.photo : undefined;
           return (
-            <li key={r.title + r.dates} className={`relative grid grid-cols-[28px_minmax(0,1fr)_auto] gap-x-4 ${last ? "" : "pb-7"}`}>
+            <li key={r.title + r.dates} className={`relative grid grid-cols-[28px_minmax(0,1fr)_auto] gap-x-4 ${last ? "" : "pb-7 xl:flex-1"}`}>
               {!last && <Connector flip={i % 2 === 1} />}
               {/* Marker: a ring, filled for the role I'm in now; the exchange year ends the path with the route's plane. */}
               <span aria-hidden="true" className="relative z-10 mt-[3px] flex size-7 items-center justify-center">
