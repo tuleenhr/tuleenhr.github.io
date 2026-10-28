@@ -7,6 +7,7 @@ import { ReorderDemo } from "../case/FiddlieDemos";
 import { CodeLink } from "../CodeLink";
 import { Reveal } from "../ui";
 import { CityRoute } from "./CityRoute";
+import { Doodles } from "./Doodles";
 import { PhotoGallery } from "./PhotoGallery";
 import { RespawnDemo, SidekickBrief } from "./ProjectDemos";
 
@@ -162,13 +163,14 @@ function Respawn({ project: p }: { project: Project }) {
         <span className="sm:hidden">{p.short}</span>
         <span className="hidden sm:inline">{p.description}</span>
       </p>
-      <div className="mt-6">
+      {/* Centred in any height the row gives the card beyond its own content. */}
+      <div className="my-auto pt-6">
         <RespawnDemo
           note={<span className="-rotate-3 font-hand text-[1.4rem] leading-none font-semibold whitespace-nowrap text-rs-pink">{r.note}</span>}
         />
       </div>
       {/* Same footer as Sidekick's: the code link, then one line of what it runs on. */}
-      <div className="mt-auto flex flex-col items-start gap-2 pt-5">
+      <div className="flex flex-col items-start gap-2 pt-6">
         <CodeLink href={r.href} title={r.title} className="text-rs-violet [--focus:#f9a8d4]" />
         <p className="text-[13px] text-white/60">{p.stack.join(" · ")}</p>
       </div>
@@ -246,6 +248,8 @@ function About() {
         <span className="sm:hidden">{a.bodyShort}</span>
         <span className="hidden sm:inline">{a.body}</span>
       </p>
+      {/* The three things in its last line, drawn. */}
+      <Doodles className="mt-4" />
 
       <div className="mt-7 border-t border-[#e4dcd2] pt-6">
         <p className="font-hand text-[1.6rem] leading-none font-semibold text-accent-deep">{a.note}</p>

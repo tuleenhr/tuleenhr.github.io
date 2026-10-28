@@ -25,12 +25,11 @@ const formatters = C.map(
 
 /**
  * San Diego → London → Riyadh on the dashed route from the original site, each city with its
- * live local time. Every city is a toggle: choosing one marks its dot and shows its one confirmed
- * line under the route, in place. Times render on the client only and update on the minute.
+ * live local time; the city I'm in now has the filled dot. Times render on the client only and
+ * update on the minute.
  */
 export function CityRoute() {
   const [times, setTimes] = useState<string[] | null>(null);
-  const [selected, setSelected] = useState(() => Math.max(0, C.findIndex((c) => c.current)));
 
   useEffect(() => {
     const tick = () => {
@@ -61,9 +60,8 @@ export function CityRoute() {
               <circle
                 cx={d.x}
                 cy={d.y}
-                r={i === selected ? 6 : 4.5}
-                className="transition-[r] duration-200"
-                fill={i === selected ? "#5b4bb7" : "#faf9f7"}
+                r={C[i].current ? 6 : 4.5}
+                fill={C[i].current ? "#5b4bb7" : "#faf9f7"}
                 stroke="#5b4bb7"
                 strokeWidth="2"
               />
@@ -72,34 +70,21 @@ export function CityRoute() {
         </svg>
 
         <ul>
-          {C.map((c, i) => {
-            const on = i === selected;
-            return (
-              <li
-                key={c.name}
-                className="absolute -translate-x-1/2"
-                style={{ left: `${(DOTS[i].x / W) * 100}%`, top: `${((DOTS[i].y + 10) / H) * 100}%` }}
-              >
-                <button
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setSelected(i)}
-                  className="flex min-h-11 flex-col items-center rounded-lg px-2 py-1 leading-tight"
-                >
-                  <span className={`text-[13px] whitespace-nowrap ${on ? "font-semibold text-fg" : "text-fg-2 hover:text-fg"}`}>{c.name}</span>
-                  <span className="mt-0.5 flex h-5 items-center gap-1.5 font-mono text-[13px] text-fg tabular-nums">
-                    {times && <time>{times[i]}</time>}
-                    {c.current && <span className="rounded-full bg-accent/40 px-1.5 text-[11px] leading-4 font-medium">{personal.currentLabel}</span>}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
+          {C.map((c, i) => (
+            <li
+              key={c.name}
+              className="absolute flex -translate-x-1/2 flex-col items-center px-2 py-1 leading-tight"
+              style={{ left: `${(DOTS[i].x / W) * 100}%`, top: `${((DOTS[i].y + 10) / H) * 100}%` }}
+            >
+              <span className={`text-[13px] whitespace-nowrap ${c.current ? "font-semibold text-fg" : "text-fg-2"}`}>{c.name}</span>
+              <span className="mt-0.5 flex h-5 items-center gap-1.5 font-mono text-[13px] text-fg tabular-nums">
+                {times && <time>{times[i]}</time>}
+                {c.current && <span className="rounded-full bg-accent/40 px-1.5 text-[11px] leading-4 font-medium">{personal.currentLabel}</span>}
+              </span>
+            </li>
+          ))}
         </ul>
       </div>
-      <p aria-live="polite" className="mt-4 text-[14.5px] text-fg-2 sm:mt-2">
-        <span className="font-semibold text-fg">{C[selected].name}:</span> {C[selected].detail}
-      </p>
     </div>
   );
 }

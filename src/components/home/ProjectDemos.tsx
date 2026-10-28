@@ -151,9 +151,9 @@ export function RespawnDemo({ note }: { note?: ReactNode }) {
           {status || R.hint}
         </p>
       </div>
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <p className="text-[13px] text-white/60">{R.caption}</p>
-        {note}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <p className="text-[13px] whitespace-nowrap text-white/60">{R.caption}</p>
+        <span className="ml-auto">{note}</span>
       </div>
     </div>
   );
@@ -164,25 +164,44 @@ const span = B.day.end - B.day.start;
 const at = (h: number) => `${((h - B.day.start) / span) * 100}%`;
 const hourLabel = (h: number) => (h === 12 ? "12" : h < 12 ? `${h}am` : `${h - 12}pm`);
 
-/** When each part of the brief fades in on Replay (ms): the summary, then the priorities, then the day. */
-const REPLAY_AT = { headline: 0, priorities: [200, 260], day: 440 };
+/** How long the preparing state shows (ms), then when each part fades in after it. */
+const PREPARE_MS = 550;
+const REVEAL_AT = { headline: 0, priorities: [160, 220], day: 400 };
 const part = (ms: number) => ({ "--brief-delay": `${ms}ms` }) as CSSProperties;
 
 /**
- * Sidekick's sample morning brief, in parts: headline, priorities, the free block on today's
- * timeline and the first step. It shows complete; Replay fades the parts in again in reading order
- * (opacity only, about 0.75s, so nothing moves). With reduced motion it simply stays complete.
- * Screen readers get the whole brief at once.
+ * Sidekick's sample morning brief: the request, then the brief in parts (headline, priorities, the
+ * free block on today's timeline and the first step). It shows complete. "Ask for a sample brief"
+ * plays the exchange inside the same fixed sheet: a short preparing state over the brief's place,
+ * then the parts fade back in reading order (opacity only, about 1.2s in all, nothing moves or
+ * resizes). It is a sample: nothing is fetched. With reduced motion the brief simply stays complete.
+ * Screen readers get the whole brief at once, and hear "preparing" and "ready".
  */
 export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string }) {
-  // Bumped by Replay: the new key remounts the parts, restarting their fades. 0 = first render, no fade.
+  // "idle" until asked; "preparing" for PREPARE_MS; then "reveal", keyed by run so the fades restart.
+  const [phase, setPhase] = useState<"idle" | "preparing" | "reveal">("idle");
   const [run, setRun] = useState(0);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  function ask() {
+    clearTimeout(timer.current);
+    if (prefersReducedMotion()) return;
+    setPhase("preparing");
+    timer.current = setTimeout(() => {
+      setRun((r) => r + 1);
+      setPhase("reveal");
+    }, PREPARE_MS);
+  }
 
   return (
     <div>
       <div className={`rounded-[22px] bg-white p-5 shadow-[var(--shadow-lift)] sm:p-6 ${sheetClassName}`}>
         <p className="sr-only">
           {S.label}: {S.text}
+        </p>
+        <p aria-live="polite" className="sr-only">
+          {phase === "preparing" ? B.preparing : phase === "reveal" ? B.ready : ""}
         </p>
         <div aria-hidden="true">
           <div className="flex items-center justify-between gap-3 border-b border-[#e3efe9] pb-3">
@@ -192,64 +211,87 @@ export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string
             </span>
             <span className="text-xs text-fg-2">{B.sample}</span>
           </div>
-          <div key={run} className={run ? "brief-replay" : ""}>
-            <p className="brief-part mt-4 text-[1.45rem] leading-tight font-bold tracking-[-0.02em]" style={part(REPLAY_AT.headline)}>
-              {B.headline}
+          {/* The sample request, always there, so the sheet keeps one height. */}
+          <p className="mt-3 flex justify-end">
+            <span className="rounded-[14px_14px_4px_14px] bg-[#e2efea] px-3 py-1.5 text-[13.5px] font-medium text-[#10382c]">{B.request}</span>
+          </p>
+          <div className="relative">
+            {/* The preparing state sits over the brief's place; the brief fades out under it. */}
+            <p
+              className={`absolute inset-x-0 top-4 flex items-center gap-2.5 text-[14px] font-medium text-[#36514a] transition-opacity duration-200 ${
+                phase === "preparing" ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            >
+              <span className="brief-dots inline-flex gap-1">
+                <span className="size-1.5 rounded-full bg-[#2f9e78]" />
+                <span className="size-1.5 rounded-full bg-[#2f9e78]" />
+                <span className="size-1.5 rounded-full bg-[#2f9e78]" />
+              </span>
+              {B.preparing}
             </p>
-            <ol className="mt-4 grid gap-2.5">
-              {B.priorities.map((p, i) => (
-                <li key={p.text} className="brief-part flex items-center gap-2.5 text-[15px]" style={part(REPLAY_AT.priorities[i] ?? REPLAY_AT.priorities[1])}>
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-[#e2efea] text-[13px] font-extrabold text-[#1f5c4a]">
-                    {i + 1}
-                  </span>
-                  <span className="min-w-0 flex-1">{p.text}</span>
-                  <span
-                    className={`shrink-0 text-[12.5px] ${p.urgent ? "rounded-full bg-[#f6e3e8] px-2 py-0.5 font-semibold text-[#a63e66]" : "text-fg-2"}`}
-                  >
-                    {p.tag}
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <div className="brief-part mt-4" style={part(REPLAY_AT.day)}>
-              <div className="relative h-4 font-mono text-xs text-fg-2">
-                {B.day.ticks.map((h, i) => (
-                  <span
-                    key={h}
-                    className="absolute"
-                    style={
-                      i === 0
-                        ? { left: 0 }
-                        : i === B.day.ticks.length - 1
-                          ? { right: 0 }
-                          : { left: at(h), transform: "translateX(-50%)" }
-                    }
-                  >
-                    {hourLabel(h)}
-                  </span>
-                ))}
-              </div>
-              <div className="relative mt-1 h-7 rounded-lg bg-[#f1eff5]">
-                <span
-                  className="absolute inset-y-0 flex items-center justify-center rounded-lg bg-[#1f5c4a] text-xs font-semibold whitespace-nowrap text-white"
-                  style={{ left: at(B.free.from), width: `${((B.free.to - B.free.from) / span) * 100}%` }}
-                >
-                  {B.free.label}
-                </span>
-              </div>
-              <p className="mt-3 text-[14px] text-fg-2">
-                <b className="text-fg">{B.firstStepLabel}</b> {B.firstStep}
+            <div
+              key={run}
+              className={`transition-opacity duration-150 ${phase === "preparing" ? "opacity-0" : "opacity-100"} ${phase === "reveal" ? "brief-replay" : ""}`}
+            >
+              <p className="brief-part mt-4 text-[1.45rem] leading-tight font-bold tracking-[-0.02em]" style={part(REVEAL_AT.headline)}>
+                {B.headline}
               </p>
+              <ol className="mt-4 grid gap-2.5">
+                {B.priorities.map((p, i) => (
+                  <li key={p.text} className="brief-part flex items-center gap-2.5 text-[15px]" style={part(REVEAL_AT.priorities[i] ?? REVEAL_AT.priorities[1])}>
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-[#e2efea] text-[13px] font-extrabold text-[#1f5c4a]">
+                      {i + 1}
+                    </span>
+                    <span className="min-w-0 flex-1">{p.text}</span>
+                    <span
+                      className={`shrink-0 text-[12.5px] ${p.urgent ? "rounded-full bg-[#f6e3e8] px-2 py-0.5 font-semibold text-[#a63e66]" : "text-fg-2"}`}
+                    >
+                      {p.tag}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <div className="brief-part mt-4" style={part(REVEAL_AT.day)}>
+                <div className="relative h-4 font-mono text-xs text-fg-2">
+                  {B.day.ticks.map((h, i) => (
+                    <span
+                      key={h}
+                      className="absolute"
+                      style={
+                        i === 0
+                          ? { left: 0 }
+                          : i === B.day.ticks.length - 1
+                            ? { right: 0 }
+                            : { left: at(h), transform: "translateX(-50%)" }
+                      }
+                    >
+                      {hourLabel(h)}
+                    </span>
+                  ))}
+                </div>
+                <div className="relative mt-1 h-7 rounded-lg bg-[#f1eff5]">
+                  <span
+                    className="absolute inset-y-0 flex items-center justify-center rounded-lg bg-[#1f5c4a] text-xs font-semibold whitespace-nowrap text-white"
+                    style={{ left: at(B.free.from), width: `${((B.free.to - B.free.from) / span) * 100}%` }}
+                  >
+                    {B.free.label}
+                  </span>
+                </div>
+                <p className="mt-3 text-[14px] text-fg-2">
+                  <b className="text-fg">{B.firstStepLabel}</b> {B.firstStep}
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
       <button
         type="button"
-        onClick={() => setRun((r) => r + 1)}
-        className="mt-4 rounded-full border border-[#1f5c4a]/40 px-4 py-2 text-sm font-semibold text-[#1f5c4a] transition-colors hover:border-[#1f5c4a] hover:bg-white"
+        onClick={ask}
+        disabled={phase === "preparing"}
+        className="mt-4 rounded-full border border-[#1f5c4a]/40 px-4 py-2 text-sm font-semibold text-[#1f5c4a] transition-colors hover:border-[#1f5c4a] hover:bg-white disabled:opacity-60"
       >
-        {B.replay}
+        {B.ask}
       </button>
     </div>
   );

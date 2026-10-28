@@ -1,8 +1,6 @@
-import Image from "next/image";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { intro } from "@/content";
 import { ButtonLink } from "../ButtonLink";
-import { Drift } from "../Drift";
 import { FitFigure } from "../FitFigure";
 
 /**
@@ -13,22 +11,21 @@ import { FitFigure } from "../FitFigure";
 const NAME_INK_OFFSET = ["-0.017em", "-0.081em"];
 
 /**
- * Hero: the name and intro on the left (columns 1–5), and KBT's product stage on the right
- * (columns 6–12, from 1024px): a lilac stage holding the live fit figure in a white KBT app card,
- * with one real screen from the live Hajruss flow on a phone. The phone is the one overlap: it
- * breaks out of the stage's top edge and just over the card's edge, clear of the fit callouts.
- * Below 640px the phone sits above the card instead, beside the handwritten note.
+ * Hero: the name and intro lead (columns 1–7 from 1024px); KBT's lilac stage supports them
+ * (columns 8–12): the live fit figure in a white KBT app card, tilted 1.5° and running past the
+ * stage's lower edge (the one overlap). The handwritten note sits just under the card, by the
+ * S / M / L control it points at.
  */
 export function Hero() {
   const s = intro.stage;
   return (
     <section aria-labelledby="hero-title" className="theme-light px-5 sm:px-8 xl:px-12">
-      <div className="mx-auto grid max-w-[1344px] gap-x-8 gap-y-7 pt-8 pb-8 sm:pt-12 sm:pb-10 lg:grid-cols-12 lg:items-center lg:pb-12">
-        <div className="lg:col-span-5">
+      <div className="mx-auto grid max-w-[1344px] gap-x-8 gap-y-7 pt-8 pb-6 sm:pt-12 sm:pb-8 lg:grid-cols-12 lg:items-center lg:pb-10">
+        <div className="lg:col-span-7">
           <p className="font-mono text-xs tracking-[0.08em] text-fg-2 uppercase">{intro.label}</p>
           <h1
             id="hero-title"
-            className="mt-5 text-[clamp(3.5rem,8.4vw,7.25rem)] leading-[0.9] font-bold tracking-[-0.045em] text-[#1e1b22] lg:mt-6"
+            className="mt-5 text-[clamp(3.5rem,9.4vw,8.6rem)] leading-[0.9] font-bold tracking-[-0.045em] text-[#1e1b22] lg:mt-6"
           >
             {intro.name.map((part, i) => (
               <span key={part} className="name-line" style={{ marginLeft: NAME_INK_OFFSET[i] }}>
@@ -37,7 +34,7 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-[30rem] text-lg leading-[1.55] text-pretty sm:mt-8 sm:text-[1.25rem]">
+          <p className="mt-6 max-w-[34rem] text-lg leading-[1.55] text-pretty sm:mt-8 sm:text-[1.25rem]">
             <span className="sm:hidden">{intro.lineShort}</span>
             <span className="hidden sm:inline">{intro.line}</span>
           </p>
@@ -51,28 +48,9 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="hero-media relative sm:mt-8 lg:col-span-7">
-          <div className="relative rounded-[32px] bg-stage px-3 pt-[72px] pb-3 sm:rounded-[44px] sm:p-[6%]">
-            {/* The note: in the stage's top band beside the phone below 640px; under the phone, in the
-                stage's lower right, from 640px, pointing up at it. */}
-            <p className="absolute top-5 left-5 max-w-[13rem] font-hand text-[1.45rem] leading-[0.95] font-semibold text-stage-ink sm:top-auto sm:right-[6%] sm:bottom-[7%] sm:left-auto sm:w-[34%] sm:max-w-none sm:-rotate-2 sm:text-right sm:text-balance sm:text-[clamp(1.35rem,2.1vw,1.85rem)]">
-              <svg
-                viewBox="0 0 40 50"
-                aria-hidden="true"
-                className="mb-1 ml-auto mr-[30%] hidden w-9 sm:block"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M30 46 C12 38 6 22 12 5 M5 12 L12 4.5 L18 12" />
-              </svg>
-              {s.note}
-            </p>
-
-            {/* In front of the phone, so the phone tucks behind its right edge and never covers a callout. */}
-            <div className="relative z-10 w-full rounded-[24px] bg-white p-3 shadow-[var(--shadow-lift)] sm:w-[64%] sm:rounded-[28px] sm:p-3">
+        <div className="hero-media sm:mt-6 lg:col-span-5 lg:mt-0">
+          <div className="rounded-[32px] bg-stage px-3 pt-3 sm:rounded-[44px] sm:px-[8%] sm:pt-[8%]">
+            <div className="relative z-10 translate-y-6 -rotate-1 rounded-[24px] bg-white p-3 shadow-[var(--shadow-lift)] sm:translate-y-12 sm:-rotate-[1.5deg] sm:rounded-[28px]">
               <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 px-1.5 pt-1">
                 <span className="text-xl font-bold tracking-[-0.03em]">{s.title}</span>
                 <span className="text-sm text-fg-2">{s.role}</span>
@@ -90,25 +68,23 @@ export function Hero() {
               </div>
               <FitFigure eager />
             </div>
-
-            {/* The one real product screen: KBT's result in the live Hajruss flow. */}
-            <Drift max={10} className="absolute -top-6 right-3 z-20 w-[100px] sm:top-[-7%] sm:right-[17%] sm:z-0 sm:w-[26%]">
-              <div className="relative rotate-[4deg] rounded-[20px] bg-[#1e1b22] p-[5px] shadow-[var(--shadow-lift)] sm:rounded-[34px] sm:p-[7px]">
-                <Image
-                  src={s.phone.src}
-                  alt={s.phone.alt}
-                  width={s.phone.width}
-                  height={s.phone.height}
-                  sizes="(min-width: 1024px) 200px, (min-width: 640px) 26vw, 100px"
-                  className="block h-auto w-full rounded-[15px] sm:rounded-[27px]"
-                />
-                {/* A fixed screen from the live flow: it doesn't follow the S / M / L control. */}
-                <p className="absolute -bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-fg shadow-[var(--shadow-rest)] sm:text-xs">
-                  {s.phone.label}
-                </p>
-              </div>
-            </Drift>
           </div>
+          {/* Under the card (which runs past the stage by 24px / 48px), by the size control. */}
+          <p className="mt-9 flex items-start justify-end gap-1 pr-2 font-hand text-[1.45rem] leading-[0.95] font-semibold text-stage-ink sm:mt-[60px] sm:text-[1.7rem]">
+            <svg
+              viewBox="0 0 40 34"
+              aria-hidden="true"
+              className="mt-[-6px] w-9 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M37 26C26 27 13 21 6 8M5 15.5 5.5 7 13.5 9.5" />
+            </svg>
+            <span className="-rotate-2">{s.note}</span>
+          </p>
         </div>
       </div>
     </section>

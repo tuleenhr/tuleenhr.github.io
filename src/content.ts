@@ -197,17 +197,8 @@ export const intro = {
     title: "KBT",
     role: "My startup",
     status: { label: "Live with Hajruss", href: liveKbtUrl },
-    /** The one handwritten note, pointing at the real result screen. */
-    note: "one scan, your size for every piece",
-    /** A real screen from the live Hajruss flow. */
-    phone: {
-      /** Says the phone is a fixed screen, not following the S / M / L control. */
-      label: "Example result",
-      src: "/kbt/kbt-size-result.jpg",
-      alt: "KBT on a phone: your best size, Size M, for a Hajruss long sleeve shirt, with a Get size M on Hajruss button",
-      width: 600,
-      height: 1298,
-    },
+    /** The one handwritten note, by the S / M / L control. */
+    note: "my startup — pick a size",
   },
   primary: { label: "See my work", href: "#work" },
   secondary: { label: "Get in touch", href: "#contact" },
@@ -322,7 +313,11 @@ export const sidekickDemo = {
     free: { from: 14, to: 16, label: "free", sr: "You're free 2–4pm: that's your writing block." },
     firstStepLabel: "First step:",
     firstStep: "open the draft and fix the intro.",
-    replay: "Replay the brief",
+    /** The sample request: asked on the card, answered with the brief above (sample data only). */
+    request: "What matters today?",
+    ask: "Ask for a sample brief",
+    preparing: "Preparing a sample brief…",
+    ready: "Sample brief ready.",
   },
 };
 
@@ -509,9 +504,22 @@ export const work = {
       { title: "London air-pollution explorer", art: "heatmap", tone: "sky" },
       { title: "Recipe discovery", art: "recipes", tone: "peach" },
     ] as const,
-    // Not shown yet: public/projects/no2-london-2023.png is a heat map of real 2023 annual-mean NO2
-    // over Greater London (1 km grid, 2nd–98th percentile ≈ 8–25 µg/m³), cropped from the explorer's
-    // dataset in tuleenhr/PPAassignment4 (UKAirPollutionData/NO2/mapno22023.csv).
+    /** The explorer's tile shows real data, so it's labelled as such instead of "Illustration". */
+    realData: "Real data · NO₂, 2023",
+    /**
+     * Heat map of real 2023 annual-mean NO2 over Greater London (1 km grid, 2nd–98th percentile
+     * ≈ 8–25 µg/m³), cropped from the explorer's dataset in tuleenhr/PPAassignment4
+     * (UKAirPollutionData/NO2/mapno22023.csv). Two hotspots are labelled, as a share of its size.
+     */
+    no2: {
+      src: "/projects/no2-london-2023.png",
+      labels: [
+        { text: "Central London", x: 0.44, y: 0.34 },
+        { text: "Heathrow", x: 0.04, y: 0.6 },
+      ],
+    },
+    /** Words on the polling illustration (no real session data). */
+    polling: { live: "Live session", code: "join by room code", options: ["A", "B", "C"] },
   },
 };
 
@@ -522,7 +530,7 @@ export const personal = {
   hello: "Hi, I'm Tuleen.",
   body: "My favourite part of building is the bit before the code: working out what someone actually needs. Most of what I build starts as a small annoyance in my own life. Off the clock I'm baking, planning a trip, or halfway through a film.",
   /** body, shortened for phones. */
-  bodyShort: "My favourite part of building is the bit before the code: working out what someone actually needs.",
+  bodyShort: "My favourite part of building is the bit before the code. Off the clock I'm baking, planning a trip, or halfway through a film.",
   portrait: { src: "/me.jpg", alt: "Tuleen wearing a black blazer outdoors", width: 900, height: 866 },
   note: "home is a bit of everywhere",
   photobooth: {
@@ -545,7 +553,7 @@ export const personal = {
       { src: "/photos/gallery/elephant.jpg", alt: "An elephant up close", caption: "Elephant", width: 666, height: 1182 },
     ],
   },
-  clocksLabel: "San Diego, London and Riyadh, with their local times. Choose a city to see what it means to me.",
+  clocksLabel: "San Diego, London and Riyadh, with their local times",
   currentLabel: "now",
   /** West to east along the route. One confirmed line per city, shown when it's selected. */
   cities: [

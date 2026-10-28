@@ -326,7 +326,17 @@ section[id],
   .respawn-levelup {
     animation: respawn-levelup 900ms ease-out;
   }
-  /* Sidekick: on Replay, each part of the brief fades in at its own delay (opacity only). */
+  /* Sidekick: after the sample request, each part of the brief fades in at its own delay (opacity
+     only), and the preparing dots pulse in turn. */
+  @keyframes brief-dot {
+    0%, 100% { opacity: 0.3; }
+    40% { opacity: 1; }
+  }
+  .brief-dots > span {
+    animation: brief-dot 900ms ease-in-out infinite;
+  }
+  .brief-dots > span:nth-child(2) { animation-delay: 150ms; }
+  .brief-dots > span:nth-child(3) { animation-delay: 300ms; }
   @keyframes brief-in {
     from { opacity: 0; }
     to { opacity: 1; }

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Search } from "lucide-react";
 import { projects, work, type Project } from "@/content";
 import { Reveal } from "../ui";
@@ -8,10 +9,11 @@ const tones = {
   peach: { bg: "bg-[#f8e4d8]", ink: "text-[#5a3e2e]", tag: "text-[#7a4e35]" },
 } as const;
 
-// Air-pollution heat map: 33 cells (11 × 3), a quiet nod to "30+ boroughs". Shades only, no data.
-const HEAT = ["#f2c6a0", "#f0a884", "#e8836a", "#f7dcc0", "#e8836a", "#d65f55", "#f0a884", "#f7dcc0", "#f2c6a0", "#e8836a", "#f7dcc0", "#f7dcc0", "#e8836a", "#d65f55", "#c24848", "#d65f55", "#e8836a", "#f2c6a0", "#f0a884", "#f7dcc0", "#f2c6a0", "#f0a884", "#f2c6a0", "#f0a884", "#e8836a", "#d65f55", "#e8836a", "#f0a884", "#f7dcc0", "#f2c6a0", "#f7dcc0", "#f0a884", "#f7dcc0"];
 
-/** Three smaller projects as coloured tiles. No screenshots exist, so each visual is a labelled illustration. */
+/**
+ * Three smaller projects as equal coloured tiles, each with its own miniature: polling and recipes
+ * are labelled illustrations (no screenshots exist); the explorer's is real data from the project.
+ */
 export function MoreProjects() {
   const grid: Project[] = projects.grid;
   const m = work.more;
@@ -33,11 +35,17 @@ export function MoreProjects() {
             const c = tones[t.tone];
             return (
               <Reveal as="li" key={t.title} delay={i * 60} className={`rounded-[26px] p-5 ${c.bg}`}>
-                <div aria-hidden="true" className="relative h-40 rounded-[16px] bg-white p-4">
+                <div aria-hidden="true" className={`relative h-40 overflow-hidden rounded-[16px] bg-white ${t.art === "heatmap" ? "" : "p-4"}`}>
                   {t.art === "polling" && <Polling />}
                   {t.art === "heatmap" && <Heatmap />}
                   {t.art === "recipes" && <Recipes />}
-                  <span className={`absolute right-3 bottom-2 text-xs ${c.tag}`}>{m.illustration}</span>
+                  <span
+                    className={`absolute bottom-2 text-xs ${c.tag} ${
+                      t.art === "heatmap" ? "left-2.5 rounded-full bg-white/92 px-2 py-0.5 font-semibold" : "right-3"
+                    }`}
+                  >
+                    {t.art === "heatmap" ? m.realData : m.illustration}
+                  </span>
                 </div>
                 <h3 className="mt-4 text-lg font-bold tracking-[-0.015em]">{p.title}</h3>
                 <p className={`mt-1.5 text-[15px] leading-relaxed ${c.ink}`}>{p.description}</p>
@@ -53,58 +61,119 @@ export function MoreProjects() {
   );
 }
 
+/** A live vote filling in, beside the points podium. */
 function Polling() {
+  const P = work.more.polling;
   return (
     <>
-      <div className="flex items-center justify-between">
-        <span className="text-[13px] font-bold">Leaderboard</span>
-        <span className="rounded-full bg-[#f6edcf] px-2 py-0.5 font-mono text-xs">join by room code</span>
+      <div className="flex items-center justify-between text-[12.5px] font-semibold">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-2 rounded-full bg-[#e0533d]" />
+          {P.live}
+        </span>
+        <span className="rounded-full bg-[#f6edcf] px-2 py-0.5 font-mono text-[11px] font-normal">{P.code}</span>
       </div>
-      <div className="mt-4 grid gap-2.5">
-        {[82, 64, 47].map((w, i) => (
-          <div key={w} className="flex items-center gap-2">
-            <span className="w-3 font-mono text-xs">{i + 1}</span>
-            <span className="h-3.5 rounded-full" style={{ width: `${w}%`, background: ["#e3b93c", "#ebcb6a", "#f1da97"][i] }} />
-          </div>
-        ))}
+      <div className="mt-3 flex items-end gap-4">
+        <div className="grid flex-1 gap-2 self-center">
+          {P.options.map((o, i) => (
+            <div key={o} className="flex items-center gap-2 text-[11.5px] font-semibold">
+              <span className="w-2.5">{o}</span>
+              <span className="h-3 rounded-full" style={{ width: `${[64, 26, 14][i]}%`, background: ["#e3b93c", "#ebcb6a", "#f1da97"][i] }} />
+            </div>
+          ))}
+        </div>
+        <div className="flex items-end gap-1">
+          {[
+            [2, 40, "#ebcb6a"],
+            [1, 56, "#e3b93c"],
+            [3, 28, "#f1da97"],
+          ].map(([n, h, bg]) => (
+            <div key={n} className="flex flex-col items-center gap-1">
+              <span className="size-4 rounded-full border-2 border-[#4f4630] bg-white" />
+              <span className="flex w-7 justify-center rounded-t-[6px] pt-1 text-[11px] font-extrabold text-[#4f4630]" style={{ height: h as number, background: bg as string }}>
+                {n}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </>
   );
 }
 
+/** The real 2023 NO2 map of London, full bleed, with its two hotspots named. */
 function Heatmap() {
+  const n = work.more.no2;
   return (
     <>
-      <span className="text-[13px] font-bold">Boroughs · heat map</span>
-      <div className="mt-2.5 grid w-fit grid-cols-[repeat(11,18px)] gap-1">
-        {HEAT.map((c, i) => (
-          <span key={i} className="size-[18px] rounded-[4px]" style={{ background: c }} />
-        ))}
-      </div>
-      <svg viewBox="0 0 200 30" preserveAspectRatio="none" className="mt-2 h-6 w-full" fill="none" stroke="#3966ae" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M2 24 24 18 46 21 68 10 90 14 112 6 134 12 156 4 178 10 198 7" vectorEffect="non-scaling-stroke" />
-      </svg>
+      <Image src={n.src} alt="" width={59} height={46} unoptimized className="h-full w-full object-cover [image-rendering:pixelated]" />
+      {n.labels.map((l) => (
+        <span
+          key={l.text}
+          className="absolute rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap text-fg"
+          style={{ left: `${l.x * 100}%`, top: `${l.y * 100}%` }}
+        >
+          {l.text}
+        </span>
+      ))}
     </>
   );
 }
 
+// Three dishes drawn in brown ink over a peach wash: a cookie, a bowl of pasta, a salad.
+const DISHES = [
+  <>
+    <circle cx="31" cy="24" r="15" fill="#f6d6c2" transform="translate(1.5 1.5)" stroke="none" />
+    <path d="M30 9.5c8.7-.3 15.6 6.4 15.5 14.6-.1 8.6-7.2 15-15.7 14.7C21.6 38.5 15 31.9 15.4 23.6 15.8 15.8 22 9.8 30 9.5Z" />
+    <circle cx="24.5" cy="19.5" r="1.7" fill="#7a4e35" />
+    <circle cx="34.5" cy="17" r="1.7" fill="#7a4e35" />
+    <circle cx="33" cy="28.5" r="1.7" fill="#7a4e35" />
+    <circle cx="23.5" cy="29" r="1.7" fill="#7a4e35" />
+    <path d="M39 23.5l1.6 1" />
+  </>,
+  <>
+    <path d="M10 26c1 9.4 9.6 15 21 15s20-5.6 21-15Z" fill="#f6d6c2" transform="translate(1.5 1.5)" stroke="none" />
+    <path d="M9.5 25.5c.8 9.4 9.4 15.6 21.4 15.6S51.5 35 52.3 25.4" />
+    <path d="M7.6 25.2c11.9-1 34.6-1.1 46.6.2" />
+    <path d="M17 24.6c2-6 6-8 9-4s6 1 8-3 7-3 9 7" />
+    <path d="M34 12.5c1.8-2.6 1-4.6-1-5.6M27.5 13.4c1.3-2 .6-3.6-.9-4.4" />
+  </>,
+  <>
+    <path d="M10 27c.8 8.6 9.6 14 21 14s20-5.4 21-14Z" fill="#f6d6c2" transform="translate(1.5 1.5)" stroke="none" />
+    <path d="M9.4 26.6c.8 8.6 9.6 14.6 21.2 14.6s20.4-6 21.2-14.6" />
+    <path d="M7.8 26.4c11.8-1 34.4-1.1 46.4.2" />
+    <path d="M15 25.4c-.2-6.2 5-9.4 9.4-6.2M23.8 24.6c.6-7 8-9.4 11.4-4M34 25.2c1.6-6.2 9.2-7.2 11.2-1" />
+    <circle cx="29.6" cy="20.6" r="2.4" />
+  </>,
+];
+
+/** The featured-recipes carousel, fanned: three drawn dishes, the middle one favourited. */
 function Recipes() {
   return (
     <>
-      <div className="flex items-center gap-2 rounded-full border border-[#e7c9b6] px-3 py-1.5 text-[13px] text-[#7a4e35]">
-        <Search className="size-3.5" />
+      <div className="flex w-fit items-center gap-1.5 rounded-full border border-[#e7c9b6] px-2.5 py-1 text-[11.5px] text-[#7a4e35]">
+        <Search className="size-3" />
         Search recipes
       </div>
-      <div className="mt-2.5 flex gap-1.5 text-xs">
-        <span className="rounded-full bg-[#f8e4d8] px-2 py-1">Cook time ▾</span>
-        <span className="rounded-full bg-[#f8e4d8] px-2 py-1">Difficulty ▾</span>
+      <div className="relative mt-2 flex justify-center">
+        {DISHES.map((d, i) => (
+          <div
+            key={i}
+            className={`relative -mx-1.5 rounded-[12px] border border-[#efd3c2] bg-[#fdf4ee] px-1.5 pt-1.5 pb-1 shadow-[var(--shadow-rest)] ${
+              ["-rotate-6 translate-y-1.5", "z-10 scale-110", "rotate-6 translate-y-1.5"][i]
+            }`}
+          >
+            <svg viewBox="0 0 62 48" className="w-[62px]" fill="none" stroke="#7a4e35" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              {d}
+            </svg>
+            {i === 1 && <span className="absolute top-1 right-1.5 text-[12px] text-[#b5472e]">♥</span>}
+          </div>
+        ))}
       </div>
-      <div className="mt-3 flex gap-2">
-        <span className="h-9 flex-1 rounded-[10px] bg-[#f3cdb6]" />
-        <span className="relative h-9 flex-1 rounded-[10px] bg-[#efbfa3]">
-          <span className="absolute top-1 right-1.5 text-[13px] text-[#b5472e]">♥</span>
-        </span>
-        <span className="h-9 flex-1 rounded-[10px] bg-[#f6dccb]" />
+      <div className="mt-2.5 flex justify-center gap-1">
+        {[12, 5, 5].map((w, i) => (
+          <span key={i} className="h-[5px] rounded-full" style={{ width: w, background: i ? "#efd3c2" : "#c9805a" }} />
+        ))}
       </div>
     </>
   );
