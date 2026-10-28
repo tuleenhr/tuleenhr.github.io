@@ -335,6 +335,34 @@ section[id],
     --rule-w: 100cqw;
   }
 }
+/* The hero's handwritten note, positioned against the S / M / L control. Above its right end by
+   default (phones, and 1024–1279px, where the column is too narrow beside it); level with it, on
+   its right, where there is room. */
+.fit-note {
+  left: calc(100% - 40px);
+  bottom: calc(100% + 6px);
+  align-items: flex-end;
+  font-size: 1.1rem;
+}
+.fit-note-side {
+  display: none;
+}
+@media (min-width: 640px) and (max-width: 1023.98px), (min-width: 1280px) {
+  .fit-note {
+    left: calc(100% + 12px);
+    bottom: auto;
+    top: 50%;
+    translate: 0 -50%;
+    align-items: center;
+    font-size: 1.35rem;
+  }
+  .fit-note-up {
+    display: none;
+  }
+  .fit-note-side {
+    display: block;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   /* Drawn left to right by growing its width: the ticks repeat from the left edge, so they appear
      in place rather than stretching. */

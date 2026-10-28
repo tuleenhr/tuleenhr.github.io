@@ -184,13 +184,15 @@ export const intro = {
   label: "Software engineer & co-founder",
   name: ["Tuleen", "Rowaihy"],
   line: "I like turning ideas into things people can actually use. Right now I'm building KBT and studying Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
-  /** The one personal detail in the hero (from the About biography). */
-  offClock: { label: "Off the clock", text: "Baking, planning a trip, or halfway through a film." },
+  /** The same, shortened for phones so the KBT figure comes up sooner. */
+  lineShort: "I'm building KBT and studying Computer Science at King's College London, on exchange at UC San Diego.",
   /** Labels the live figure beside the name: whose it is, and that it's live (launch partner). */
   figureLabel: "KBT · My startup",
   figureStatus: { label: "Live with Hajruss", href: liveKbtUrl },
+  /** What KBT does, in one line above the figure. */
+  figureLine: "One scan. Your size for every piece.",
   /** The one handwritten note, beside the size control. */
-  figureNote: ["I co-founded this,", "try a size"],
+  figureNote: ["pick a size,", "see the difference"],
   primary: { label: "See my work", href: "#work" },
   secondary: { label: "Get in touch", href: "#contact" },
   resume: "Résumé",
