@@ -331,6 +331,8 @@ export type Project = {
   description: string;
   stack: string[];
   label: string;
+  /** Shorter description for phones (the full one shows from 640px). */
+  short?: string;
   /** Public code link. Leave null and the card shows no link. */
   href: string | null;
   /** Small interactive touch on the card. */
@@ -362,6 +364,7 @@ export const projects = {
       title: "Respawn",
       description:
         "My paper sticker journal, turned into a game. Log habits across nine areas of life for XP, beat a daily boss made from whatever I've been neglecting, and let AI turn a goal into a quest line.",
+      short: "My paper sticker journal, turned into a game: log habits for XP and beat a daily boss.",
       stack: ["Next.js", "Prisma", "PostgreSQL", "Groq", "PWA"],
       label: "Personal project",
       href: "https://github.com/tuleenhr/respawn",
@@ -371,6 +374,7 @@ export const projects = {
       title: "Sidekick",
       description:
         "An AI chief of staff I built for myself. Every morning it turns my inbox, calendar and deadlines into one paragraph and up to three priorities. Tell it “block two hours tomorrow morning” and it's in my calendar.",
+      short: "Every morning it turns my inbox, calendar and deadlines into one paragraph and up to three priorities.",
       stack: ["Next.js", "Supabase", "Llama 3.3 (Groq)", "Gmail API", "iCloud CalDAV"],
       label: "Personal project",
       href: "https://github.com/tuleenhr/sidekick",
@@ -423,6 +427,8 @@ export const work = {
     body: "Fashion brands add a “Check My Fit” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. It's live with our launch partner, Hajruss.",
     myPart:
       "I lead product and engineering. I built the fit engine, which compares a scan with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow, the brand dashboard and the AWS deployment.",
+    /** body, shortened for phones. */
+    bodyShort: "Shoppers scan once with their phone and get their size for each piece. Live with our launch partner, Hajruss.",
     /** The home card's version of myPart (the full one is on /kbt). */
     myPartShort: "I lead product and engineering, and built the fit engine, the platform API and the AWS deployment.",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Bodygram", "AWS"],
@@ -453,6 +459,8 @@ export const work = {
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase (Postgres)", "Vitest", "Vercel"],
     summary:
       "My summer internship: a client portal for a London product studio. The studio plans in workstream lanes; clients follow progress, give feedback and only ever see their own company, enforced by Postgres row-level security.",
+    /** summary, shortened for phones. */
+    summaryShort: "My summer internship: one client portal for a London product studio, where each client only ever sees their own company.",
     shortStack: ["Next.js", "Supabase", "TypeScript"],
     /** The one handwritten note on the home card, pointing down at the live timeline. */
     note: "drag, drop, hand over",
@@ -494,13 +502,35 @@ export const work = {
     number: "04",
     heading: "More things I've built",
     subheading: "Smaller and team projects",
-    illustration: "Illustration",
-    // Titles from projects.grid, in display order (recipes last), each with its illustration and colour.
+    // Titles from projects.grid, in display order (the explorer leads), each with its visual and colour.
     tiles: [
-      { title: "Live classroom polling", art: "polling", tone: "butter" },
       { title: "London air-pollution explorer", art: "heatmap", tone: "sky" },
+      { title: "Live classroom polling", art: "polling", tone: "butter" },
       { title: "Recipe discovery", art: "recipes", tone: "peach" },
     ] as const,
+    /**
+     * Real data: 2023 annual-mean NO2 on a 1 km grid over Greater London, cropped from the dataset
+     * the explorer was built on (tuleenhr/PPAassignment4, UKAirPollutionData/NO2/mapno22023.csv).
+     * Range from the cropped cells: 2nd–98th percentile, which the colour scale spans.
+     */
+    no2: {
+      src: "/projects/no2-london-2023.png",
+      alt: "Heat map of real 2023 nitrogen dioxide levels across Greater London on a 1 km grid: highest in central London and around Heathrow, lower towards the edges, with main roads showing as lines.",
+      width: 59,
+      height: 46,
+      caption: "Real data · 2023 annual mean NO₂, 1 km grid",
+      scale: { low: "8", high: "25+", unit: "µg/m³" },
+      /** Where two hotspots sit on the map, as a share of its width and height. */
+      labels: [
+        { text: "Central London", x: 0.46, y: 0.41 },
+        { text: "Heathrow", x: 0.08, y: 0.6 },
+      ],
+    },
+    /** The parts I built in each team project (labels from the descriptions). */
+    diagrams: {
+      polling: { label: "My parts", steps: ["Room code or QR", "Live stats", "Points", "Leaderboard"] },
+      recipes: { label: "My parts", steps: ["Search", "Filters", "Favourites", "Featured carousel"] },
+    },
   },
 };
 
@@ -510,6 +540,8 @@ export const personal = {
   heading: "About me",
   hello: "Hi, I'm Tuleen.",
   body: "My favourite part of building is the bit before the code: working out what someone actually needs. Most of what I build starts as a small annoyance in my own life. Off the clock I'm baking, planning a trip, or halfway through a film.",
+  /** body, shortened for phones. */
+  bodyShort: "My favourite part of building is the bit before the code: working out what someone actually needs.",
   portrait: { src: "/me.jpg", alt: "Tuleen wearing a black blazer outdoors", width: 900, height: 866 },
   note: "home is a bit of everywhere",
   photobooth: {

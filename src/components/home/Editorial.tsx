@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { fiddlieWindows, path, personal, projects, work, type Project } from "@/content";
 import { ButtonLink } from "../ButtonLink";
 import { ReorderDemo } from "../case/FiddlieDemos";
-import { GitHubIcon, Reveal } from "../ui";
+import { CodeLink } from "../CodeLink";
+import { Reveal } from "../ui";
 import { CityRoute } from "./CityRoute";
 import { PhotoGallery } from "./PhotoGallery";
 import { RespawnDemo, SidekickBrief } from "./ProjectDemos";
@@ -28,8 +29,7 @@ export function Editorial() {
           <Reveal>
             <Fiddlie />
           </Reveal>
-          {/* Extra room above, for Sidekick's brief breaking out of its card's top edge. */}
-          <div className="grid gap-x-8 gap-y-16 pt-6 md:grid-cols-2">
+          <div className="grid gap-8 md:grid-cols-2">
             <Reveal>
               <Respawn project={respawn} />
             </Reveal>
@@ -101,7 +101,10 @@ function Fiddlie() {
           </p>
         </div>
         <div className="md:col-span-5 md:pt-2">
-          <p className="leading-relaxed text-[#4f3a44]">{f.summary}</p>
+          <p className="leading-relaxed text-[#4f3a44]">
+            <span className="sm:hidden">{f.summaryShort}</span>
+            <span className="hidden sm:inline">{f.summary}</span>
+          </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
             <ButtonLink href={f.story.href} variant="primary">
               {f.story.label} <ArrowRight className="size-4" aria-hidden="true" />
@@ -144,22 +147,6 @@ function Fiddlie() {
 
 /* ---------------- Respawn & Sidekick ---------------- */
 
-function CodeLink({ href, title, className }: { href: string; title: string; className: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`group inline-flex items-center gap-1.5 text-[14.5px] font-semibold underline-offset-4 hover:underline ${className}`}
-    >
-      <GitHubIcon className="size-4" />
-      {work.codeLabel}
-      <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-      <span className="sr-only">for {title} on GitHub (opens in a new tab)</span>
-    </a>
-  );
-}
-
 /**
  * Respawn: a game, so a dark card in the app's own violet and pink. Copy first, then the live XP
  * HUD as the main visual (it's the real interaction, not a screenshot).
@@ -173,7 +160,10 @@ function Respawn({ project: p }: { project: Project }) {
         {r.title}
       </h3>
       <p className="mt-2 text-lg font-semibold text-rs-pink">{r.tagline}</p>
-      <p className="mt-3 text-[15px] leading-relaxed text-white/72">{p.description}</p>
+      <p className="mt-3 text-[15px] leading-relaxed text-white/72">
+        <span className="sm:hidden">{p.short}</span>
+        <span className="hidden sm:inline">{p.description}</span>
+      </p>
       <div className="mt-7">
         <RespawnDemo />
       </div>
@@ -188,22 +178,26 @@ function Respawn({ project: p }: { project: Project }) {
 }
 
 /**
- * Sidekick: the opposite composition. The sample morning brief leads as a white briefing sheet,
- * tilted a degree and breaking out of the mint card's top edge (the one overlap); the copy follows.
+ * Sidekick: the name and what it does first, then the sample morning brief as the main visual, a
+ * white briefing sheet tilted a degree that runs past the mint card's right edge from 768px (the
+ * one overlap; Respawn's HUD sits inside its card).
  */
 function Sidekick({ project: p }: { project: Project }) {
   const s = work.sidekick;
   return (
     <article aria-labelledby="sidekick-title" className="flex h-full flex-col rounded-[32px] bg-[#cfeadf] p-6 sm:p-8">
-      <div className="-mt-16 sm:-mt-[72px]">
-        <SidekickBrief sheetClassName="-rotate-1" />
-      </div>
-      <p className="mt-8 font-mono text-xs tracking-[0.08em] text-[#1f5c4a] uppercase">{s.label}</p>
+      <p className="font-mono text-xs tracking-[0.08em] text-[#1f5c4a] uppercase">{s.label}</p>
       <h3 id="sidekick-title" className="mt-3 text-[clamp(2.5rem,4vw,3.25rem)] leading-none font-bold tracking-[-0.05em] text-[#10382c]">
         {s.title}
       </h3>
       <p className="mt-2 text-lg font-semibold text-[#1f5c4a]">{s.tagline}</p>
-      <p className="mt-3 text-[15px] leading-relaxed text-[#36514a]">{p.description}</p>
+      <p className="mt-3 text-[15px] leading-relaxed text-[#36514a]">
+        <span className="sm:hidden">{p.short}</span>
+        <span className="hidden sm:inline">{p.description}</span>
+      </p>
+      <div className="mt-7 md:-mr-14">
+        <SidekickBrief sheetClassName="rotate-1" />
+      </div>
       <div className="mt-auto flex flex-col items-start gap-2 pt-6">
         <CodeLink href={s.href} title={s.title} className="text-[#1f5c4a]" />
         <p className="text-[13px] text-[#44524d]">
@@ -233,21 +227,26 @@ function About() {
         {a.heading}
       </SectionTitle>
 
-      {/* Two photos as one pair of equal height: the portrait (4:5) and the whole photobooth strip,
-          which opens the gallery. Column widths follow the two aspect ratios, so neither is cropped oddly. */}
-      <div className="mt-6 grid grid-cols-[minmax(0,1fr)_minmax(0,0.705fr)] gap-4">
+      {/* The portrait leads (4:5, left); the whole photobooth strip, which opens the gallery, lies
+          over its lower right like a print, tilted 3° (the one overlap). */}
+      <div className="relative mt-6 pb-8">
         <Image
           src={a.portrait.src}
           alt={a.portrait.alt}
           width={a.portrait.width}
           height={a.portrait.height}
-          sizes="(min-width: 1280px) 220px, (min-width: 768px) 28vw, 52vw"
-          className="aspect-[4/5] h-auto w-full rounded-[16px] object-cover object-[45%_25%]"
+          sizes="(min-width: 1280px) 270px, (min-width: 768px) 32vw, 68vw"
+          className="aspect-[4/5] h-auto w-[72%] rounded-[16px] object-cover object-[45%_25%]"
         />
-        <PhotoGallery />
+        <div className="absolute right-0 bottom-0 w-[38%] rotate-3 rounded-[20px] bg-white p-1.5 shadow-[var(--shadow-lift)]">
+          <PhotoGallery />
+        </div>
       </div>
       <p className="mt-6 text-[1.45rem] leading-[1.15] font-bold tracking-[-0.02em]">{a.hello}</p>
-      <p className="mt-3 text-[15.5px] leading-[1.65] text-fg-2">{a.body}</p>
+      <p className="mt-3 text-[15.5px] leading-[1.65] text-fg-2">
+        <span className="sm:hidden">{a.bodyShort}</span>
+        <span className="hidden sm:inline">{a.body}</span>
+      </p>
 
       <div className="mt-7 border-t border-[#e4dcd2] pt-6">
         <p className="font-hand text-[1.6rem] leading-none font-semibold text-accent-deep">{a.note}</p>
@@ -264,7 +263,7 @@ function About() {
 // It stretches to each row's height; the stroke keeps its width (non-scaling-stroke).
 function Connector({ flip }: { flip: boolean }) {
   return (
-    <span aria-hidden="true" className="absolute top-[17px] -bottom-[17px] left-0 w-7">
+    <span aria-hidden="true" className="absolute top-[9.5px] -bottom-[9.5px] left-0 w-7">
     <svg viewBox="0 0 28 100" preserveAspectRatio="none" className="block h-full w-full overflow-visible">
       <path
         d={flip ? "M14 0 C 26 30, 26 70, 14 100" : "M14 0 C 2 30, 2 70, 14 100"}
@@ -298,7 +297,7 @@ function Journey() {
             <li key={r.title + r.dates} className={`relative grid grid-cols-[28px_minmax(0,1fr)_auto] gap-x-4 ${last ? "" : "pb-7 xl:flex-1"}`}>
               {!last && <Connector flip={i % 2 === 1} />}
               {/* Marker: a ring, filled for the role I'm in now; the exchange year ends the path with the route's plane. */}
-              <span aria-hidden="true" className="relative z-10 mt-[3px] flex size-7 items-center justify-center">
+              <span aria-hidden="true" className="relative z-10 flex h-[19px] w-7 items-center justify-center">
                 {last ? (
                   <svg viewBox="-9 -7 18 14" className="size-5 rotate-90 fill-accent-deep">
                     <path d={PLANE_PATH} />
@@ -313,7 +312,7 @@ function Journey() {
                 <p className="text-[14.5px] text-fg-2">{r.place}</p>
               </div>
               {photo ? (
-                <Image src={photo.src} alt={photo.alt} width={480} height={640} sizes="96px" className="aspect-[4/5] h-auto w-[84px] rounded-[12px] object-cover sm:w-24" />
+                <Image src={photo.src} alt={photo.alt} width={480} height={640} sizes="112px" className="aspect-[4/5] h-auto w-[84px] rounded-[12px] object-cover sm:w-24 xl:w-28" />
               ) : (
                 <span />
               )}

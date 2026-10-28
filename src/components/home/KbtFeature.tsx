@@ -45,7 +45,10 @@ export function KbtFeature() {
               <p className="mt-8 text-[clamp(1.45rem,2.4vw,2rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-balance">
                 {k.tagline}
               </p>
-              <p className="mt-4 leading-relaxed text-[#3a3449]">{k.body}</p>
+              <p className="mt-4 leading-relaxed text-[#3a3449]">
+                <span className="sm:hidden">{k.bodyShort}</span>
+                <span className="hidden sm:inline">{k.body}</span>
+              </p>
               <p className="mt-4 leading-relaxed text-[#3a3449]">
                 <span className="font-semibold text-fg">{work.myPartLabel}: </span>
                 {k.myPartShort}
