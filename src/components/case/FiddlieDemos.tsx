@@ -178,9 +178,10 @@ export function ReorderDemo({
           type="button"
           onClick={undo}
           disabled={!prev}
+          // The home card's Undo is a 44px target on phones, so it's comfortable for a thumb.
           className={`rounded-full border px-3 py-1 text-xs font-semibold disabled:opacity-35 ${
             light ? "border-fg/40 px-3.5 py-1.5 text-sm text-fg hover:border-fg" : "border-cream/60 text-cream"
-          }`}
+          } ${embedded ? "inline-flex min-h-11 items-center px-4 sm:min-h-0 sm:px-3.5" : ""}`}
         >
           {D.undo}
         </button>

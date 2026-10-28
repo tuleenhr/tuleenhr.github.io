@@ -23,7 +23,7 @@ export function Hero() {
   const s = intro.stage;
   return (
     <section aria-labelledby="hero-title" className="theme-light px-5 sm:px-8 xl:px-12">
-      <div className="mx-auto grid max-w-[1344px] gap-x-8 gap-y-8 pt-8 pb-10 sm:pt-12 lg:grid-cols-12 lg:items-center lg:pb-12">
+      <div className="mx-auto grid max-w-[1344px] gap-x-8 gap-y-7 pt-8 pb-8 sm:pt-12 sm:pb-10 lg:grid-cols-12 lg:items-center lg:pb-12">
         <div className="lg:col-span-5">
           <p className="font-mono text-xs tracking-[0.08em] text-fg-2 uppercase">{intro.label}</p>
           <h1
@@ -51,8 +51,8 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="hero-media relative mt-2 sm:mt-8 lg:col-span-7">
-          <div className="relative rounded-[32px] bg-stage px-3 pt-[84px] pb-3 sm:rounded-[44px] sm:p-[6%]">
+        <div className="hero-media relative sm:mt-8 lg:col-span-7">
+          <div className="relative rounded-[32px] bg-stage px-3 pt-[72px] pb-3 sm:rounded-[44px] sm:p-[6%]">
             {/* The note: in the stage's top band beside the phone below 640px; under the phone, in the
                 stage's lower right, from 640px, pointing up at it. */}
             <p className="absolute top-5 left-5 max-w-[13rem] font-hand text-[1.45rem] leading-[0.95] font-semibold text-stage-ink sm:top-auto sm:right-[6%] sm:bottom-[7%] sm:left-auto sm:w-[34%] sm:max-w-none sm:-rotate-2 sm:text-right sm:text-balance sm:text-[clamp(1.35rem,2.1vw,1.85rem)]">
