@@ -373,7 +373,7 @@ export const projects = {
     {
       title: "Sidekick",
       description:
-        "An AI chief of staff I built for myself. Every morning it turns my inbox, calendar and deadlines into one paragraph and up to three priorities. Tell it “block two hours tomorrow morning” and it's in my calendar.",
+        "I built it for myself. Every morning it turns my inbox, calendar and deadlines into one paragraph and up to three priorities. Tell it “block two hours tomorrow morning” and it's in my calendar.",
       short: "Every morning it turns my inbox, calendar and deadlines into one paragraph and up to three priorities.",
       stack: ["Next.js", "Supabase", "Llama 3.3 (Groq)", "Gmail API", "iCloud CalDAV"],
       label: "Personal project",
@@ -502,35 +502,16 @@ export const work = {
     number: "04",
     heading: "More things I've built",
     subheading: "Smaller and team projects",
-    // Titles from projects.grid, in display order (the explorer leads), each with its visual and colour.
+    illustration: "Illustration",
+    // Titles from projects.grid, in display order (recipes last), each with its illustration and colour.
     tiles: [
-      { title: "London air-pollution explorer", art: "heatmap", tone: "sky" },
       { title: "Live classroom polling", art: "polling", tone: "butter" },
+      { title: "London air-pollution explorer", art: "heatmap", tone: "sky" },
       { title: "Recipe discovery", art: "recipes", tone: "peach" },
     ] as const,
-    /**
-     * Real data: 2023 annual-mean NO2 on a 1 km grid over Greater London, cropped from the dataset
-     * the explorer was built on (tuleenhr/PPAassignment4, UKAirPollutionData/NO2/mapno22023.csv).
-     * Range from the cropped cells: 2nd–98th percentile, which the colour scale spans.
-     */
-    no2: {
-      src: "/projects/no2-london-2023.png",
-      alt: "Heat map of real 2023 nitrogen dioxide levels across Greater London on a 1 km grid: highest in central London and around Heathrow, lower towards the edges, with main roads showing as lines.",
-      width: 59,
-      height: 46,
-      caption: "Real data · 2023 annual mean NO₂, 1 km grid",
-      scale: { low: "8", high: "25+", unit: "µg/m³" },
-      /** Where two hotspots sit on the map, as a share of its width and height. */
-      labels: [
-        { text: "Central London", x: 0.46, y: 0.41 },
-        { text: "Heathrow", x: 0.08, y: 0.6 },
-      ],
-    },
-    /** The parts I built in each team project (labels from the descriptions). */
-    diagrams: {
-      polling: { label: "My parts", steps: ["Room code or QR", "Live stats", "Points", "Leaderboard"] },
-      recipes: { label: "My parts", steps: ["Search", "Filters", "Favourites", "Featured carousel"] },
-    },
+    // Not shown yet: public/projects/no2-london-2023.png is a heat map of real 2023 annual-mean NO2
+    // over Greater London (1 km grid, 2nd–98th percentile ≈ 8–25 µg/m³), cropped from the explorer's
+    // dataset in tuleenhr/PPAassignment4 (UKAirPollutionData/NO2/mapno22023.csv).
   },
 };
 

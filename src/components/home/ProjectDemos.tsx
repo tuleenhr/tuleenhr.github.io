@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { respawnDemo as R, sidekickDemo as S } from "@/content";
 
 const prefersReducedMotion = () =>
@@ -14,9 +14,9 @@ const SEGMENTS = 5;
 /**
  * Respawn: log habits for XP. Repeating the same habit gives less each time (10 → 8 → 5 → 3);
  * switching resets it. 50 XP per level, with a 10% rare drop. Drawn as a small game HUD:
- * a level badge, a segmented XP bar and chunky habit tiles.
+ * a level badge, a segmented XP bar and chunky habit tiles. `note` sits at the end of the caption line.
  */
-export function RespawnDemo() {
+export function RespawnDemo({ note }: { note?: ReactNode }) {
   const [xp, setXp] = useState(0); // XP within the current level
   const [level, setLevel] = useState(1);
   const [last, setLast] = useState<{ habit: string; repeats: number } | null>(null);
@@ -151,7 +151,10 @@ export function RespawnDemo() {
           {status || R.hint}
         </p>
       </div>
-      <p className="mt-3 text-[13px] text-white/60">{R.caption}</p>
+      <div className="mt-3 flex items-center justify-between gap-3">
+        <p className="text-[13px] text-white/60">{R.caption}</p>
+        {note}
+      </div>
     </div>
   );
 }
@@ -161,51 +164,22 @@ const span = B.day.end - B.day.start;
 const at = (h: number) => `${((h - B.day.start) / span) * 100}%`;
 const hourLabel = (h: number) => (h === 12 ? "12" : h < 12 ? `${h}am` : `${h - 12}pm`);
 
+/** When each part of the brief fades in on Replay (ms): the summary, then the priorities, then the day. */
+const REPLAY_AT = { headline: 0, priorities: [200, 260], day: 440 };
+const part = (ms: number) => ({ "--brief-delay": `${ms}ms` }) as CSSProperties;
+
 /**
  * Sidekick's sample morning brief, in parts: headline, priorities, the free block on today's
- * timeline and the first step. It assembles once when it scrolls into view (under 600ms, no typing)
- * and can be replayed. Screen readers get the whole brief at once.
+ * timeline and the first step. It shows complete; Replay fades the parts in again in reading order
+ * (opacity only, about 0.75s, so nothing moves). With reduced motion it simply stays complete.
+ * Screen readers get the whole brief at once.
  */
 export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [step, setStep] = useState(4); // fully shown until JS decides otherwise
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
-
-  function play() {
-    timers.current.forEach(clearTimeout);
-    if (prefersReducedMotion()) {
-      setStep(4);
-      return;
-    }
-    setStep(0);
-    timers.current = [1, 2, 3, 4].map((n) => setTimeout(() => setStep(n), n * 120));
-  }
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          play();
-          io.disconnect();
-        }
-      },
-      { threshold: 0.4 },
-    );
-    io.observe(el);
-    const t = timers.current;
-    return () => {
-      io.disconnect();
-      t.forEach(clearTimeout);
-    };
-  }, []);
-
-  const show = (n: number) =>
-    `transition-[opacity,transform] duration-300 ease-out ${step >= n ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1.5"}`;
+  // Bumped by Replay: the new key remounts the parts, restarting their fades. 0 = first render, no fade.
+  const [run, setRun] = useState(0);
 
   return (
-    <div ref={ref}>
+    <div>
       <div className={`rounded-[22px] bg-white p-5 shadow-[var(--shadow-lift)] sm:p-6 ${sheetClassName}`}>
         <p className="sr-only">
           {S.label}: {S.text}
@@ -218,57 +192,61 @@ export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string
             </span>
             <span className="text-xs text-fg-2">{B.sample}</span>
           </div>
-          <p className={`mt-4 text-[1.45rem] leading-tight font-bold tracking-[-0.02em] ${show(1)}`}>{B.headline}</p>
-          <ol className="mt-4 grid gap-2.5">
-            {B.priorities.map((p, i) => (
-              <li key={p.text} className={`flex items-center gap-2.5 text-[15px] ${show(2)}`} style={{ transitionDelay: `${i * 60}ms` }}>
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-[#e2efea] text-[13px] font-extrabold text-[#1f5c4a]">
-                  {i + 1}
-                </span>
-                <span className="min-w-0 flex-1">{p.text}</span>
-                <span
-                  className={`shrink-0 text-[12.5px] ${p.urgent ? "rounded-full bg-[#f6e3e8] px-2 py-0.5 font-semibold text-[#a63e66]" : "text-fg-2"}`}
-                >
-                  {p.tag}
-                </span>
-              </li>
-            ))}
-          </ol>
-          <div className={`mt-4 ${show(3)}`}>
-            <div className="relative h-4 font-mono text-xs text-fg-2">
-              {B.day.ticks.map((h, i) => (
-                <span
-                  key={h}
-                  className="absolute"
-                  style={
-                    i === 0
-                      ? { left: 0 }
-                      : i === B.day.ticks.length - 1
-                        ? { right: 0 }
-                        : { left: at(h), transform: "translateX(-50%)" }
-                  }
-                >
-                  {hourLabel(h)}
-                </span>
+          <div key={run} className={run ? "brief-replay" : ""}>
+            <p className="brief-part mt-4 text-[1.45rem] leading-tight font-bold tracking-[-0.02em]" style={part(REPLAY_AT.headline)}>
+              {B.headline}
+            </p>
+            <ol className="mt-4 grid gap-2.5">
+              {B.priorities.map((p, i) => (
+                <li key={p.text} className="brief-part flex items-center gap-2.5 text-[15px]" style={part(REPLAY_AT.priorities[i] ?? REPLAY_AT.priorities[1])}>
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-[#e2efea] text-[13px] font-extrabold text-[#1f5c4a]">
+                    {i + 1}
+                  </span>
+                  <span className="min-w-0 flex-1">{p.text}</span>
+                  <span
+                    className={`shrink-0 text-[12.5px] ${p.urgent ? "rounded-full bg-[#f6e3e8] px-2 py-0.5 font-semibold text-[#a63e66]" : "text-fg-2"}`}
+                  >
+                    {p.tag}
+                  </span>
+                </li>
               ))}
-            </div>
-            <div className="relative mt-1 h-7 rounded-lg bg-[#f1eff5]">
-              <span
-                className="absolute inset-y-0 flex items-center justify-center rounded-lg bg-[#1f5c4a] text-xs font-semibold whitespace-nowrap text-white"
-                style={{ left: at(B.free.from), width: `${((B.free.to - B.free.from) / span) * 100}%` }}
-              >
-                {B.free.label}
-              </span>
+            </ol>
+            <div className="brief-part mt-4" style={part(REPLAY_AT.day)}>
+              <div className="relative h-4 font-mono text-xs text-fg-2">
+                {B.day.ticks.map((h, i) => (
+                  <span
+                    key={h}
+                    className="absolute"
+                    style={
+                      i === 0
+                        ? { left: 0 }
+                        : i === B.day.ticks.length - 1
+                          ? { right: 0 }
+                          : { left: at(h), transform: "translateX(-50%)" }
+                    }
+                  >
+                    {hourLabel(h)}
+                  </span>
+                ))}
+              </div>
+              <div className="relative mt-1 h-7 rounded-lg bg-[#f1eff5]">
+                <span
+                  className="absolute inset-y-0 flex items-center justify-center rounded-lg bg-[#1f5c4a] text-xs font-semibold whitespace-nowrap text-white"
+                  style={{ left: at(B.free.from), width: `${((B.free.to - B.free.from) / span) * 100}%` }}
+                >
+                  {B.free.label}
+                </span>
+              </div>
+              <p className="mt-3 text-[14px] text-fg-2">
+                <b className="text-fg">{B.firstStepLabel}</b> {B.firstStep}
+              </p>
             </div>
           </div>
-          <p className={`mt-3 text-[14px] text-fg-2 ${show(4)}`}>
-            <b className="text-fg">{B.firstStepLabel}</b> {B.firstStep}
-          </p>
         </div>
       </div>
       <button
         type="button"
-        onClick={play}
+        onClick={() => setRun((r) => r + 1)}
         className="mt-4 rounded-full border border-[#1f5c4a]/40 px-4 py-2 text-sm font-semibold text-[#1f5c4a] transition-colors hover:border-[#1f5c4a] hover:bg-white"
       >
         {B.replay}

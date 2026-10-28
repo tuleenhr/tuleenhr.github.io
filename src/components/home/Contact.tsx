@@ -15,8 +15,8 @@ const icons = { linkedin: LinkedInIcon, github: GitHubIcon } as const;
 export function Contact() {
   const photo = contact.photo;
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative mt-20 overflow-hidden bg-[#2a2433] text-[#faf8f5] lg:mt-24">
-      <div className="relative h-64 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[42%] lg:max-w-[620px]">
+    <section id="contact" aria-labelledby="contact-title" className="relative mt-16 overflow-hidden bg-[#2a2433] text-[#faf8f5] lg:mt-20">
+      <div className="relative h-52 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[42%] lg:max-w-[620px]">
         <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover object-[50%_58%]" />
         <div
           aria-hidden="true"
