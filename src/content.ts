@@ -45,8 +45,7 @@ export const nav = {
     { label: "Journey", id: "journey" },
   ],
   resume: "Résumé",
-  // TODO(Tuleen): confirm the availability wording (and whether to mention ML roles).
-  status: "Looking for a summer 2027 internship",
+  status: "Open to summer 2027 internships in London, the US and Riyadh",
   /** The header's availability pill, from 1024px once the hero is out of sight. */
   statusShort: "Summer 2027 internships",
   cta: { label: "Contact", id: "contact" },
@@ -187,19 +186,21 @@ export const kbtVideo = {
 export const liveKbtUrl = "https://fit.kbtcloset.com/hajruss";
 
 /**
- * Home hero. The first screen carries the four facts a recruiter needs: what I'm looking for, where
- * I study, KBT launched with a real brand, and Fiddlie's portal built alone in six weeks.
+ * Home hero. What I built comes first (KBT and Fiddlie, each with a few words on who they are), then
+ * one compact education line with the graduation year, then where and when I can work.
  */
 export const intro = {
   label: "Software engineer & co-founder",
-  status: "Looking for a summer 2027 software engineering internship",
+  status: "Open to London, the US and Riyadh for summer 2027 internships",
   name: ["Tuleen", "Rowaihy"],
-  line: "Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
-  /** Also the share image's line. */
+  /** One compact education line. Graduation year: BSc 2024–2028. */
+  line: "CS with Management, King's College London \u201928 \u00b7 exchange at UC\u00a0San\u00a0Diego",
+  /** The share image's line. */
   lineShort: "Computer Science with Management at King's College London, on exchange at UC San Diego.",
   proof: [
-    { lead: "Co-founder of KBT", text: "launched with Hajruss" },
-    { lead: "Sole developer at Fiddlie", text: "a client portal in six weeks" },
+    // TODO(Tuleen): describe Hajruss in 3–5 words (the site only says it's a fashion brand).
+    { lead: "Co-founder & CTO of KBT", text: "launched with the fashion brand Hajruss" },
+    { lead: "Sole developer at Fiddlie", text: "a client portal for a London product studio, in six weeks" },
   ],
   primary: { label: "See my work", href: "#work" },
   resume: "Résumé",
