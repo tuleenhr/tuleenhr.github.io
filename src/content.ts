@@ -332,8 +332,7 @@ export type Project = {
 // What happened, from Tuleen: built with the founder's feedback throughout (and the wider team's),
 // demoed to the whole team, handed over so they can run it without her. They plan to launch it to
 // clients in early 2027, so nothing here should say clients already use it.
-const fiddlieOutcome =
-  "I demoed it to the whole team and handed everything over, so they can run it without me. They plan to launch it to clients in early 2027.";
+const fiddlieOutcome = "Shaped by the founder's feedback, demoed to the whole team, and handed over.";
 
 export const projects = {
   eyebrow: "02 · PROJECTS",
@@ -815,8 +814,9 @@ export const fiddlieCase: CaseStudy & {
   next: { label: "KBT", href: "/kbt" },
   outcome: {
     text: fiddlieOutcome,
+    // The demo is described once, in `text`; this is the rest of the story, in order.
     small:
-      "I worked directly with Fiddlie's founder and built around her feedback throughout, and asked the wider team for theirs too. At the end I demoed the portal to the whole team, with the technical design and the business case behind it; they were excited to use it.",
+      "I worked directly with the founder and built around her feedback, and asked the wider team for theirs too. The team was excited to use it, and with everything handed over they can run it without me. They plan to launch it to clients in early 2027.",
   },
 };
 
@@ -829,7 +829,7 @@ export const kbtCase: CaseStudy & {
   eyebrow: "CASE STUDY · CO-FOUNDER & CTO · 2026 – NOW",
   heading: { before: "Find ", highlight: "your size", after: " before you buy." },
   intro:
-    "KBT gives fashion brands a “Find my size” button. Scan once with your phone and get your size, area by area, for every piece. We launched with Hajruss, a Saudi menswear brand, and our Shopify app for more brands is built and ready to launch.",
+    "KBT gives fashion brands a “Find my size” button. Scan once with your phone and get your size, area by area, for every piece. We launched with Hajruss, a Saudi menswear brand.",
   pills: ["Co-founder & CTO", "Launched with Hajruss", "2026 – now"],
   facts: [
     {
@@ -872,7 +872,7 @@ export const kbtCase: CaseStudy & {
     },
   ],
   alsoBuilt: [
-    "A Shopify app with a fit panel on the product page, ready to launch (shown on our demo store)",
+    "A Shopify app with a fit panel on the product page (shown on our demo store)",
     "Fit rules stored as data, drafted for every garment style",
     "Passkey Fit profile with encrypted, erasable fit data (in our demo, not yet launched)",
     "Strict CSP and short-lived scan tokens",

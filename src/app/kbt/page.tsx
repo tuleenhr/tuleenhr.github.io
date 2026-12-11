@@ -33,6 +33,12 @@ export default function KbtPage() {
           </div>
         </div>
       }
+      heroAction={
+        <ButtonLink href={study.live.href} variant="primary" newTab>
+          {study.live.label} <span aria-hidden="true" className="btn-arrow-ne">↗</span>
+          <span className="sr-only">(opens in a new tab)</span>
+        </ButtonLink>
+      }
       closing={
         // Text on the left, the Shopify app's three screens on the right from 1024px; stacked below that.
         <section aria-labelledby="next-title" className="grid grid-cols-[minmax(0,1fr)] items-center gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-x-12">
@@ -40,12 +46,6 @@ export default function KbtPage() {
             <ClosingText id="next-title" label={caseStudyLabels.whatsNext} tone={tone} chip={caseStudyLabels.notLive} quiet>
               {study.whatsNext}
             </ClosingText>
-            <div className="mt-8">
-              <ButtonLink href={study.live.href} variant="primary" newTab>
-                {study.live.label} <span aria-hidden="true" className="btn-arrow-ne">↗</span>
-                <span className="sr-only">(opens in a new tab)</span>
-              </ButtonLink>
-            </div>
           </div>
 
           {/* The Shopify app on the demo store: the product page, the fit window's first screen, an example

@@ -35,11 +35,14 @@ export function CaseStudyLayout({
   study,
   tone,
   heroVisual,
+  heroAction,
   closing,
 }: {
   study: CaseStudy;
   tone: CaseTone;
   heroVisual: ReactNode;
+  /** Optional button under the hero's badges (KBT: try the live launch). */
+  heroAction?: ReactNode;
   /** Closing panel content (outcome / what's next); it sits in the project's colour. */
   closing: ReactNode;
 }) {
@@ -82,6 +85,7 @@ export function CaseStudyLayout({
                     </li>
                   ))}
                 </ul>
+                {heroAction && <div className="mt-6">{heroAction}</div>}
               </div>
               {heroVisual}
             </section>
