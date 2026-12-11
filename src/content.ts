@@ -357,7 +357,7 @@ export const projects = {
     },
     {
       // Checked against the course repo (cse190largecodebasesfall2026/openRefine-group-sathwika-1,
-      // branch "project", private): Duckling via the documented docker run, a preview before Apply,
+      // branch "project", private; the link is the public clean copy): Duckling via the documented docker run, a preview before Apply,
       // TidyUpOperation writes a HistoryEntry (undo); final types are dates, prices and temperatures.
       // What I did, from GroupProject/design.md's owner table and my commits: the dialog in
       // menu-edit-column.js / tidy-up-dialog.html (formats, the day-first toggle, Apply only after a
@@ -369,7 +369,8 @@ export const projects = {
         "Tidy Up reformats the dates, prices or temperatures in an OpenRefine column, spotted by Duckling running locally in Docker, with undo. In its Java codebase I built the dialog, from picking a format to previewing before Apply, and currency conversion for prices, through pull requests and code review. Course project, not merged upstream.",
       stack: ["Java", "Duckling", "Docker"],
       label: "Team project · UCSD · 2026",
-      href: null,
+      // Public clean copy of the private course repo (final project branch, no chat exports).
+      href: "https://github.com/tuleenhr/openrefine-tidy-up",
     },
     {
       // COGS 108 (UCSD, Fall 2026), Group 71. Repo is private to the course, so no link. My part, from
