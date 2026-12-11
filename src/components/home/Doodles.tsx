@@ -1,13 +1,27 @@
 /**
- * Three small hand-drawn scenes for About, one for each thing in "baking, planning a trip, or
- * halfway through a film": a mixing bowl with a whisk, a suitcase with stickers and a tag, and a
- * popcorn bucket with a ticket. Lilac ink over a slightly offset wash, like a misregistered print.
- * Decorative only.
+ * Four small hand-drawn scenes for About: a laptop with code on its screen (what I build), then one
+ * for each thing in "baking, planning a trip, or halfway through a film": a mixing bowl with a
+ * whisk, a suitcase with stickers and a tag, and a popcorn bucket with a ticket. Lilac ink over a
+ * slightly offset wash, like a misregistered print. Spread across the card's width. Decorative only.
  */
 const INK = "#5b4bb7";
 const WASH = "#ddd3fb";
 
 const SCENES = [
+  {
+    key: "building",
+    tilt: "rotate-2",
+    wash: <path d="M16.5 15.5c14-.7 28-.7 42 .2.8 8.8.9 17.6.3 26.6-14.2.6-28.2.6-42.3-.2-.6-8.8-.6-17.7 0-26.6Z" />,
+    ink: (
+      <>
+        <path d="M14.6 12.6c14.4-.8 28.6-.8 42.8.2.9 9.4 1 18.8.4 28.4-14.6.6-29 .6-43.4-.2-.6-9.4-.6-18.9.2-28.4Z" />
+        <path d="M14.2 41.2 7 52.4c19.4 1.2 38.8 1.2 58.2-.2L58 41" />
+        <path d="M7 52.4c.2 1.5 1 2.3 2.5 2.4 17.7.9 35.4.9 53.2-.2 1.4-.1 2.3-.9 2.5-2.3" />
+        <path d="M30.4 48.4c3.8-.3 7.6-.3 11.4 0" />
+        <path d="M27.6 21.8l-5.4 4.8 5.4 4.8M44.4 21.8l5.4 4.8-5.4 4.8M38.6 19.8l-4.8 13.6" />
+      </>
+    ),
+  },
   {
     key: "baking",
     tilt: "-rotate-3",
@@ -66,7 +80,7 @@ const SCENES = [
 
 export function Doodles({ className = "" }: { className?: string }) {
   return (
-    <div aria-hidden="true" className={`flex items-end gap-5 ${className}`}>
+    <div aria-hidden="true" className={`flex items-end justify-between gap-3 pr-1 ${className}`}>
       {SCENES.map((s) => (
         <svg key={s.key} viewBox="0 0 72 64" className={`w-[64px] overflow-visible ${s.tilt}`} fill="none">
           <g fill={WASH} transform="translate(2.5 2)">

@@ -14,10 +14,10 @@ export type Highlighted = { before: string; highlight: string; after: string };
 export const site = {
   name: "Tuleen Rowaihy",
   url: "https://tuleenhr.github.io",
-  // Browser tab and og:title: just the name. The headline lives in the description (link previews, search results).
+  // Browser tab and og:title: just the name. The intro lives in the description (link previews, search results).
   title: "Tuleen Rowaihy",
   description:
-    "From “what if” to “it’s live.” I'm Tuleen, a software engineer and founder studying Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
+    "Software engineer and co-founder of KBT. I like turning ideas into things people actually use. I study Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
   email: "tuleenhr@gmail.com",
   resume: "/docs/resume.pdf",
   resumes: [
@@ -27,14 +27,13 @@ export const site = {
   /** Public repo for this site. Leave empty and the footer shows no source link. */
   sourceUrl: "",
   copyright: "© 2026 Tuleen Rowaihy",
-  ogAlt:
-    "Tuleen Rowaihy: From “what if” to “it’s live.”",
+  ogAlt: "Tuleen Rowaihy, software engineer and co-founder, beside KBT's 3D fit figure on a lilac panel.",
 };
 
 export const notFound = {
   title: "Page not found · Tuleen Rowaihy",
   eyebrow: "404",
-  heading: { before: "This page is ", highlight: "still a what if", after: "." },
+  heading: { before: "This page ", highlight: "doesn't exist", after: "." },
   body: "There's nothing at this address. The work is all on the home page.",
   cta: "Back to the home page",
 };
@@ -192,7 +191,7 @@ export const intro = {
   line: "I like turning ideas into things people actually use. I'm building KBT while studying Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
   /** The same, shortened for phones so the KBT figure comes up sooner. */
   lineShort: "I'm building KBT and studying Computer Science at King's College London, on exchange at UC San Diego.",
-  /** The KBT stage beside the name: the app card's header says whose it is and that it's live. */
+  /** The KBT stage beside the name: the app card's header says whose it is and that it launched with Hajruss. */
   stage: {
     title: "KBT",
     role: "My startup",
@@ -252,7 +251,7 @@ export const fitFigure = {
 export const now = {
   label: "Now",
   items: [
-    "getting KBT ready for brand #2",
+    "getting KBT ready for any Shopify brand",
     "data science at UCSD",
     // TODO(Tuleen): baking item to come ([BAKE]); add it here when it's sent.
   ],
@@ -262,11 +261,11 @@ export const startup = {
   eyebrow: "01 · STARTUP",
   heading: "KBT",
   tagline: "Find your size before you buy.",
-  body: "Brands add a “Check My Fit” button, you scan once with your phone, and you get your size for that exact piece. I co-founded it and lead product and engineering.",
+  body: "Brands add a “Find my size” button, you scan once with your phone, and you get your size for that exact piece. I co-founded it and lead product and engineering.",
   role: "Co-founder & CTO · Mar 2026 – now",
   live: { label: "Try it live", href: liveKbtUrl },
   story: { label: "Read the full story", href: "/kbt" },
-  note: "live with our first brand partner",
+  note: "launched with our first brand, Hajruss",
   qr: { url: liveKbtUrl, caption: "Scan to try it on your phone" },
 };
 
@@ -414,10 +413,11 @@ export const projects = {
 };
 
 /* ---------- Featured work (redesign) ----------
-   Facts only from the confirmed list in the redesign brief. KBT, checked against its repo on 15 Nov 2026:
-   Hajruss is now a demo (D-HJR-DEMO-01), so "launched", not "live pilot"; the Shopify widget and the
-   Fit profile are in development (dev store, flag off); the admin dashboard, Excel import and worker were
-   the contractor's. The test count is from a full run of the platform suite. */
+   Facts only from the confirmed list in the redesign brief. KBT, checked against its repo on 10 Dec 2026:
+   Hajruss is now a demo (D-HJR-DEMO-01), so "launched", not "live pilot"; the L2 security review is
+   accepted (D-L2-ACCEPT-01) and the Shopify widget runs on the KBT demo store; the Fit profile is merged
+   into the demo but off for v1 production (D-PROD-FLAGS); the admin dashboard, Excel import and worker
+   were the contractor's. The test count is from a full run of the platform suite (5,336 passed). */
 
 export const work = {
   number: "01",
@@ -432,9 +432,9 @@ export const work = {
     role: "Co-founder & CTO",
     dates: "Mar 2026 – now",
     tagline: "Your size for every piece, from one scan.",
-    body: "Fashion brands add a “Check My Fit” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. We launched with our first brand, Hajruss, and I'm now turning it into a Shopify app for more brands.",
+    body: "Fashion brands add a “Find my size” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. We launched with our first brand, Hajruss, and I'm now turning it into a Shopify app for more brands.",
     myPart:
-      "I lead product and engineering. I built the fit engine, which compares a scan with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow and the AWS deployment. Now I'm building the Shopify widget and a Fit profile shoppers can reuse at other stores.",
+      "I lead product and engineering. I built the fit engine, which compares a scan with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow and the AWS deployment. Now I'm getting the Shopify app ready for production, with a Fit profile shoppers can reuse at other stores.",
     /** body, shortened for phones. */
     bodyShort: "Shoppers scan once with their phone and get their size for each piece. Launched with Hajruss, now becoming a Shopify app.",
     /** The home card's version of myPart (the full one is on /kbt). */
@@ -897,7 +897,7 @@ export const kbtCase: CaseStudy & {
   eyebrow: "CASE STUDY · CO-FOUNDER & CTO · 2026 – NOW",
   heading: { before: "Find ", highlight: "your size", after: " before you buy." },
   intro:
-    "KBT gives fashion brands a “Check My Fit” button. Scan once with your phone and get your size, area by area, for every piece. We launched with our first brand partner, Hajruss, and I'm now turning it into a Shopify app for more brands.",
+    "KBT gives fashion brands a “Find my size” button. Scan once with your phone and get your size, area by area, for every piece. We launched with our first brand partner, Hajruss, and I'm now turning it into a Shopify app for more brands.",
   pills: ["Co-founder & CTO", "Launched with Hajruss", "Next.js", "Postgres", "Shopify", "AWS"],
   facts: [
     {
@@ -920,7 +920,7 @@ export const kbtCase: CaseStudy & {
     {
       title: "Your size, and a backup.",
       lead: "Your best size, a roomier option, and how it fits each area.",
-      built: "Every size is compared across six body areas, with rules for each garment type.",
+      built: "Each size is checked on the areas that matter for that garment, with rules for each garment type.",
       image: images.kbtSizeResult,
     },
     {
@@ -943,18 +943,18 @@ export const kbtCase: CaseStudy & {
     },
   ],
   alsoBuilt: [
-    "A Shopify app with a fit panel on the product page (in development)",
+    "A Shopify app with a fit panel on the product page (on our demo store)",
     "Coloured, tappable body areas to compare sizes",
     "Scan once per visit, size on every product",
     "Fit rules stored as data, drafted for every garment style",
-    "Passkey Fit profile with encrypted, erasable fit data (in development)",
+    "Passkey Fit profile with encrypted, erasable fit data (in our demo, not yet launched)",
     "Strict CSP and short-lived scan tokens",
     "k6 load tests of the shopper journey",
-    "4,000+ automated tests",
+    "5,000+ automated tests",
   ],
   stack:
     "Next.js · TypeScript · PostgreSQL · Prisma · Bodygram · Shopify · WebAuthn · AWS",
-  stackNote: "In the Hajruss launch, raw scan data stays on the server; body measurements and IP addresses are never stored.",
+  stackNote: "In the Hajruss launch, KBT keeps no scan images or body measurements, only anonymous scan events.",
   challenges: [
     {
       title: "Half a chest isn't a chest.",
@@ -971,7 +971,7 @@ export const kbtCase: CaseStudy & {
   ],
   next: { label: "Fiddlie", href: "/fiddlie" },
   whatsNext:
-    "Taking the Shopify app from our development store to the next brand, launching the Fit profile, and more of our own body-measurement research.",
+    "Taking the Shopify app from our demo store to production for any Shopify brand, then a public App Store listing and other platforms such as Zid.",
   live: { label: "Try it live", href: liveKbtUrl },
   // The Shopify app on KBT's own demo store (a fictional label, nothing for sale). The first two screens
   // are frames from the 18 Nov demo recording (before the scan, so nobody is in them); the result is the

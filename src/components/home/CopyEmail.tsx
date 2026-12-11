@@ -7,10 +7,10 @@ import { contact } from "@/content";
 /** Copies the email address and confirms for 2s (announced politely to screen readers). */
 export function CopyEmail({
   email,
-  className = "border-2 border-ink-text px-3 py-1.5 text-sm",
+  className = "border border-fg/25 bg-white/60 px-4 py-3 text-[15px] text-fg hover:border-fg/60",
 }: {
   email: string;
-  /** Border, padding and colour; the default suits the legacy cream sections. */
+  /** Border, padding and colour; the default suits the light gallery sections. */
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);

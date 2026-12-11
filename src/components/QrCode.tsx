@@ -9,7 +9,7 @@ export async function QrCode({
   url,
   caption,
   className = "",
-  captionClassName = "text-muted-cream",
+  captionClassName = "text-fg-2",
 }: {
   url: string;
   caption: string;
@@ -26,7 +26,7 @@ export async function QrCode({
   return (
     <figure className={`hidden w-[112px] flex-col items-center gap-2 md:flex ${className}`}>
       <div
-        className="size-24 rounded-xl border border-ink-text/15 bg-cream p-2 [&_svg]:size-full"
+        className="size-24 rounded-xl bg-white p-2 shadow-[var(--shadow-rest)] [&_svg]:size-full"
         role="img"
         aria-label={`QR code for ${url.replace(/^https:\/\//, "")}`}
         dangerouslySetInnerHTML={{ __html: svg }}

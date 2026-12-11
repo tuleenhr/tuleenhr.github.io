@@ -26,7 +26,7 @@ export default function KbtPage() {
         <div className="relative">
           <QrCode url={startup.qr.url} caption={startup.qr.caption} captionClassName="text-stage-ink" className="mx-auto mb-6 lg:absolute lg:top-0 lg:right-0 lg:m-0" />
           <div className="flex flex-col items-center gap-8 lg:flex-row lg:items-start lg:gap-0">
-            <PhoneVideo gallery className="lg:mx-0 lg:shrink-0" />
+            <PhoneVideo className="lg:mx-0 lg:shrink-0" />
             <div className="relative z-10 w-full max-w-[340px] overflow-hidden rounded-[22px] bg-[#f2ede7] shadow-[var(--shadow-lift)] lg:mt-56 lg:-ml-12 lg:w-[270px] lg:max-w-none">
               <Image src={fig.src} alt={fig.alt} width={fig.width} height={fig.height} loading="eager" sizes="(min-width: 1024px) 270px, 88vw" className="h-auto w-full" />
             </div>

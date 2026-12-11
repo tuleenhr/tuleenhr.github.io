@@ -24,13 +24,12 @@ function snapHome(els: Iterable<HTMLElement>) {
  * without a box of its own, for placing inside a screenshot of the real app.
  */
 export function ReorderDemo({
-  tone = "dark",
+  tone = "light",
   className = "",
 }: {
-  tone?: "dark" | "light" | "embedded";
+  tone?: "light" | "embedded";
   className?: string;
 }) {
-  const light = tone !== "dark";
   const embedded = tone === "embedded";
   const hintId = useId();
   const D = fiddlieDemos.reorder;
@@ -167,31 +166,27 @@ export function ReorderDemo({
       className={`${
         embedded
           ? "bg-white px-[4%] pt-1 pb-5"
-          : light
-            ? "rounded-[18px] border border-hair bg-white p-4 shadow-[0_30px_56px_-26px_rgb(80_30_50/0.5)] sm:p-5 sm:px-6"
-            : "mt-6 rounded-[16px] border border-line-dark bg-[#161618] p-4 sm:p-5"
+          : "rounded-[18px] border border-hair bg-white p-4 shadow-[0_30px_56px_-26px_rgb(80_30_50/0.5)] sm:p-5 sm:px-6"
       } ${className}`}
     >
       <div className={`flex items-center gap-3 ${embedded ? "justify-end" : "justify-between"}`}>
-        <p className={`font-mono text-[11px] tracking-[0.14em] ${embedded ? "sr-only" : light ? "text-[#A63E66]" : "text-muted-dark"}`}>{D.eyebrow}</p>
+        <p className={`font-mono text-[11px] tracking-[0.14em] ${embedded ? "sr-only" : "text-[#A63E66]"}`}>{D.eyebrow}</p>
         <button
           type="button"
           onClick={undo}
           disabled={!prev}
           // The home card's Undo is a 44px target on phones, so it's comfortable for a thumb.
-          className={`rounded-full border px-3 py-1 text-xs font-semibold disabled:opacity-35 ${
-            light ? "border-fg/40 px-3.5 py-1.5 text-sm text-fg hover:border-fg" : "border-cream/60 text-cream"
-          } ${embedded ? "inline-flex min-h-11 items-center px-4 sm:min-h-0 sm:px-3.5" : ""}`}
+          className={`rounded-full border border-fg/40 px-3.5 py-1.5 text-sm font-semibold text-fg hover:border-fg disabled:opacity-35 ${embedded ? "inline-flex min-h-11 items-center px-4 sm:min-h-0 sm:px-3.5" : ""}`}
         >
           {D.undo}
         </button>
       </div>
 
       <div className={`relative ${embedded ? "mt-4 sm:mt-2" : "mt-7 sm:mt-9"}`}>
-        {/* Track: muted behind all three nodes, lilac from node 1 to node 2 (progress so far).
+        {/* Track: muted behind all three nodes, pink from node 1 to node 2 (progress so far).
             Horizontal from 640px (node centres at 1/6, 1/2, 5/6), vertical below. */}
-        <div aria-hidden="true" className={`absolute top-[22px] bottom-[22px] left-[20px] w-1 rounded-full ${light ? "bg-[#E9E6EC]" : "bg-[#2C2B2A]"} sm:top-[20px] sm:right-[16.67%] sm:bottom-auto sm:left-[16.67%] sm:h-1 sm:w-auto`} />
-        <div aria-hidden="true" className={`absolute top-[22px] left-[20px] h-[calc(50%-22px)] w-1 rounded-full ${light ? "bg-[#E0457B]" : "bg-lilac"} sm:top-[20px] sm:left-[16.67%] sm:h-1 sm:w-[33.33%]`} />
+        <div aria-hidden="true" className={`absolute top-[22px] bottom-[22px] left-[20px] w-1 rounded-full bg-[#E9E6EC] sm:top-[20px] sm:right-[16.67%] sm:bottom-auto sm:left-[16.67%] sm:h-1 sm:w-auto`} />
+        <div aria-hidden="true" className={`absolute top-[22px] left-[20px] h-[calc(50%-22px)] w-1 rounded-full bg-[#E0457B] sm:top-[20px] sm:left-[16.67%] sm:h-1 sm:w-[33.33%]`} />
 
         <ol aria-label={D.listLabel} className="relative grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-0">
           {order.map((id, slot) => {
@@ -217,25 +212,19 @@ export function ReorderDemo({
                 >
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-5 left-1/2 hidden -translate-x-1/2 font-mono text-xs tracking-[-0.2em] text-muted-dark opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"
+                    className="pointer-events-none absolute -top-5 left-1/2 hidden -translate-x-1/2 font-mono text-xs tracking-[-0.2em] text-fg-2 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"
                   >
                     ⋮⋮
                   </span>
-                  <StageNode slot={slot} lifted={lifted} light={light} />
+                  <StageNode slot={slot} lifted={lifted} />
                   <span className="flex flex-col">
                     <span
-                      className={`text-[15px] leading-tight font-medium ${
-                        light ? (slot === 2 ? "text-fg-2" : "font-semibold text-fg") : slot === 2 ? "text-muted-dark" : "text-cream"
-                      }`}
+                      className={`text-[15px] leading-tight ${slot === 2 ? "font-medium text-fg-2" : "font-semibold text-fg"}`}
                     >
                       {id}
                     </span>
                     <span
-                      className={
-                        light
-                          ? `mt-0.5 text-[13px] lowercase ${slot === 1 ? "text-[#3966AE]" : "text-fg-2"}`
-                          : "mt-1 font-mono text-[11px] tracking-[0.12em] text-muted-dark uppercase"
-                      }
+                      className={`mt-0.5 text-[13px] lowercase ${slot === 1 ? "text-[#3966AE]" : "text-fg-2"}`}
                     >
                       {status}
                     </span>
@@ -252,11 +241,7 @@ export function ReorderDemo({
 
       <p
         className={
-          embedded
-            ? "mt-5 text-center text-[13px] text-fg-2"
-            : light
-              ? "mt-5 border-t border-hair pt-3 text-sm text-fg-2"
-              : "mt-6 font-mono text-xs text-muted-dark"
+          embedded ? "mt-5 text-center text-[13px] text-fg-2" : "mt-5 border-t border-hair pt-3 text-sm text-fg-2"
         }
       >
         {D.caption}
@@ -271,40 +256,23 @@ export function ReorderDemo({
   );
 }
 
-/** The circle for a slot: 1 complete (lilac + check), 2 in progress (lilac ring + badge), 3 upcoming (muted ring). */
-function StageNode({ slot, lifted, light = false }: { slot: number; lifted: boolean; light?: boolean }) {
-  const shadow = lifted ? "shadow-[0_10px_24px_-8px_rgb(0_0_0/0.7)]" : "";
-  // Light: Fiddlie's own rings (pink complete with a check, blue in progress with a yellow badge, grey upcoming).
-  if (light) {
-    if (slot === 0)
-      return (
-        <span className={`flex size-11 shrink-0 items-center justify-center rounded-full border-[3px] border-[#E0457B] bg-white text-[#E0457B] ${shadow}`}>
-          <Check className="size-5" strokeWidth={3} aria-hidden="true" />
-        </span>
-      );
-    if (slot === 1)
-      return (
-        <span className={`relative flex size-11 shrink-0 rounded-full border-[3px] border-[#3B6FE0] bg-white ${shadow}`}>
-          <span className="absolute -top-1 -right-1 size-3.5 rounded-full border-2 border-white bg-[#F2C14E]" />
-        </span>
-      );
-    return <span className={`size-11 shrink-0 rounded-full border-[3px] border-[#D9D5DE] bg-white ${shadow}`} />;
-  }
-  if (slot === 0) {
+/** The circle for a slot, in Fiddlie's own rings: 1 complete (pink, with a check), 2 in progress (blue,
+ *  with a yellow badge), 3 upcoming (grey). */
+function StageNode({ slot, lifted }: { slot: number; lifted: boolean }) {
+  const shadow = lifted ? "shadow-[0_10px_24px_-8px_rgb(0_0_0/0.35)]" : "";
+  if (slot === 0)
     return (
-      <span className={`flex size-11 shrink-0 items-center justify-center rounded-full bg-lilac text-ink-text ${shadow}`}>
+      <span className={`flex size-11 shrink-0 items-center justify-center rounded-full border-[3px] border-[#E0457B] bg-white text-[#E0457B] ${shadow}`}>
         <Check className="size-5" strokeWidth={3} aria-hidden="true" />
       </span>
     );
-  }
-  if (slot === 1) {
+  if (slot === 1)
     return (
-      <span className={`relative flex size-11 shrink-0 rounded-full border-[3px] border-lilac bg-ink ${shadow}`}>
-        <span className="absolute -top-1 -right-1 size-3 rounded-full border-2 border-[#161618] bg-cream" />
+      <span className={`relative flex size-11 shrink-0 rounded-full border-[3px] border-[#3B6FE0] bg-white ${shadow}`}>
+        <span className="absolute -top-1 -right-1 size-3.5 rounded-full border-2 border-white bg-[#F2C14E]" />
       </span>
     );
-  }
-  return <span className={`size-11 shrink-0 rounded-full border-2 border-[#4A4845] bg-[#161618] ${shadow}`} />;
+  return <span className={`size-11 shrink-0 rounded-full border-[3px] border-[#D9D5DE] bg-white ${shadow}`} />;
 }
 
 type Pin = { x: number; y: number };
@@ -344,7 +312,7 @@ export function PinDemo() {
         aria-disabled={pins.length >= max}
         onClick={onClick}
         onKeyDown={onKey}
-        className={`absolute inset-0 ${pins.length < max ? "cursor-crosshair" : "cursor-default"} [--focus:#141414]`}
+        className={`absolute inset-0 ${pins.length < max ? "cursor-crosshair" : "cursor-default"}`}
       >
         <SampleDesign label={D.designLabel} />
         {pins.map((p, i) => {
@@ -355,11 +323,11 @@ export function PinDemo() {
               className="pointer-events-none absolute"
               style={{ left: `${p.x}%`, top: `${p.y}%` }}
             >
-              <span className="absolute -top-3 -left-3 flex size-6 items-center justify-center rounded-full border-2 border-ink-text bg-lilac font-mono text-xs font-semibold text-ink-text shadow">
+              <span className="absolute -top-3 -left-3 flex size-6 items-center justify-center rounded-full border-2 border-white bg-accent-deep font-mono text-xs font-semibold text-white shadow">
                 {i + 1}
               </span>
               <span
-                className={`absolute top-4 w-max max-w-[11rem] rounded-xl border border-ink-text/15 bg-panel px-2.5 py-1.5 text-xs leading-snug text-ink-text shadow-md ${
+                className={`absolute top-4 w-max max-w-[11rem] rounded-xl bg-white px-2.5 py-1.5 text-xs leading-snug text-fg shadow-[var(--shadow-lift)] ${
                   flip ? "right-1" : "left-1"
                 }`}
               >
@@ -376,7 +344,7 @@ export function PinDemo() {
             setPins([]);
             surface.current?.focus();
           }}
-          className="absolute top-2 right-2 rounded-full border-2 border-ink-text bg-panel px-3 py-1 text-xs font-semibold text-ink-text [--focus:#141414]"
+          className="absolute top-2 right-2 rounded-full border border-fg/25 bg-white px-3 py-1 text-xs font-semibold text-fg hover:border-fg/60"
         >
           {D.reset}
         </button>

@@ -14,16 +14,7 @@ import { PhoneFrame } from "./PhoneFrame";
  * The poster (a real frame, 34 KB) is attached from the start, so the phone never shows an
  * empty screen: not on a slow connection, a jump to the section or before the first frame.
  */
-export function PhoneVideo({
-  onDark = false,
-  gallery = false,
-  className = "",
-}: {
-  onDark?: boolean;
-  /** Light gallery styling for the play/pause control (home page). */
-  gallery?: boolean;
-  className?: string;
-}) {
+export function PhoneVideo({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -103,7 +94,7 @@ export function PhoneVideo({
 
   return (
     <div className={`mx-auto w-[min(72vw,260px)] ${className}`}>
-      <PhoneFrame onDark={onDark} screenStyle={{ aspectRatio: "384 / 848" }}>
+      <PhoneFrame screenStyle={{ aspectRatio: "384 / 848" }}>
         <video
           ref={ref}
           className="absolute inset-0 h-full w-full object-cover"
@@ -119,14 +110,10 @@ export function PhoneVideo({
           <button
             type="button"
             onClick={toggle}
-            className="absolute inset-0 flex items-center justify-center bg-ink/20"
+            className="absolute inset-0 flex items-center justify-center bg-fg/20"
             aria-label="Play the KBT demo video"
           >
-            <span
-              className={`flex size-16 items-center justify-center rounded-full shadow-lg ${
-                gallery ? "bg-accent text-fg" : "bg-lilac text-ink-text"
-              }`}
-            >
+            <span className="flex size-16 items-center justify-center rounded-full bg-accent text-fg shadow-lg">
               <Play className="size-7 translate-x-0.5" aria-hidden="true" />
             </span>
           </button>
@@ -139,13 +126,9 @@ export function PhoneVideo({
           type="button"
           onClick={toggle}
           // Hidden (but keeps its space) while the big play overlay is showing.
-          className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold ${
-            gallery
-              ? "border border-fg/20 bg-white text-fg hover:border-fg/50"
-              : onDark
-                ? "border-2 border-cream/70 text-cream"
-                : "border-2 border-ink-text text-ink-text"
-          } ${showOverlay ? "invisible" : ""}`}
+          className={`inline-flex items-center gap-2 rounded-full border border-fg/20 bg-white px-4 py-1.5 text-sm font-semibold text-fg hover:border-fg/50 ${
+            showOverlay ? "invisible" : ""
+          }`}
           // Accessible name starts with the visible text (WCAG label-in-name).
           aria-label={playing ? "Pause demo video" : "Play demo video"}
         >

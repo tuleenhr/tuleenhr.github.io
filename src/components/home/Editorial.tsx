@@ -13,9 +13,10 @@ import { RespawnDemo, SidekickBrief } from "./ProjectDemos";
 
 /**
  * The editorial grid under KBT. On a 12-column grid from 1280px:
- * left 8 — Fiddlie, then Respawn and Sidekick side by side; right 4 — About, then Journey.
+ * left 8 — Fiddlie, then Respawn and Sidekick side by side; right 4 — About, then Journey. The left
+ * column stretches to the right one's height, and Respawn and Sidekick take up the difference.
  * From 768px to 1280px the projects run full width and About and Journey sit side by side under them;
- * below 768px everything stacks in reading order. Each column takes its content's natural height.
+ * below 768px everything stacks in reading order.
  */
 export function Editorial() {
   const grid: Project[] = projects.grid;
@@ -24,16 +25,16 @@ export function Editorial() {
 
   return (
     <div className="theme-light px-5 sm:px-8 xl:px-12">
-      <div className="mx-auto mt-8 grid max-w-[1344px] gap-8 xl:grid-cols-12 xl:items-start">
-        <div className="grid gap-8 xl:col-span-8">
+      <div className="mx-auto mt-8 grid max-w-[1344px] gap-8 xl:grid-cols-12">
+        <div className="grid gap-8 xl:col-span-8 xl:grid-rows-[auto_1fr]">
           <Reveal>
             <Fiddlie />
           </Reveal>
           <div className="grid gap-8 md:grid-cols-2">
-            <Reveal>
+            <Reveal className="h-full">
               <Respawn project={respawn} />
             </Reveal>
-            <Reveal delay={60}>
+            <Reveal delay={60} className="h-full">
               <Sidekick project={sidekick} />
             </Reveal>
           </div>
@@ -179,9 +180,8 @@ function Respawn({ project: p }: { project: Project }) {
 }
 
 /**
- * Sidekick: the name and what it does first, then the sample morning brief as the main visual, a
- * white briefing sheet tilted a degree that runs past the mint card's right edge from 768px (the
- * one overlap; Respawn's HUD sits inside its card).
+ * Sidekick: the name and what it does first, then the sample morning brief as the main visual: a
+ * white briefing sheet, straight and inside the mint card, as Respawn's HUD sits inside its own.
  */
 function Sidekick({ project: p }: { project: Project }) {
   const s = work.sidekick;
@@ -196,10 +196,11 @@ function Sidekick({ project: p }: { project: Project }) {
         <span className="sm:hidden">{p.short}</span>
         <span className="hidden sm:inline">{p.description}</span>
       </p>
-      <div className="mt-6 md:-mr-14">
-        <SidekickBrief sheetClassName="rotate-1" />
+      {/* Centred in any height the row gives the card beyond its own content, like Respawn's HUD. */}
+      <div className="my-auto pt-6">
+        <SidekickBrief />
       </div>
-      <div className="mt-auto flex flex-col items-start gap-2 pt-5">
+      <div className="flex flex-col items-start gap-2 pt-6">
         <CodeLink href={s.href} title={s.title} className="text-[#1f5c4a]" />
         <p className="text-[13px] text-[#44524d]">
           {s.integrationsLabel} {s.integrations.join(" and ")} · {s.model}
@@ -248,7 +249,7 @@ function About() {
         <span className="sm:hidden">{a.bodyShort}</span>
         <span className="hidden sm:inline">{a.body}</span>
       </p>
-      {/* The three things in its last line, drawn. */}
+      {/* Building, then the three things in its last line, drawn. */}
       <Doodles className="mt-4" />
 
       <div className="mt-7 border-t border-[#e4dcd2] pt-6">
@@ -303,7 +304,7 @@ function Journey() {
           const current = "current" in r && r.current;
           const last = i === rows.length - 1;
           return (
-            <li key={r.title + r.dates} className={`relative grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 ${last ? "" : "pb-6"}`}>
+            <li key={r.title + r.dates} className={`relative grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 ${last ? "" : "pb-5"}`}>
               {!last && <Connector flip={i % 2 === 1} />}
               {/* Marker: a ring, filled for the role I'm in now; the exchange year ends the path with the route's plane. */}
               <span aria-hidden="true" className="relative z-10 flex h-[19px] w-7 items-center justify-center">
@@ -320,9 +321,9 @@ function Journey() {
                   <span className="font-mono text-[12.5px] text-fg-2">{r.dates}</span>
                   <span className={`rounded-full px-2 py-px text-[11.5px] font-semibold ${KIND_TINT[r.kind]}`}>{path.kinds[r.kind]}</span>
                 </p>
-                <p className="mt-1.5 text-[16px] leading-snug font-semibold">{r.title}</p>
+                <p className="mt-1 text-[16px] leading-snug font-semibold">{r.title}</p>
                 <p className="text-[14.5px] text-fg-2">{r.place}</p>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-[#4a4552]">{r.detail}</p>
+                <p className="mt-1 text-[14px] leading-normal text-[#4a4552]">{r.detail}</p>
               </div>
             </li>
           );

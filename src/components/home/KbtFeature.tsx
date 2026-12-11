@@ -68,7 +68,7 @@ export function KbtFeature() {
                     />
                   </PhoneFrame>
                 </figure>
-                <PhoneVideo gallery className="relative z-10 mx-0! w-[min(54vw,212px)]! sm:w-[clamp(220px,19vw,272px)]!" />
+                <PhoneVideo className="relative z-10 mx-0! w-[min(54vw,212px)]! sm:w-[clamp(220px,19vw,272px)]!" />
                 {/* Centred under the part of the back phone the video leaves visible, level with the
                     video's base (from 768px). */}
                 <div className="absolute bottom-[58px] left-0 flex w-[calc(clamp(180px,16vw,230px)-4rem)] justify-center">

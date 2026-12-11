@@ -158,7 +158,7 @@ function SingleScreen({ step, device }: { step: CaseBlock; device: Device }) {
   return (
     <BrowserChrome>
       {/* An empty cream screen until the step has a screenshot */}
-      <div className="relative aspect-[16/10] bg-cream">
+      <div className="relative aspect-[16/10] bg-paper">
         {step.demo === "pins" && !img && <PinDemo />}
         {img && (
           <Image
@@ -179,7 +179,7 @@ function PinCard() {
   return (
     <div className="mt-6 max-w-[380px]">
       <BrowserChrome>
-        <div className="relative aspect-[16/10] bg-cream">
+        <div className="relative aspect-[16/10] bg-paper">
           <PinDemo />
         </div>
       </BrowserChrome>
@@ -238,7 +238,7 @@ function DeviceScreens({ steps, device, active }: { steps: CaseBlock[]; device: 
   return (
     <>
       <BrowserChrome>
-        <div className="relative aspect-[16/10] bg-cream">
+        <div className="relative aspect-[16/10] bg-paper">
           {layers}
           {demoLayers}
         </div>

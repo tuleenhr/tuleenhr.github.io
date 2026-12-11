@@ -120,7 +120,7 @@ export function FitFigure({
             return (
               <li
                 key={a.id}
-                className="absolute flex items-center gap-[1.6cqw] rounded-[2.2cqw] border border-ink-text/10 bg-white px-[2cqw] py-[1.4cqw] shadow-[0_2px_6px_rgb(0_0_0/0.08)]"
+                className="absolute flex items-center gap-[1.6cqw] rounded-[2.2cqw] border border-fg/10 bg-white px-[2cqw] py-[1.4cqw] shadow-[0_2px_6px_rgb(0_0_0/0.08)]"
                 style={{
                   left: pctX(a.card[0]),
                   top: pctY(a.card[1] - 6),
@@ -133,7 +133,7 @@ export function FitFigure({
                   style={{ backgroundColor: COLOURS[fit].area }}
                 />
                 <span className="flex min-w-0 flex-col leading-tight">
-                  <span className="text-[clamp(9px,3cqw,13px)] font-semibold text-ink-text">
+                  <span className="text-[clamp(9px,3cqw,13px)] font-semibold text-fg">
                     {a.label}
                   </span>
                   <span

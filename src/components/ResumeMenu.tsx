@@ -13,7 +13,8 @@ export function ResumeMenu({
   variant,
 }: {
   label: string;
-  /** button / link: legacy dark & cream sections. light: gallery outline button. nav: compact nav item. */
+  /** button: outline button on the dark Contact band. link: footer link. light: outline button on light
+   *  sections. nav: compact nav item. The menu itself is the same white card for all of them. */
   variant: "button" | "link" | "light" | "nav";
 }) {
   const [open, setOpen] = useState(false);
@@ -59,12 +60,11 @@ export function ResumeMenu({
     ? "btn group inline-flex rounded-full"
     : variant === "nav"
       ? "inline-flex items-center gap-1 rounded-full px-1 py-1 text-sm font-medium text-fg-2 hover:text-fg aria-expanded:text-fg"
-      : "u-lilac inline-flex items-center gap-1";
+      : "inline-flex items-center gap-1 font-semibold decoration-accent decoration-[3px] underline-offset-[5px] hover:underline aria-expanded:underline";
   const faceCls =
     variant === "light"
       ? "btn-face inline-flex items-center gap-2 rounded-full border border-fg/25 bg-white/60 px-6 py-3 font-semibold text-fg group-hover:border-fg/60 group-hover:bg-white"
-      : "btn-face inline-flex items-center gap-2 rounded-full border border-cream/60 px-4 py-3 text-[15px] font-semibold text-cream group-hover:border-cream";
-  const light = variant === "light" || variant === "nav";
+      : "btn-face inline-flex items-center gap-2 rounded-full border border-[#faf8f5]/60 px-4 py-3 text-[15px] font-semibold text-[#faf8f5] group-hover:border-[#faf8f5]";
   const menuPos =
     variant === "link" ? "right-0 bottom-full mb-2" : variant === "nav" ? "top-full right-0 mt-3" : "top-full left-0 mt-2";
 
@@ -103,11 +103,7 @@ export function ResumeMenu({
           role="menu"
           aria-label={label}
           onKeyDown={onMenuKey}
-          className={`absolute z-40 min-w-[13rem] p-1.5 ${menuPos} ${
-            light
-              ? "rounded-2xl border border-hair bg-white text-fg shadow-[0_18px_40px_-20px_rgb(20_19_23/0.35)] [--focus:#5b4bb7]"
-              : "rounded-2xl border-2 border-ink-text bg-panel text-ink-text shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)] [--focus:#141414]"
-          }`}
+          className={`absolute z-40 min-w-[13rem] rounded-2xl border border-hair bg-white p-1.5 text-fg shadow-[0_18px_40px_-20px_rgb(20_19_23/0.35)] [--focus:#5b4bb7] ${menuPos}`}
         >
           {site.resumes.map((r, i) => (
             <li key={r.href} role="none">
@@ -120,9 +116,7 @@ export function ResumeMenu({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className={`flex items-center justify-between gap-4 rounded-xl px-3 py-2 text-sm font-semibold ${
-                  light ? "hover:bg-wash focus:bg-wash" : "hover:bg-lilac focus:bg-lilac"
-                }`}
+                className="flex items-center justify-between gap-4 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-wash focus:bg-wash"
               >
                 {r.label}
                 <span aria-hidden="true">↗</span>

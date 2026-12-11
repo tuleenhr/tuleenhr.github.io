@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo_Black, Caveat } from "next/font/google";
+import { Caveat } from "next/font/google";
 import { RevealObserver } from "@/components/RevealObserver";
 import { SmoothAnchors } from "@/components/SmoothAnchors";
 import { site } from "@/content";
@@ -9,15 +9,6 @@ import "./globals.css";
 // allows self-hosting on our own site but not redistributing the files, and this repo is
 // public, so the font files are never committed here.
 const SATOSHI_CSS = "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap";
-// Legacy display face for the sections not yet redesigned (About, Journey, Contact, case studies).
-const archivoBlack = Archivo_Black({
-  variable: "--font-archivo-black",
-  weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-  preload: false,
-});
-
 const caveat = Caveat({
   variable: "--font-caveat",
   weight: ["500"],
@@ -55,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-GB"
-      className={`${archivoBlack.variable} ${caveat.variable} antialiased`}
+      className={`${caveat.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
