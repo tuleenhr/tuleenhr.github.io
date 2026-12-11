@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Search } from "lucide-react";
 import { projects, work, type Project } from "@/content";
+import { CodeLink } from "../CodeLink";
 import { Reveal } from "../ui";
 
 const tones = {
@@ -37,7 +38,13 @@ export function MoreProjects() {
             const c = tones[t.tone];
             return (
               <Reveal as="li" key={t.title} delay={i * 60} className={`rounded-[26px] p-5 ${c.bg}`}>
-                <div aria-hidden="true" className={`relative h-40 overflow-hidden rounded-[16px] bg-white ${t.art === "heatmap" ? "" : "p-4"}`}>
+                {/* Drawn illustrations get a dashed edge, so they never read as a screenshot or a live demo. */}
+                <div
+                  aria-hidden="true"
+                  className={`relative h-40 overflow-hidden rounded-[16px] bg-white ${t.art === "heatmap" ? "" : "p-4"} ${
+                    t.art === "polling" || t.art === "recipes" ? "border-2 border-dashed border-current/15 bg-white/70" : ""
+                  }`}
+                >
                   {t.art === "polling" && <Polling />}
                   {t.art === "heatmap" && <Heatmap />}
                   {t.art === "recipes" && <Recipes />}
@@ -50,11 +57,28 @@ export function MoreProjects() {
                     {t.art === "heatmap" ? m.realData : t.art === "eventStudy" ? m.eventStudy.label : m.illustration}
                   </span>
                 </div>
+                {/* How to read the two real-data visuals. */}
+                {t.art === "eventStudy" && <p className={`mt-2 text-[12.5px] leading-snug ${c.ink}`}>{m.eventStudy.caption}</p>}
+                {t.art === "heatmap" && (
+                  <div className={`mt-2 flex items-center gap-2 text-[12.5px] ${c.ink}`}>
+                    <span>{m.no2Scale.label}</span>
+                    <span className="ml-auto font-mono text-[11.5px]">{m.no2Scale.low}</span>
+                    <span aria-hidden="true" className="h-2 w-16 rounded-full bg-[linear-gradient(90deg,#faeed6,#f3b485,#b8473f,#962634)]" />
+                    <span className="font-mono text-[11.5px]">{m.no2Scale.high}</span>
+                  </div>
+                )}
                 <h3 className="mt-4 text-lg font-bold tracking-[-0.015em]">{p.title}</h3>
                 <p className={`mt-1.5 text-[15px] leading-relaxed ${c.ink}`}>{p.description}</p>
                 <p className={`mt-3 font-mono text-xs ${c.ink}`}>
                   {p.stack.join(" · ")} · {p.label.replace(/^Team project · /, "")}
                 </p>
+                <div className="mt-3">
+                  {p.href ? (
+                    <CodeLink href={p.href} title={p.title} className={c.tag} />
+                  ) : (
+                    <p className={`text-[12.5px] ${c.ink} opacity-80`}>{m.noCode}</p>
+                  )}
+                </div>
               </Reveal>
             );
           })}

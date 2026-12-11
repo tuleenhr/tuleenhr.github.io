@@ -46,7 +46,9 @@ export function PhotoGallery() {
           width={P.image.width}
           height={P.image.height}
           sizes="(min-width: 1280px) 150px, (min-width: 768px) 20vw, 38vw"
-          className="h-auto w-full rounded-[16px] transition-[filter] duration-200 group-hover:brightness-[1.04]"
+          // Fixed shape and a neutral fill, so a failed load shows a quiet panel, never wrapped alt text.
+          style={{ aspectRatio: `${P.image.width} / ${P.image.height}` }}
+          className="h-auto w-full rounded-[16px] bg-[#e7e1d8] object-cover text-transparent transition-[filter] duration-200 group-hover:brightness-[1.04]"
         />
         <span className="absolute inset-x-2 bottom-2 rounded-full bg-white/92 px-2 py-1.5 text-center text-[12.5px] leading-tight font-semibold whitespace-nowrap text-fg shadow-sm backdrop-blur">
           {P.open} ({n})

@@ -17,7 +17,7 @@ export const site = {
   // Browser tab and og:title: just the name. The intro lives in the description (link previews, search results).
   title: "Tuleen Rowaihy",
   description:
-    "Software engineer and co-founder of KBT. I like turning ideas into things people actually use. I study Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
+    "Software engineer looking for a summer 2027 internship. Co-founder of KBT, launched with Hajruss; sole developer of Fiddlie's client portal. Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
   email: "tuleenhr@gmail.com",
   resume: "/docs/resume.pdf",
   resumes: [
@@ -184,13 +184,21 @@ export const kbtVideo = {
 
 export const liveKbtUrl = "https://fit.kbtcloset.com/hajruss";
 
-/** Home hero (redesign). The old headline below is kept for og.png and the meta description. */
+/**
+ * Home hero. The first screen carries the four facts a recruiter needs: what I'm looking for, where
+ * I study, KBT launched with a real brand, and Fiddlie's portal built alone in six weeks.
+ */
 export const intro = {
   label: "Software engineer & co-founder",
+  status: "Looking for a summer 2027 software engineering internship",
   name: ["Tuleen", "Rowaihy"],
-  line: "I like turning ideas into things people actually use. I'm building KBT while studying Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
-  /** The same, shortened for phones so the KBT figure comes up sooner. */
-  lineShort: "I'm building KBT and studying Computer Science at King's College London, on exchange at UC San Diego.",
+  line: "Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
+  /** Also the share image's line. */
+  lineShort: "Computer Science with Management at King's College London, on exchange at UC San Diego.",
+  proof: [
+    { lead: "Co-founder of KBT.", text: "I built its fit engine, and we launched with the fashion brand Hajruss." },
+    { lead: "Sole developer at Fiddlie.", text: "I built a London studio's client portal in six weeks." },
+  ],
   /** The KBT stage beside the name: the app card's header says whose it is and that it launched with Hajruss. */
   stage: {
     title: "KBT",
@@ -200,21 +208,7 @@ export const intro = {
     note: "my startup — pick a size",
   },
   primary: { label: "See my work", href: "#work" },
-  secondary: { label: "Get in touch", href: "#contact" },
   resume: "Résumé",
-};
-
-export const hero = {
-  status: "Looking for a summer 2027 internship",
-  headline: {
-    before: "From “what if” to “",
-    highlight: "it’s live",
-    after: ".”",
-  } satisfies Highlighted,
-  sub: "I'm Tuleen, a software engineer and founder studying Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
-  primary: { label: "See my work", href: "#startup" },
-  secondary: { label: "Résumé", href: site.resume },
-  note: "this is what my startup does ↘",
 };
 
 /**
@@ -247,23 +241,13 @@ export const fitFigure = {
   fitLabels: { good: "Good fit", fitted: "Fitted", relaxed: "Relaxed" },
 };
 
-/** "Now" line under the hero sub-line. Items are joined with " · ". */
-export const now = {
-  label: "Now",
-  items: [
-    "getting KBT ready for any Shopify brand",
-    "data science at UCSD",
-    // TODO(Tuleen): baking item to come ([BAKE]); add it here when it's sent.
-  ],
-};
-
 export const startup = {
   eyebrow: "01 · STARTUP",
   heading: "KBT",
   tagline: "Find your size before you buy.",
   body: "Brands add a “Find my size” button, you scan once with your phone, and you get your size for that exact piece. I co-founded it and lead product and engineering.",
   role: "Co-founder & CTO · Mar 2026 – now",
-  live: { label: "Try it live", href: liveKbtUrl },
+  live: { label: "Try the Hajruss launch", href: liveKbtUrl },
   story: { label: "Read the full story", href: "/kbt" },
   note: "launched with our first brand, Hajruss",
   qr: { url: liveKbtUrl, caption: "Scan to try it on your phone" },
@@ -380,7 +364,7 @@ export const projects = {
       // (the main estimate and the pre-trend check), datasets #4–#6.
       title: "Did legal cannabis stores cut opioid deaths?",
       description:
-        "A COGS 108 study of 51 US states, 2010–2023. I wrote most of the difference-in-differences analysis, which showed the apparent 11.6% drop began before any store opened.",
+        "A COGS 108 study of the 50 states and D.C., 2010–2023. I wrote most of the difference-in-differences analysis, which showed the apparent 11.6% drop began before any store opened.",
       stack: ["Python", "pandas", "statsmodels"],
       label: "Team project · 2026",
       href: null,
@@ -407,7 +391,7 @@ export const projects = {
         "Air pollution across 30+ London boroughs, shown as heat maps and charts over time.",
       stack: ["Java", "JavaFX"],
       label: "2025",
-      href: null,
+      href: "https://github.com/tuleenhr/PPAassignment4",
     },
   ] satisfies Project[],
 };
@@ -422,7 +406,6 @@ export const projects = {
 export const work = {
   number: "01",
   heading: "Featured work",
-  kicker: { before: "From “what if” to “", highlight: "it’s live", after: ".”" } satisfies Highlighted,
   stackLabel: "Built with",
   myPartLabel: "My part",
   kbt: {
@@ -434,14 +417,14 @@ export const work = {
     tagline: "Your size for every piece, from one scan.",
     body: "Fashion brands add a “Find my size” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. We launched with our first brand, Hajruss, and I'm now turning it into a Shopify app for more brands.",
     myPart:
-      "I lead product and engineering. I built the fit engine, which compares a scan with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow and the AWS deployment. Now I'm getting the Shopify app ready for production, with a Fit profile shoppers can reuse at other stores.",
+      "I lead product and engineering. Bodygram's scanner supplies the body measurements; I built what turns them into a size: the fit engine, which compares them with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow and the AWS deployment. Now I'm getting the Shopify app ready for production, with a Fit profile shoppers can reuse at other stores.",
     /** body, shortened for phones. */
     bodyShort: "Shoppers scan once with their phone and get their size for each piece. Launched with Hajruss, now becoming a Shopify app.",
     /** The home card's version of myPart (the full one is on /kbt). */
     myPartShort: "I lead product and engineering, and built the fit engine, the platform API and the Shopify widget.",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Bodygram", "Shopify", "AWS"],
+    stack: ["Next.js", "PostgreSQL", "AWS"],
     story: { label: "Open the case study", href: "/kbt" },
-    live: { label: "Try it live", href: liveKbtUrl },
+    live: { label: "Try the Hajruss launch", href: liveKbtUrl },
     qr: { url: liveKbtUrl, caption: "Scan to try it on your phone" },
     detail: images.kbtFitByArea,
     /** Behind the video on the home page: the brand's product page, where the shopper flow starts. */
@@ -450,8 +433,8 @@ export const work = {
   fiddlie: {
     id: "fiddlie",
     title: "Fiddlie",
-    status: "Shipped",
-    role: "Internship · Sole developer",
+    status: "Delivered",
+    role: "Summer internship",
     duration: "6 weeks",
     dates: "Jul – Aug 2026",
     tagline: "One portal, from the first proposal to the final handover.",
@@ -466,9 +449,9 @@ export const work = {
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase (Postgres)", "Vitest", "Vercel"],
     summary:
-      "My summer internship: a client portal for a London product studio. The studio plans in workstream lanes; clients follow progress, give feedback and only ever see their own company, enforced by Postgres row-level security.",
+      "My summer internship: a client portal for a London product studio. The studio plans in workstream lanes; clients follow progress, give feedback and only ever see their own company, enforced by Postgres row-level security. It rolls out to their clients in early 2027.",
     /** summary, shortened for phones. */
-    summaryShort: "My summer internship: one client portal for a London product studio, where each client only ever sees their own company.",
+    summaryShort: "My summer internship: one client portal for a London product studio, where each client only ever sees their own company. Rolls out to clients in early 2027.",
     shortStack: ["Next.js", "Supabase", "TypeScript"],
     /** The one handwritten note on the home card, pointing down at the live timeline. */
     note: "drag, drop, hand over",
@@ -507,10 +490,12 @@ export const work = {
   },
   codeLabel: "View code",
   more: {
-    number: "04",
+    number: "02",
     heading: "More things I've built",
     subheading: "Smaller and team projects",
-    illustration: "Illustration",
+    illustration: "Illustration, not a screenshot",
+    /** Shown on a tile with no public repository, so it doesn't read as a missing link. */
+    noCode: "Code not public (team project)",
     // Titles from projects.grid, in display order (recipes last), each with its illustration and colour.
     tiles: [
       { title: "Did legal cannabis stores cut opioid deaths?", art: "eventStudy", tone: "sage" },
@@ -520,6 +505,8 @@ export const work = {
     ] as const,
     /** The explorer's tile shows real data, so it's labelled as such instead of "Illustration". */
     realData: "Real data · NO₂, 2023",
+    /** The map's colour scale (from mapno22023.csv: annual mean, µg/m³; 2nd–98th percentile). */
+    no2Scale: { label: "Annual mean NO₂, 1 km grid", low: "8", high: "25 µg/m³" },
     /**
      * Heat map of real 2023 annual-mean NO2 over Greater London (1 km grid, 2nd–98th percentile
      * ≈ 8–25 µg/m³), cropped from the explorer's dataset in tuleenhr/PPAassignment4
@@ -539,6 +526,8 @@ export const work = {
     eventStudy: {
       label: "Real results",
       opens: "stores open",
+      /** Axes, from modules/analysis.py. */
+      caption: "Change in the opioid death rate (%) against states with no legal sales, by year since sales began. Lines are 95% intervals.",
       // pct with its 95% bootstrap CI; -1 is the reference year, 0 by construction.
       points: [
         { t: -5, pct: 7.4, lo: -9.9, hi: 29.7 },
@@ -559,18 +548,18 @@ export const work = {
 
 /** Home About card (redesign). Facts only from the confirmed list. */
 export const personal = {
-  number: "02",
+  number: "03",
   heading: "About me",
   hello: "Hi, I'm Tuleen.",
   body: "My favourite part of building is the bit before the code: working out what someone actually needs. Most of what I build starts as a small annoyance in my own life. Off the clock I'm baking, planning a trip, or halfway through a film.",
   /** body, shortened for phones. */
-  bodyShort: "My favourite part of building is the bit before the code. Off the clock I'm baking, planning a trip, or halfway through a film.",
+  bodyShort: "My favourite part of building is working out what someone actually needs, before any code. Off the clock I'm baking, planning a trip, or halfway through a film.",
   portrait: { src: "/me.jpg", alt: "Tuleen wearing a black blazer outdoors", width: 900, height: 866 },
   note: "home is a bit of everywhere",
   photobooth: {
     image: { src: "/photos/photobooth.jpg", alt: "A hand holding two black-and-white photobooth strips", width: 360, height: 638 },
     title: "Photobooth with friends",
-    open: "Open gallery",
+    open: "Photos",
   },
   gallery: {
     title: "A few more photos",
@@ -598,32 +587,33 @@ export const personal = {
   languages: "English and Arabic · learning Mandarin and French",
 };
 
-/** Home Journey card: the confirmed milestones (from the résumé), oldest first. */
+/** Home Journey card: the confirmed milestones (from the résumé), newest first; the older ones are kept short. */
 export const path = {
-  number: "03",
+  number: "04",
   heading: "My journey",
   kinds: { work: "Work", study: "Study", lead: "Leadership" },
   rows: [
     {
-      dates: "Aug 2023",
+      dates: "Mar 2026 – now",
       kind: "work",
-      title: "Consulting Intern",
-      place: "Pure Group Consulting, Riyadh",
-      detail: "Benchmarked tourism companies across Europe and the Gulf for a Saudi Tourism Authority project.",
+      title: "Co-founder & CTO",
+      place: "KBT",
+      detail: "I lead product and engineering, from the fit engine to the AWS deployment.",
+      current: true,
     },
     {
-      dates: "2023 – 2024",
+      dates: "Jul – Aug 2026",
+      kind: "work",
+      title: "Software Engineering Intern",
+      place: "Fiddlie, London",
+      detail: "Their client portal, delivered in August; it rolls out to their clients in early 2027.",
+    },
+    {
+      dates: "2026 – 2027",
       kind: "study",
-      title: "International Foundation Programme",
-      place: "King's College London",
-      detail: "Computer Science and Maths, graded A.",
-    },
-    {
-      dates: "Oct 2023 – now",
-      kind: "lead",
-      title: "Computer Science Student Representative",
-      place: "King's College London",
-      detail: "I speak for my cohort to faculty, from course issues to assessment.",
+      title: "Exchange year",
+      place: "UC San Diego",
+      detail: "Computer Science, plus data science in COGS 108.",
     },
     {
       dates: "2024 – 2028",
@@ -633,60 +623,26 @@ export const path = {
       detail: "Data structures, databases, operating systems and a software engineering group project.",
     },
     {
-      dates: "Mar 2026 – now",
-      kind: "work",
-      title: "Co-founder & CTO",
-      place: "KBT",
-      detail: "I built the fit engine and launched with our first brand, Hajruss.",
-      current: true,
+      dates: "Oct 2023 – now",
+      kind: "lead",
+      title: "Computer Science Student Representative",
+      place: "King's College London",
+      detail: "I speak for my cohort to faculty, from course issues to assessment.",
     },
     {
-      dates: "Jul – Aug 2026",
-      kind: "work",
-      title: "Software Engineering Intern",
-      place: "Fiddlie, London",
-      detail: "The only developer on their client portal, built in six weeks.",
-    },
-    {
-      dates: "2026 – 2027",
+      dates: "2023 – 2024",
       kind: "study",
-      title: "Exchange year",
-      place: "UC San Diego",
-      detail: "Computer Science, plus data science in COGS 108.",
+      title: "International Foundation Programme",
+      place: "King's College London · Computer Science and Maths, graded A",
+    },
+    {
+      dates: "Aug 2023",
+      kind: "work",
+      title: "Consulting Intern",
+      place: "Pure Group Consulting, Riyadh",
     },
   ],
 } as const;
-
-export const about = {
-  eyebrow: "03 · ABOUT",
-  heading: "Hi, I'm Tuleen.",
-  body: "My favourite part of building is the bit before the code: working out what someone actually needs. Most of what I build starts as a small annoyance in my own life. When I'm not building, I'm usually baking, planning my next trip, or halfway through a film.",
-  note: "home is a bit of everywhere",
-  /** Sticker sheet in the About section (draggable on desktop, a static row on mobile). */
-  stickers: [
-    { id: "plane", label: "Plane sticker (I love travelling)" },
-    { id: "star", label: "Gold star sticker (from my sticker journal)" },
-    { id: "helloArabic", label: "Speech bubble saying hello in Arabic" },
-    { id: "bus", label: "London bus sticker" },
-    { id: "palm", label: "Palm tree sticker (Riyadh and San Diego)" },
-    { id: "pan", label: "Frying pan sticker (I love cooking)" },
-    { id: "clapper", label: "Film clapper sticker (I love films)" },
-    { id: "helloMandarin", label: "Speech bubble saying hello in Mandarin" },
-  ] as const,
-  stickerHint: "Drag, or use the arrow keys, to move it.",
-  route: {
-    label: "San Diego, London and Riyadh, with current local times",
-    current: "now",
-    // West to east.
-    cities: [
-      { name: "San Diego", timeZone: "America/Los_Angeles", current: true },
-      { name: "London", timeZone: "Europe/London" },
-      { name: "Riyadh", timeZone: "Asia/Riyadh" },
-    ],
-  },
-  details: "London & San Diego · English and Arabic · learning Mandarin and French",
-};
-
 
 export const contact = {
   eyebrow: "05 · CONTACT",
@@ -802,8 +758,8 @@ export const fiddlieCase: CaseStudy & {
     after: ".",
   },
   intro:
-    "A client portal for Fiddlie, a product and innovation studio, from the first proposal to the final handover. I was the only developer.",
-  pills: ["6 weeks", "Sole developer", "Next.js", "Supabase", "Postgres", "Vercel"],
+    "A client portal for Fiddlie, a London product and innovation studio, from the first proposal to the final handover.",
+  pills: ["6 weeks", "Sole developer", "Summer 2026"],
   heroImage: images.fiddlieClientDashboardTop,
   facts: [
     {
@@ -815,8 +771,8 @@ export const fiddlieCase: CaseStudy & {
       text: "One app, two sides: the studio runs projects, and clients see progress and give feedback.",
     },
     {
-      title: "My role",
-      text: "The only developer, from database design to deployment, working directly with the founder.",
+      title: "Scope",
+      text: "Database design to deployment: the schema and access rules, the studio and client sides, and file storage, working directly with the founder.",
     },
   ],
   device: "browser",
@@ -861,7 +817,7 @@ export const fiddlieCase: CaseStudy & {
     "Status & archive",
     "Activity feed from database triggers",
     "Daily email digest (gated)",
-    "No-login demo mode",
+    "No-login demo with sample data (not public)",
     "Dark mode",
     "Shared design tokens",
   ],
@@ -870,7 +826,7 @@ export const fiddlieCase: CaseStudy & {
   challenges: [
     {
       title: "Clients must never see each other's work.",
-      text: "Access rules live in Postgres, not the UI, so even a front-end bug can't leak data.",
+      text: "Access between client companies is enforced by Postgres row-level security, not just the UI. pgTAP tests check that one client can't see another's projects or add feedback to them, and I checked direct database reads and URLs by hand.",
     },
     {
       title: "Dragging without breaking the timeline.",
@@ -898,7 +854,7 @@ export const kbtCase: CaseStudy & {
   heading: { before: "Find ", highlight: "your size", after: " before you buy." },
   intro:
     "KBT gives fashion brands a “Find my size” button. Scan once with your phone and get your size, area by area, for every piece. We launched with our first brand partner, Hajruss, and I'm now turning it into a Shopify app for more brands.",
-  pills: ["Co-founder & CTO", "Launched with Hajruss", "Next.js", "Postgres", "Shopify", "AWS"],
+  pills: ["Co-founder & CTO", "Launched with Hajruss", "2026 – now"],
   facts: [
     {
       title: "The problem",
@@ -906,7 +862,7 @@ export const kbtCase: CaseStudy & {
     },
     {
       title: "My role",
-      text: "I lead product and engineering: the fit engine, API, shopper flow, Shopify widget and deployment.",
+      text: "Bodygram's scanner supplies the body measurements. I lead everything after that: the fit rules and engine, the recommendation API, the shopper flow, the Shopify widget and the deployment.",
     },
   ],
   device: "phone",
@@ -925,7 +881,7 @@ export const kbtCase: CaseStudy & {
     },
     {
       title: "Honest when it can't tell.",
-      lead: "Bad scan, or outside the size range? It tells you and lets you retry.",
+      lead: "If a scan is unreadable or misses an area the garment needs, it says so and asks you to scan again. Outside the size range, it shows the closest size and says how it will fit.",
       built: "The engine stops rather than guessing when a measurement is missing.",
       image: images.kbtOutsideRange,
     },
@@ -944,8 +900,6 @@ export const kbtCase: CaseStudy & {
   ],
   alsoBuilt: [
     "A Shopify app with a fit panel on the product page (on our demo store)",
-    "Coloured, tappable body areas to compare sizes",
-    "Scan once per visit, size on every product",
     "Fit rules stored as data, drafted for every garment style",
     "Passkey Fit profile with encrypted, erasable fit data (in our demo, not yet launched)",
     "Strict CSP and short-lived scan tokens",
@@ -972,7 +926,7 @@ export const kbtCase: CaseStudy & {
   next: { label: "Fiddlie", href: "/fiddlie" },
   whatsNext:
     "Taking the Shopify app from our demo store to production for any Shopify brand, then a public App Store listing and other platforms such as Zid.",
-  live: { label: "Try it live", href: liveKbtUrl },
+  live: { label: "Try the Hajruss launch", href: liveKbtUrl },
   // The Shopify app on KBT's own demo store (a fictional label, nothing for sale). The first two screens
   // are frames from the 18 Nov demo recording (before the scan, so nobody is in them); the result is the
   // widget's built-in example from KBT-WIDGET-084, labelled "not a real shopper" on screen.

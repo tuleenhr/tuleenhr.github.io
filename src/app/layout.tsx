@@ -52,14 +52,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <link rel="preconnect" href="https://api.fontshare.com" />
         <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
-        {/* Marks that JS is running so scroll reveals only hide content when they can show it again.
+        {/* Marks that JS is running so scroll reveals only hide content when they can show it again
+            (and un-marks it after 3s if the reveal script never started, e.g. its chunk failed to load).
             Also attaches the Satoshi stylesheet without blocking the first paint (a third-party
             stylesheet in <head> would hold back all text); text shows in the metric-matched
             fallback for a moment, then swaps. <noscript> keeps the font without JS. */}
         <script
           dangerouslySetInnerHTML={{
             // media=print is never render-blocking; it switches to all once loaded.
-            __html: `document.documentElement.classList.add('js');var l=document.createElement('link');l.rel='stylesheet';l.media='print';l.onload=function(){l.media='all'};l.href=${JSON.stringify(SATOSHI_CSS)};document.head.appendChild(l);`,
+            __html: `document.documentElement.classList.add('js');setTimeout(function(){if(!document.documentElement.hasAttribute('data-reveal-ready'))document.documentElement.classList.remove('js')},3000);var l=document.createElement('link');l.rel='stylesheet';l.media='print';l.onload=function(){l.media='all'};l.href=${JSON.stringify(SATOSHI_CSS)};document.head.appendChild(l);`,
           }}
         />
         <noscript>

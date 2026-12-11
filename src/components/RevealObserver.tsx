@@ -5,8 +5,8 @@ import { useEffect } from "react";
 import { SCROLL_END, SCROLL_START } from "@/lib/scrollToTarget";
 
 /**
- * Adds data-in to every [data-reveal] element the first time it scrolls into view,
- * and honours #hash targets on page load.
+ * Adds data-in to every [data-reveal] element the first time it scrolls into view (including
+ * ones added later by a client-side navigation), and honours #hash targets on page load.
  */
 export function RevealObserver() {
   const pathname = usePathname();
@@ -22,16 +22,21 @@ export function RevealObserver() {
     return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
+  // One long-lived observer for the whole visit. Sections are picked up whenever they enter the DOM
+  // (a MutationObserver), not only when the path changes: after a client-side navigation back to a
+  // page, its sections can mount after the path-change effect has run, and were left at opacity 0.
   useEffect(() => {
-    const pending = new Set(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-in])"));
-    if (!pending.size) return;
-
-    let io: IntersectionObserver | null = null;
+    // Tells the inline script in layout.tsx that reveals are running. Without it (scripts failed to
+    // load), that script removes .js after 3s, so hidden sections show instead of staying at opacity 0.
+    document.documentElement.setAttribute("data-reveal-ready", "");
+    const pending = new Set<HTMLElement>();
     // Paused while scrollToTarget runs, so sections don't fade in one after another mid-jump.
     let paused = false;
-    const show = (el: Element) => {
+    let io: IntersectionObserver | null = null;
+
+    const show = (el: HTMLElement) => {
       el.setAttribute("data-in", "");
-      pending.delete(el as HTMLElement);
+      pending.delete(el);
       io?.unobserve(el);
     };
     const showInstantly = (el: HTMLElement) => {
@@ -40,36 +45,55 @@ export function RevealObserver() {
       requestAnimationFrame(() => requestAnimationFrame(() => el.style.removeProperty("transition")));
     };
 
-    if (!("IntersectionObserver" in window)) {
-      pending.forEach(show);
-      return;
+    if ("IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (paused) return;
+          for (const entry of entries) if (entry.isIntersecting) show(entry.target as HTMLElement);
+        },
+        // Positive bottom margin: start the reveal just before the element scrolls into view.
+        { threshold: 0, rootMargin: "0px 0px 15% 0px" },
+      );
     }
 
-    io = new IntersectionObserver(
-      (entries) => {
-        if (paused) return;
-        for (const entry of entries) if (entry.isIntersecting) show(entry.target);
-      },
-      // Positive bottom margin: start the reveal just before the element scrolls into view.
-      { threshold: 0, rootMargin: "0px 0px 15% 0px" },
-    );
-    pending.forEach((el) => io!.observe(el));
-
-    // A fast scroll or an anchor jump can carry an element from below the viewport
-    // to above it between two frames, so the observer never sees it intersect.
-    // Sweep on scroll and reveal anything that has reached the viewport.
-    let frame = 0;
+    // A fast scroll or an anchor jump can carry an element from below the viewport to above it
+    // between two frames, so the observer never sees it intersect. Sweep for anything that has
+    // reached the viewport (or is above it).
     const sweep = () => {
-      frame = 0;
       if (paused) return;
-      for (const el of pending) if (el.getBoundingClientRect().top < window.innerHeight * 1.15) show(el);
-      if (!pending.size) window.removeEventListener("scroll", onScroll);
+      for (const el of [...pending]) if (el.getBoundingClientRect().top < window.innerHeight * 1.15) show(el);
     };
+
+    const collect = () => {
+      for (const el of document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-in])")) {
+        if (pending.has(el)) continue;
+        if (!io) {
+          show(el);
+          continue;
+        }
+        pending.add(el);
+        io.observe(el);
+      }
+      // Drop elements that left the page (navigated away from).
+      for (const el of [...pending]) if (!el.isConnected) pending.delete(el);
+      sweep();
+    };
+
+    let frame = 0;
+    const schedule = () => {
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          collect();
+        });
+    };
+    collect();
+    const mo = new MutationObserver(schedule);
+    mo.observe(document.body, { childList: true, subtree: true });
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(sweep);
+      if (pending.size) schedule();
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    sweep();
 
     // After a programmatic scroll: everything above and on screen appears at once (no fade);
     // anything further down keeps its normal reveal.
@@ -85,12 +109,13 @@ export function RevealObserver() {
 
     return () => {
       io?.disconnect();
+      mo.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener(SCROLL_START, onStart);
       window.removeEventListener(SCROLL_END, onEnd);
     };
-  }, [pathname]);
+  }, []);
 
   return null;
 }

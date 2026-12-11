@@ -12,11 +12,9 @@ import { PhotoGallery } from "./PhotoGallery";
 import { RespawnDemo, SidekickBrief } from "./ProjectDemos";
 
 /**
- * The editorial grid under KBT. On a 12-column grid from 1280px:
- * left 8 — Fiddlie, then Respawn and Sidekick side by side; right 4 — About, then Journey. The left
- * column stretches to the right one's height, and Respawn and Sidekick take up the difference.
- * From 768px to 1280px the projects run full width and About and Journey sit side by side under them;
- * below 768px everything stacks in reading order.
+ * The work under KBT, in one reading order: Fiddlie full width, then the personal projects
+ * (Respawn and Sidekick) as a smaller row of two from 768px. About and Journey follow later, after
+ * More things I've built, as background (see Background).
  */
 export function Editorial() {
   const grid: Project[] = projects.grid;
@@ -25,28 +23,37 @@ export function Editorial() {
 
   return (
     <div className="theme-light px-5 sm:px-8 xl:px-12">
-      <div className="mx-auto mt-8 grid max-w-[1344px] gap-8 xl:grid-cols-12">
-        <div className="grid gap-8 xl:col-span-8 xl:grid-rows-[auto_1fr]">
-          <Reveal>
-            <Fiddlie />
+      <div className="mx-auto mt-8 grid max-w-[1344px] gap-8">
+        <Reveal>
+          <Fiddlie />
+        </Reveal>
+        {/* Personal projects: a smaller secondary row under the two main pieces of work. */}
+        <div className="grid gap-8 md:grid-cols-2">
+          <Reveal className="h-full">
+            <Respawn project={respawn} />
           </Reveal>
-          <div className="grid gap-8 md:grid-cols-2">
-            <Reveal className="h-full">
-              <Respawn project={respawn} />
-            </Reveal>
-            <Reveal delay={60} className="h-full">
-              <Sidekick project={sidekick} />
-            </Reveal>
-          </div>
-        </div>
-        <div className="grid items-start gap-8 md:grid-cols-2 xl:col-span-4 xl:grid-cols-1">
-          <Reveal>
-            <About />
-          </Reveal>
-          <Reveal>
-            <Journey />
+          <Reveal delay={60} className="h-full">
+            <Sidekick project={sidekick} />
           </Reveal>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Background, after the work: About and Journey side by side from 1024px, the same height.
+ */
+export function Background() {
+  return (
+    <div className="theme-light px-5 sm:px-8 xl:px-12">
+      <div className="mx-auto mt-14 grid max-w-[1344px] gap-8 lg:mt-16 lg:grid-cols-2">
+        <Reveal className="h-full">
+          <About />
+        </Reveal>
+        <Reveal delay={60} className="h-full">
+          <Journey />
+        </Reveal>
       </div>
     </div>
   );
@@ -156,7 +163,7 @@ function Respawn({ project: p }: { project: Project }) {
   return (
     <article aria-labelledby="respawn-title" className="flex h-full flex-col rounded-[32px] bg-rs-bg p-6 text-[#f4f1ff] sm:p-7">
       <p className="font-mono text-xs tracking-[0.08em] text-rs-violet uppercase">{r.label}</p>
-      <h3 id="respawn-title" className="mt-3 text-[clamp(2.5rem,4vw,3.25rem)] leading-none font-bold tracking-[-0.05em]">
+      <h3 id="respawn-title" className="mt-3 text-[clamp(2.1rem,3vw,2.6rem)] leading-none font-bold tracking-[-0.05em]">
         {r.title}
       </h3>
       <p className="mt-2 text-lg font-semibold text-rs-pink">{r.tagline}</p>
@@ -173,7 +180,7 @@ function Respawn({ project: p }: { project: Project }) {
       {/* Same footer as Sidekick's: the code link, then one line of what it runs on. */}
       <div className="flex flex-col items-start gap-2 pt-6">
         <CodeLink href={r.href} title={r.title} className="text-rs-violet [--focus:#f9a8d4]" />
-        <p className="text-[13px] text-white/60">{p.stack.join(" · ")}</p>
+        <p className="text-[13px] text-white/60">{p.stack.slice(0, 3).join(" · ")}</p>
       </div>
     </article>
   );
@@ -188,7 +195,7 @@ function Sidekick({ project: p }: { project: Project }) {
   return (
     <article aria-labelledby="sidekick-title" className="flex h-full flex-col rounded-[32px] bg-[#cfeadf] p-6 sm:p-7">
       <p className="font-mono text-xs tracking-[0.08em] text-[#1f5c4a] uppercase">{s.label}</p>
-      <h3 id="sidekick-title" className="mt-3 text-[clamp(2.5rem,4vw,3.25rem)] leading-none font-bold tracking-[-0.05em] text-[#10382c]">
+      <h3 id="sidekick-title" className="mt-3 text-[clamp(2.1rem,3vw,2.6rem)] leading-none font-bold tracking-[-0.05em] text-[#10382c]">
         {s.title}
       </h3>
       <p className="mt-2 text-lg font-semibold text-[#1f5c4a]">{s.tagline}</p>
@@ -224,31 +231,36 @@ function SectionTitle({ id, number, children }: { id: string; number: string; ch
 function About() {
   const a = personal;
   return (
-    <section id="about" aria-labelledby="about-title" className="rounded-[24px] bg-[#f3eee8] p-6 sm:p-8">
+    <section id="about" aria-labelledby="about-title" className="h-full rounded-[24px] bg-[#f3eee8] p-6 sm:p-8">
       <SectionTitle id="about-title" number={a.number}>
         {a.heading}
       </SectionTitle>
 
-      {/* The portrait leads (4:5, left); the whole photobooth strip, which opens the gallery, lies
-          over its lower right like a print, tilted 3° (the one overlap). */}
-      <div className="relative mt-6 pb-8">
-        <Image
-          src={a.portrait.src}
-          alt={a.portrait.alt}
-          width={a.portrait.width}
-          height={a.portrait.height}
-          sizes="(min-width: 1280px) 270px, (min-width: 768px) 32vw, 68vw"
-          className="aspect-[4/5] h-auto w-[72%] rounded-[16px] object-cover object-[45%_25%]"
-        />
-        <div className="absolute right-0 bottom-0 w-[38%] rotate-3 rounded-[20px] bg-white p-1.5 shadow-[var(--shadow-lift)]">
-          <PhotoGallery />
+      {/* Photo and hello side by side from 1024px (About shares its row with Journey there), stacked below. */}
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:items-start">
+        {/* The portrait leads (4:5, left); the whole photobooth strip, which opens the gallery, lies
+            over its lower right like a print, tilted 3° (the one overlap). */}
+        <div className="relative max-w-[400px] pb-8">
+          <Image
+            src={a.portrait.src}
+            alt={a.portrait.alt}
+            width={a.portrait.width}
+            height={a.portrait.height}
+            sizes="(min-width: 1024px) 260px, (min-width: 768px) 32vw, 68vw"
+            className="aspect-[4/5] h-auto w-[72%] rounded-[16px] object-cover object-[45%_25%]"
+          />
+          <div className="absolute right-0 bottom-0 w-[38%] rotate-3 rounded-[20px] bg-white p-1.5 shadow-[var(--shadow-lift)]">
+            <PhotoGallery />
+          </div>
+        </div>
+        <div>
+          <p className="text-[1.45rem] leading-[1.15] font-bold tracking-[-0.02em]">{a.hello}</p>
+          <p className="mt-3 text-[15.5px] leading-[1.65] text-fg-2">
+            <span className="sm:hidden">{a.bodyShort}</span>
+            <span className="hidden sm:inline">{a.body}</span>
+          </p>
         </div>
       </div>
-      <p className="mt-6 text-[1.45rem] leading-[1.15] font-bold tracking-[-0.02em]">{a.hello}</p>
-      <p className="mt-3 text-[15.5px] leading-[1.65] text-fg-2">
-        <span className="sm:hidden">{a.bodyShort}</span>
-        <span className="hidden sm:inline">{a.body}</span>
-      </p>
       {/* Building, then the three things in its last line, drawn. */}
       <Doodles className="mt-4" />
 
@@ -283,8 +295,6 @@ function Connector({ flip }: { flip: boolean }) {
   );
 }
 
-const PLANE_PATH = "M7 0 2 -1 -1 -6 -3 -6 -1.5 -1 -5 -1 -6.5 -3 -8 -3 -7 0 -8 3 -6.5 3 -5 1 -1.5 1 -3 6 -1 6 2 1Z";
-
 // One quiet tint per kind of milestone, so work, study and leadership read apart at a glance.
 const KIND_TINT = {
   work: "bg-[#e3dcfb] text-[#4a3d99]",
@@ -295,7 +305,7 @@ const KIND_TINT = {
 function Journey() {
   const rows = path.rows;
   return (
-    <section id="journey" aria-labelledby="journey-title" className="rounded-[24px] bg-[#f1eff5] p-6 sm:p-8">
+    <section id="journey" aria-labelledby="journey-title" className="h-full rounded-[24px] bg-[#f1eff5] p-6 sm:p-8">
       <SectionTitle id="journey-title" number={path.number}>
         {path.heading}
       </SectionTitle>
@@ -306,15 +316,9 @@ function Journey() {
           return (
             <li key={r.title + r.dates} className={`relative grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 ${last ? "" : "pb-5"}`}>
               {!last && <Connector flip={i % 2 === 1} />}
-              {/* Marker: a ring, filled for the role I'm in now; the exchange year ends the path with the route's plane. */}
+              {/* Marker: a ring, filled for the role I'm in now. */}
               <span aria-hidden="true" className="relative z-10 flex h-[19px] w-7 items-center justify-center">
-                {last ? (
-                  <svg viewBox="-9 -7 18 14" className="size-5 rotate-90 fill-accent-deep">
-                    <path d={PLANE_PATH} />
-                  </svg>
-                ) : (
-                  <span className={`size-3.5 rounded-full border-2 border-accent-deep ${current ? "bg-accent-deep" : "bg-[#f1eff5]"}`} />
-                )}
+                <span className={`size-3.5 rounded-full border-2 border-accent-deep ${current ? "bg-accent-deep" : "bg-[#f1eff5]"}`} />
               </span>
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -323,7 +327,7 @@ function Journey() {
                 </p>
                 <p className="mt-1 text-[16px] leading-snug font-semibold">{r.title}</p>
                 <p className="text-[14.5px] text-fg-2">{r.place}</p>
-                <p className="mt-1 text-[14px] leading-normal text-[#4a4552]">{r.detail}</p>
+                {"detail" in r && <p className="mt-1 text-[14px] leading-normal text-[#4a4552]">{r.detail}</p>}
               </div>
             </li>
           );

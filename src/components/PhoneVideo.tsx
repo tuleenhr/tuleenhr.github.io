@@ -33,8 +33,19 @@ export function PhoneVideo({ className = "" }: { className?: string }) {
     }
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
+    // A dropped connection can fail the first load ("no supported source"). Retry once; if that
+    // fails too, the poster frame stays on screen, so the phone never shows an empty or broken screen.
+    let retried = false;
+    const onError = () => {
+      if (retried) return;
+      retried = true;
+      const wasWanted = !isReduced && !userPaused.current;
+      v.load();
+      if (wasWanted && visible()) v.play().catch(() => {});
+    };
     v.addEventListener("play", onPlay);
     v.addEventListener("pause", onPause);
+    v.addEventListener("error", onError);
     setPlaying(!v.paused);
 
     // Play only while on screen (and never on its own with reduced motion or after a manual pause).
@@ -75,6 +86,7 @@ export function PhoneVideo({ className = "" }: { className?: string }) {
       io.disconnect();
       v.removeEventListener("play", onPlay);
       v.removeEventListener("pause", onPause);
+      v.removeEventListener("error", onError);
     };
   }, []);
 
@@ -83,7 +95,7 @@ export function PhoneVideo({ className = "" }: { className?: string }) {
     if (!v) return;
     if (v.paused) {
       userPaused.current = false;
-      void v.play();
+      v.play().catch(() => {});
     } else {
       userPaused.current = true;
       v.pause();

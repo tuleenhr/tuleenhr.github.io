@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { intro } from "@/content";
 import { ButtonLink } from "../ButtonLink";
 import { FitFigure } from "../FitFigure";
+import { ResumeMenu } from "../ResumeMenu";
 
 /**
  * Optical left alignment for the two name lines. The boxes already share one edge, but Satoshi's
@@ -22,10 +23,14 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="theme-light px-5 sm:px-8 xl:px-12">
       <div className="mx-auto grid max-w-[1344px] gap-x-8 gap-y-7 pt-8 pb-6 sm:pt-12 sm:pb-8 lg:grid-cols-12 lg:items-center lg:pb-10">
         <div className="lg:col-span-7">
-          <p className="font-mono text-xs tracking-[0.08em] text-fg-2 uppercase">{intro.label}</p>
+          {/* What I'm looking for, visible on every screen size (not tucked into the menu). */}
+          <p className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13.5px] font-semibold text-[#2f6b4c] shadow-[var(--shadow-rest)] sm:text-sm">
+            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-go shadow-[0_0_0_3px_rgb(52_199_123/0.18)]" />
+            {intro.status}
+          </p>
           <h1
             id="hero-title"
-            className="mt-5 text-[clamp(3.5rem,9.4vw,8.6rem)] leading-[0.9] font-bold tracking-[-0.045em] text-[#1e1b22] lg:mt-6"
+            className="mt-5 text-[clamp(3.25rem,8vw,7rem)] leading-[0.9] font-bold tracking-[-0.045em] text-[#1e1b22] lg:mt-6"
           >
             {intro.name.map((part, i) => (
               <span key={part} className="name-line" style={{ marginLeft: NAME_INK_OFFSET[i] }}>
@@ -34,21 +39,28 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-[34rem] text-lg leading-[1.55] text-pretty sm:mt-8 sm:text-[1.25rem]">
-            <span className="sm:hidden">{intro.lineShort}</span>
-            <span className="hidden sm:inline">{intro.line}</span>
-          </p>
+          <p className="mt-5 max-w-[36rem] text-lg leading-[1.5] text-pretty text-fg-2 sm:mt-6 sm:text-[1.2rem]">{intro.line}</p>
+          {/* The two strongest facts, before anyone has to go looking. */}
+          <ul className="mt-6 grid max-w-[36rem] gap-3 sm:mt-7">
+            {intro.proof.map((p) => (
+              <li key={p.lead} className="flex gap-3 text-[1.05rem] leading-[1.45] sm:text-[1.15rem]">
+                <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent-deep" />
+                <span>
+                  <strong className="font-bold">{p.lead}</strong> {p.text}
+                </span>
+              </li>
+            ))}
+          </ul>
           <div className="mt-7 flex flex-wrap gap-3 sm:mt-9">
             <ButtonLink href={intro.primary.href} variant="primary">
               {intro.primary.label} <ArrowDown className="size-4" aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href={intro.secondary.href} variant="secondary">
-              {intro.secondary.label}
-            </ButtonLink>
+            <ResumeMenu label={intro.resume} variant="light" />
           </div>
         </div>
 
-        <div className="hero-media w-full sm:mx-auto sm:mt-6 sm:max-w-[560px] lg:col-span-5 lg:mt-0 lg:max-w-none">
+        {/* From 640px. On phones the KBT feature comes straight after, so the figure would only push the work down. */}
+        <div className="hero-media hidden w-full sm:mx-auto sm:mt-6 sm:block sm:max-w-[560px] lg:col-span-5 lg:mt-0 lg:max-w-none">
           <div className="rounded-[32px] bg-stage px-3 pt-3 sm:rounded-[44px] sm:px-[8%] sm:pt-[8%]">
             <div className="relative z-10 translate-y-6 -rotate-1 rounded-[24px] bg-white p-3 shadow-[var(--shadow-lift)] sm:translate-y-12 sm:-rotate-[1.5deg] sm:rounded-[28px]">
               <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 px-1.5 pt-1">

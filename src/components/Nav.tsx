@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { SCROLL_END, SCROLL_START } from "@/lib/scrollToTarget";
 import { nav, site } from "@/content";
 import { ButtonLink } from "./ButtonLink";
 import { ResumeMenu } from "./ResumeMenu";
@@ -11,21 +12,37 @@ import { ResumeMenu } from "./ResumeMenu";
 export function Nav({ home = false }: { home?: boolean }) {
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  // The section last picked from the nav. It stays underlined while it's on the line, even where
+  // two sections share a row (About and Journey from 768px), until the visitor scrolls it away.
+  const chosen = useRef<string | null>(null);
 
   useEffect(() => {
     if (!home) return;
     let frame = 0;
-    // The active section is the one crossing a line 40% down the viewport.
+    let programmatic = false;
+    // The active section is the one crossing a line 40% down the viewport. When two cross it (side by
+    // side), the one picked from the nav wins, otherwise the first in reading order.
     const update = () => {
       frame = 0;
       const line = window.innerHeight * 0.4;
-      let current: string | null = null;
-      for (const l of nav.links) {
-        const r = document.getElementById(l.id)?.getBoundingClientRect();
-        if (r && r.top <= line && r.bottom > line) current = l.id;
-      }
-      setActive(current);
+      const crossing = nav.links
+        .map((l) => l.id)
+        .filter((id) => {
+          const r = document.getElementById(id)?.getBoundingClientRect();
+          return r && r.top <= line && r.bottom > line;
+        });
+      if (chosen.current && !crossing.includes(chosen.current) && !programmatic) chosen.current = null;
+      setActive(chosen.current && crossing.includes(chosen.current) ? chosen.current : (crossing[0] ?? null));
     };
+    const onStart = () => {
+      programmatic = true;
+    };
+    const onEnd = () => {
+      programmatic = false;
+      update();
+    };
+    window.addEventListener(SCROLL_START, onStart);
+    window.addEventListener(SCROLL_END, onEnd);
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
@@ -36,6 +53,8 @@ export function Nav({ home = false }: { home?: boolean }) {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener(SCROLL_START, onStart);
+      window.removeEventListener(SCROLL_END, onEnd);
     };
   }, [home]);
 
@@ -63,6 +82,9 @@ export function Nav({ home = false }: { home?: boolean }) {
               <li key={l.id}>
                 <a
                   href={hrefFor(l.id)}
+                  onClick={() => {
+                    chosen.current = l.id;
+                  }}
                   aria-current={isActive ? "location" : undefined}
                   className={`relative py-1 text-sm font-medium transition-colors hover:text-fg ${
                     isActive ? "text-fg" : "text-fg-2"
@@ -85,10 +107,6 @@ export function Nav({ home = false }: { home?: boolean }) {
         </ul>
 
         <div className="flex items-center gap-4">
-          <p className="hidden items-center gap-2 text-[13px] text-fg-2 xl:flex">
-            <span aria-hidden="true" className="size-2 rounded-full bg-go shadow-[0_0_0_3px_rgb(52_199_123/0.18)]" />
-            {nav.status}
-          </p>
           <ButtonLink href={hrefFor(nav.cta.id)} size="sm" variant="primary">
             {nav.cta.label}
           </ButtonLink>
@@ -111,7 +129,10 @@ export function Nav({ home = false }: { home?: boolean }) {
             <li key={l.id}>
               <a
                 href={hrefFor(l.id)}
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  chosen.current = l.id;
+                  setOpen(false);
+                }}
                 className="flex items-center justify-between py-3 text-xl font-bold tracking-[-0.01em]"
               >
                 {l.label}
