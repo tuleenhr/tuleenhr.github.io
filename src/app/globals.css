@@ -145,6 +145,43 @@ section[id],
     opacity: 1;
     transform: none;
   }
+  /* The project tiles also lift on hover: keep that movement smooth alongside the reveal. */
+  .js [data-reveal].tile {
+    transition:
+      opacity 0.3s ease-out var(--reveal-delay, 0ms),
+      transform 0.3s ease-out var(--reveal-delay, 0ms),
+      translate 0.3s ease-out,
+      box-shadow 0.3s ease-out;
+  }
+
+  /* Journey: the line draws from the first milestone to now, then each dot pops in turn; the dot
+     for the role I'm in now keeps a soft pulse. */
+  .js .journey .journey-line {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+  }
+  .js .journey[data-in] .journey-line {
+    clip-path: inset(0 0 0 0);
+  }
+  .js .journey .journey-pop {
+    scale: 0;
+    transition: scale 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.25s + var(--i, 0) * 0.15s);
+  }
+  .js .journey[data-in] .journey-pop {
+    scale: 1;
+  }
+  @keyframes journey-pulse {
+    from { opacity: 0.5; transform: scale(1); }
+    to { opacity: 0; transform: scale(2.6); }
+  }
+  .journey-now::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 9999px;
+    background: var(--color-accent-deep);
+    animation: journey-pulse 1.8s ease-out infinite;
+  }
 
 }
 

@@ -1,6 +1,6 @@
 import { Footer } from "@/components/Footer";
 import { Contact } from "@/components/home/Contact";
-import { Background, Editorial } from "@/components/home/Editorial";
+import { Editorial, Journey } from "@/components/home/Editorial";
 import { Hero } from "@/components/home/Hero";
 import { KbtFeature } from "@/components/home/KbtFeature";
 import { MoreProjects } from "@/components/home/MoreProjects";
@@ -14,13 +14,14 @@ export default function Home() {
       <Nav home />
       <main id="top" tabIndex={-1} className="outline-none">
         <Hero />
-        {/* One "Work" area for the nav: KBT, Fiddlie, the personal projects and More things I've built. */}
+        {/* One "Work" area for the nav: KBT, Fiddlie, the personal projects (with About beside them) and
+            More things I've built. */}
         <div id="work">
           <KbtFeature />
           <Editorial />
           <MoreProjects />
         </div>
-        <Background />
+        <Journey />
         <Contact />
       </main>
       <Footer />

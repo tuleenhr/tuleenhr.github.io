@@ -37,7 +37,14 @@ export function MoreProjects() {
             if (!p) return null;
             const c = tones[t.tone];
             return (
-              <Reveal as="li" key={t.title} delay={i * 60} className={`rounded-[22px] p-4 ${c.bg}`}>
+              // Each tile spans five rows of the list's grid (subgrid), so the picture, its caption, the
+              // title, the description and the footer line up across the tiles in a row.
+              <Reveal
+                as="li"
+                key={t.title}
+                delay={i * 60}
+                className={`tile row-span-5 grid grid-rows-subgrid gap-y-0 rounded-[22px] p-4 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] ${c.bg}`}
+              >
                 {/* Drawn illustrations get a dashed edge, so they never read as a screenshot or a live demo. */}
                 <div
                   aria-hidden="true"
@@ -49,30 +56,35 @@ export function MoreProjects() {
                   {t.art === "heatmap" && <Heatmap />}
                   {t.art === "recipes" && <Recipes />}
                   {t.art === "eventStudy" && <EventStudy />}
-                  <span
-                    className={`absolute bottom-2 text-xs ${c.tag} ${
-                      t.art === "heatmap" ? "left-2.5 rounded-full bg-white/92 px-2 py-0.5 font-semibold" : "right-3"
-                    }`}
-                  >
-                    {t.art === "heatmap" ? m.realData : t.art === "eventStudy" ? m.eventStudy.label : m.illustration}
-                  </span>
+                  {(t.art === "heatmap" || t.art === "eventStudy") && (
+                    <span
+                      className={`absolute bottom-2 text-xs ${c.tag} ${
+                        t.art === "heatmap" ? "left-2.5 rounded-full bg-white/92 px-2 py-0.5 font-semibold" : "right-3"
+                      }`}
+                    >
+                      {t.art === "heatmap" ? m.realData : m.eventStudy.label}
+                    </span>
+                  )}
                 </div>
-                {/* How to read the two real-data visuals. */}
-                {t.art === "eventStudy" && <p className={`mt-2 text-[12.5px] leading-snug ${c.ink}`}>{m.eventStudy.caption}</p>}
-                {t.art === "heatmap" && (
-                  <div className={`mt-2 flex items-center gap-2 text-[12.5px] ${c.ink}`}>
-                    <span>{m.no2Scale.label}</span>
-                    <span className="ml-auto font-mono text-[11.5px]">{m.no2Scale.low}</span>
-                    <span aria-hidden="true" className="h-2 w-16 rounded-full bg-[linear-gradient(90deg,#faeed6,#f3b485,#b8473f,#962634)]" />
-                    <span className="font-mono text-[11.5px]">{m.no2Scale.high}</span>
-                  </div>
-                )}
-                <h3 className="mt-3 text-[17px] font-bold tracking-[-0.015em]">{p.title}</h3>
+                {/* Under the picture: what it is (illustration), or how to read it (the two real ones). */}
+                <div className={`mt-2 text-[12.5px] leading-snug ${c.ink}`}>
+                  {(t.art === "polling" || t.art === "recipes") && <p className="italic">{m.illustration}</p>}
+                  {t.art === "eventStudy" && <p>{m.eventStudy.caption}</p>}
+                  {t.art === "heatmap" && (
+                    <p className="flex items-center gap-2">
+                      <span>{m.no2Scale.label}</span>
+                      <span className="ml-auto font-mono text-[11.5px]">{m.no2Scale.low}</span>
+                      <span aria-hidden="true" className="h-2 w-16 rounded-full bg-[linear-gradient(90deg,#faeed6,#f3b485,#b8473f,#962634)]" />
+                      <span className="font-mono text-[11.5px]">{m.no2Scale.high}</span>
+                    </p>
+                  )}
+                </div>
+                <h3 className="mt-3 text-[17px] leading-snug font-bold tracking-[-0.015em]">{p.title}</h3>
                 <p className={`mt-1 text-[14px] leading-relaxed ${c.ink}`}>{p.description}</p>
-                <p className={`mt-2 font-mono text-xs ${c.ink}`}>
-                  {p.stack.join(" · ")} · {p.label.replace(/^Team project · /, "")}
-                </p>
-                <div className="mt-2">
+                <div className="mt-3 flex flex-col gap-1.5">
+                  <p className={`font-mono text-xs ${c.ink}`}>
+                    {p.stack.join(" · ")} · {p.label.replace(/^Team project · /, "")}
+                  </p>
                   {p.href ? (
                     <CodeLink href={p.href} title={p.title} className={c.tag} />
                   ) : (

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { fiddlieWindows, path, personal, projects, work, type Project } from "@/content";
 import { ButtonLink } from "../ButtonLink";
 import { ReorderDemo } from "../case/FiddlieDemos";
@@ -12,9 +12,9 @@ import { PhotoGallery } from "./PhotoGallery";
 import { RespawnDemo, SidekickBrief } from "./ProjectDemos";
 
 /**
- * The work under KBT, in one reading order: Fiddlie full width, then the personal projects
- * (Respawn and Sidekick) as a smaller row of two from 768px. About and Journey follow later, after
- * More things I've built, as background (see Background).
+ * The work under KBT: Fiddlie full width, then the personal projects (Respawn and Sidekick) with
+ * About beside them from 1280px (stacked cards on the left, About in the narrower right column).
+ * From 768px to 1280px the two cards share a row and About follows full width.
  */
 export function Editorial() {
   const grid: Project[] = projects.grid;
@@ -27,33 +27,19 @@ export function Editorial() {
         <Reveal>
           <Fiddlie />
         </Reveal>
-        {/* Personal projects: a smaller secondary row under the two main pieces of work. */}
-        <div className="grid gap-5 md:grid-cols-2">
-          <Reveal className="h-full">
-            <Respawn project={respawn} />
-          </Reveal>
+        <div className="grid gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <div className="grid gap-5 md:grid-cols-2 xl:auto-rows-fr xl:grid-cols-1">
+            <Reveal className="h-full">
+              <Respawn project={respawn} />
+            </Reveal>
+            <Reveal delay={60} className="h-full">
+              <Sidekick project={sidekick} />
+            </Reveal>
+          </div>
           <Reveal delay={60} className="h-full">
-            <Sidekick project={sidekick} />
+            <About />
           </Reveal>
         </div>
-      </div>
-    </div>
-  );
-}
-
-/**
- * Background, after the work: About and Journey side by side from 1024px, the same height.
- */
-export function Background() {
-  return (
-    <div className="theme-light px-5 sm:px-8 xl:px-12">
-      <div className="mx-auto mt-10 grid max-w-[1344px] gap-5 lg:mt-12 lg:grid-cols-2">
-        <Reveal className="h-full">
-          <About />
-        </Reveal>
-        <Reveal delay={60} className="h-full">
-          <Journey />
-        </Reveal>
       </div>
     </div>
   );
@@ -215,45 +201,45 @@ function SectionTitle({ id, number, children }: { id: string; number: string; ch
 function About() {
   const a = personal;
   return (
-    <section id="about" aria-labelledby="about-title" className="h-full rounded-[24px] bg-[#f3eee8] p-5 sm:p-6">
+    <section id="about" aria-labelledby="about-title" className="flex h-full flex-col rounded-[24px] bg-[#f3eee8] p-5 sm:p-6">
       <SectionTitle id="about-title" number={a.number}>
         {a.heading}
       </SectionTitle>
 
-      {/* Photo and hello side by side from 1024px (About shares its row with Journey there), stacked below. */}
-      <div className="mt-5 grid gap-5 sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1fr)] sm:items-start">
-        {/* The portrait leads (4:5, left); the whole photobooth strip, which opens the gallery, lies
-            over its lower right like a print, tilted 3° (the one overlap). */}
-        <div className="relative max-w-[220px] pb-5">
+      <div className="mt-5 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:items-center xl:grid-cols-1">
+        {/* The portrait, big; the photobooth strip (which opens the gallery) over its lower right corner
+            like a print, tilted 3° (the one overlap). */}
+        <div className="relative pr-4 pb-4">
           <Image
             src={a.portrait.src}
             alt={a.portrait.alt}
             width={a.portrait.width}
             height={a.portrait.height}
-            sizes="(min-width: 640px) 190px, 50vw"
-            className="aspect-[4/5] h-auto w-[72%] rounded-[16px] object-cover object-[45%_25%]"
+            sizes="(min-width: 1280px) 380px, (min-width: 768px) 45vw, 90vw"
+            className="aspect-[3/2] h-auto w-full rounded-[18px] object-cover object-[45%_20%]"
           />
-          <div className="absolute right-0 bottom-0 w-[46%] rotate-3 rounded-[20px] bg-white p-1.5 shadow-[var(--shadow-lift)]">
+          <div className="absolute right-0 bottom-0 w-[36%] max-w-[140px] min-w-[108px] rotate-3 rounded-[18px] bg-white p-1.5 shadow-[var(--shadow-lift)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-0">
             <PhotoGallery />
           </div>
         </div>
         <div>
           <p className="text-[1.3rem] leading-[1.15] font-bold tracking-[-0.02em]">{a.hello}</p>
-          <p className="mt-2 text-[15px] leading-[1.6] text-fg-2">
+          <p className="mt-2 text-[14.5px] leading-[1.6] text-fg-2">
             <span className="sm:hidden">{a.bodyShort}</span>
             <span className="hidden sm:inline">{a.body}</span>
           </p>
+          <p className="mt-2 text-[13px] text-fg-2">{a.languages}</p>
         </div>
       </div>
-      {/* Building, then the three things in its last line, drawn. */}
+      {/* Building, then the three things in the paragraph's last line, drawn. */}
       <Doodles className="mt-3" />
 
-      <div className="mt-4 border-t border-[#e4dcd2] pt-4">
-        <p className="font-hand text-[1.4rem] leading-none font-semibold text-accent-deep">{a.note}</p>
-        <div className="mt-3">
+      <div className="mt-auto pt-3">
+        <div className="border-t border-[#e4dcd2] pt-3">
           <CityRoute />
+          {/* The handwritten note, signed off in the card's bottom right corner. */}
+          <p className="mt-1 -rotate-2 text-right font-hand text-[1.3rem] leading-none font-semibold text-accent-deep">{a.note}</p>
         </div>
-        <p className="mt-4 text-[13.5px] text-fg-2">{a.languages}</p>
       </div>
     </section>
   );
@@ -279,33 +265,76 @@ function Connector({ flip }: { flip: boolean }) {
   );
 }
 
-/** The timeline: a dot per milestone (filled for the role I'm in now), then its dates and title. From
- *  1024px the rows share the card's height, so it matches About beside it. */
-function Journey() {
+/**
+ * Journey, under More things I've built: one dot per milestone (filled for the role I'm in now) with
+ * its dates and title, oldest first so it ends at "now". From 1024px a horizontal timeline whose line
+ * draws in and whose dots pop in turn when it scrolls into view; below, the same dots in a column
+ * joined by gently bending dashes.
+ */
+/** A smooth wave through n points 100 apart, alternating 12 above and below the middle (y = 12). */
+function wavePath(n: number) {
+  const y = (i: number) => (i % 2 ? 24 : 0);
+  let d = `M0 ${y(0)}`;
+  for (let i = 1; i < n; i++) d += ` C${(i - 1) * 100 + 50} ${y(i - 1)} ${i * 100 - 50} ${y(i)} ${i * 100} ${y(i)}`;
+  return d;
+}
+
+export function Journey() {
   const rows = path.rows;
   return (
-    <section id="journey" aria-labelledby="journey-title" className="flex h-full flex-col rounded-[24px] bg-[#f1eff5] p-5 sm:p-6">
-      <SectionTitle id="journey-title" number={path.number}>
-        {path.heading}
-      </SectionTitle>
-      <ol className="mt-6 flex flex-1 flex-col">
-        {rows.map((r, i) => {
-          const current = "current" in r && r.current;
-          const last = i === rows.length - 1;
-          return (
-            <li key={r.title + r.dates} className={`relative grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 ${last ? "" : "pb-4 lg:flex-1"}`}>
-              {!last && <Connector flip={i % 2 === 1} />}
-              <span aria-hidden="true" className="relative z-10 flex h-[19px] w-7 items-center justify-center">
-                <span className={`size-3.5 rounded-full border-2 border-accent-deep ${current ? "bg-accent-deep" : "bg-[#f1eff5]"}`} />
-              </span>
-              <div className="min-w-0">
-                <p className="font-mono text-[12.5px] leading-[19px] text-fg-2">{r.dates}</p>
-                <p className="mt-0.5 text-[15px] leading-snug font-semibold">{r.title}</p>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+    <section id="journey" aria-labelledby="journey-title" className="theme-light px-5 sm:px-8 xl:px-12">
+      <div className="mx-auto mt-10 max-w-[1344px] lg:mt-12">
+        <SectionTitle id="journey-title" number={path.number}>
+          {path.heading}
+        </SectionTitle>
+        <Reveal className="journey mt-4 rounded-[24px] bg-[#f1eff5] p-5 sm:p-6 lg:px-8 lg:pt-12 lg:pb-10">
+          <ol className="relative grid lg:grid-cols-7 lg:gap-x-4">
+            {/* The wave through the dots (from 1024px), first dot's centre to the last one's. The dots sit
+                evenly along it (each centred in its column), alternately 12px above and below the middle. */}
+            <svg
+              aria-hidden="true"
+              viewBox={`0 0 ${(rows.length - 1) * 100} 24`}
+              preserveAspectRatio="none"
+              className="journey-line absolute top-[-2.5px] hidden h-6 overflow-visible lg:block"
+              style={{ left: "calc((100% - 6 * 1rem) / 14)", width: "calc(100% - (100% - 6 * 1rem) / 7)" }}
+            >
+              <path d={wavePath(rows.length)} fill="none" stroke="#a594ee" strokeWidth="1.5" strokeDasharray="4 5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            </svg>
+            {rows.map((r, i) => {
+              const current = "current" in r && r.current;
+              const last = i === rows.length - 1;
+              return (
+                <li
+                  key={r.title + r.dates}
+                  className={`group relative grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 lg:block ${last ? "" : "pb-4 lg:pb-0"}`}
+                  style={{ "--i": i } as CSSProperties}
+                >
+                  {!last && (
+                    <span className="contents lg:hidden">
+                      <Connector flip={i % 2 === 1} />
+                    </span>
+                  )}
+                  <span
+                    aria-hidden="true"
+                    className={`journey-pop relative z-10 flex h-[19px] w-7 items-center justify-center lg:mx-auto ${i % 2 ? "lg:translate-y-[12px]" : "lg:-translate-y-[12px]"}`}
+                  >
+                    <span
+                      className={`journey-dot relative size-3.5 rounded-full border-2 border-accent-deep transition-transform duration-200 group-hover:scale-125 ${
+                        current ? "journey-now bg-accent-deep" : "bg-[#f1eff5]"
+                      }`}
+                    />
+                  </span>
+                  <div className="min-w-0 lg:mt-8 lg:text-center">
+                    <p className="font-mono text-[12.5px] leading-[19px] text-fg-2">{r.dates}</p>
+                    <p className="mt-0.5 text-[15px] leading-snug font-semibold transition-colors group-hover:text-accent-deep">{r.title}</p>
+                    <p className="mt-0.5 text-[13.5px] leading-snug text-fg-2">{r.place}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </Reveal>
+      </div>
     </section>
   );
 }

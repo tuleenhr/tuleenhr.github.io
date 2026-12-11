@@ -282,23 +282,39 @@ export const sidekickDemo = {
   close: "Back to the card",
   skip: "Show all",
   label: "Sample brief (not real data)",
-  text: "Morning. Two things matter today: send the COGS 108 draft before 5pm, and reply to the landlord about the move-out date. You're free 2–4pm, so that's your writing block. First step: open the draft and fix the intro.",
   /** The same sample brief, broken into its parts for the home card. */
   brief: {
     eyebrow: "Morning brief",
     sample: "Sample, not real data",
-    headline: "Two things matter today.",
-    priorities: [
-      { text: "Send the COGS 108 draft", tag: "before 5pm", urgent: true },
-      { text: "Reply to the landlord", tag: "move-out date", urgent: false },
+    /** Two sample briefs (sample data only): the card shows the first; each "Ask" brings the other. */
+    versions: [
+      {
+        text: "Morning. Two things matter today: send the project draft before 5pm, and reply to the landlord about the move-out date. You're free 2–4pm, so that's your writing block. First step: open the draft and fix the intro.",
+        headline: "Two things matter today.",
+        priorities: [
+          { text: "Send the project draft", tag: "before 5pm", urgent: true },
+          { text: "Reply to the landlord", tag: "move-out date", urgent: false },
+        ],
+        free: { from: 14, to: 16, label: "free" },
+        firstStep: "open the draft and fix the intro.",
+      },
+      {
+        text: "Morning. One big thing today: finish the problem set before 11:59pm. Also call home after 6pm. You're free 10am–12pm, so that's your problem-set block. First step: open question 3, the one you skipped.",
+        headline: "One big thing today.",
+        priorities: [
+          { text: "Finish the problem set", tag: "due 11:59pm", urgent: true },
+          { text: "Call home", tag: "after 6pm", urgent: false },
+        ],
+        free: { from: 10, to: 12, label: "free" },
+        firstStep: "open question 3, the one you skipped.",
+      },
     ],
     day: { start: 9, end: 18, ticks: [9, 12, 14, 16, 18] },
-    free: { from: 14, to: 16, label: "free", sr: "You're free 2–4pm: that's your writing block." },
     firstStepLabel: "First step:",
-    firstStep: "open the draft and fix the intro.",
     /** The sample request: asked on the card, answered with the brief above (sample data only). */
     request: "What matters today?",
     ask: "Ask for a sample brief",
+    askAgain: "Ask for another sample brief",
     preparing: "Preparing a sample brief…",
     ready: "Sample brief ready.",
   },
@@ -364,7 +380,7 @@ export const projects = {
       // (the main estimate and the pre-trend check), datasets #4–#6.
       title: "Did legal cannabis stores cut opioid deaths?",
       description:
-        "A COGS 108 study of the 50 states and D.C., 2010–2023. I wrote most of the difference-in-differences analysis, which showed the apparent 11.6% drop began before any store opened.",
+        "A difference-in-differences study of the 50 states and D.C., 2010–2023. The apparent 11.6% drop began before any store opened.",
       stack: ["Python", "pandas", "statsmodels"],
       label: "Team project · 2026",
       href: null,
@@ -372,7 +388,7 @@ export const projects = {
     {
       title: "Live classroom polling",
       description:
-        "Teachers run live sessions and students join with a room code or QR. My parts: the live stats, the points and leaderboard system, and ordering questions.",
+        "Teachers run live quiz sessions; students join with a room code or QR, answer in real time and climb a points leaderboard.",
       stack: ["React", "Django Channels", "PostgreSQL"],
       label: "Team project · 2026",
       href: null,
@@ -380,7 +396,7 @@ export const projects = {
     {
       title: "Recipe discovery",
       description:
-        "A recipe platform where I built the search, filters, favourites and the featured-recipes carousel.",
+        "A recipe platform with search, filters, favourites and a featured-recipes carousel.",
       stack: ["Python", "Django"],
       label: "Team project · 2025",
       href: null,
@@ -490,7 +506,7 @@ export const work = {
   },
   codeLabel: "View code",
   more: {
-    number: "02",
+    number: "03",
     heading: "More things I've built",
     subheading: "Smaller and team projects",
     illustration: "Illustration, not a screenshot",
@@ -527,7 +543,7 @@ export const work = {
       label: "Real results",
       opens: "stores open",
       /** Axes, from modules/analysis.py. */
-      caption: "Change in the opioid death rate (%) against states with no legal sales, by year since sales began. Lines are 95% intervals.",
+      caption: "Change in opioid death rate vs states without legal sales, by year. Lines: 95% intervals.",
       // pct with its 95% bootstrap CI; -1 is the reference year, 0 by construction.
       points: [
         { t: -5, pct: 7.4, lo: -9.9, hi: 29.7 },
@@ -548,7 +564,7 @@ export const work = {
 
 /** Home About card (redesign). Facts only from the confirmed list. */
 export const personal = {
-  number: "03",
+  number: "02",
   heading: "About me",
   hello: "Hi, I'm Tuleen.",
   body: "My favourite part of building is the bit before the code: working out what someone actually needs. Most of what I build starts as a small annoyance in my own life. Off the clock I'm baking, planning a trip, or halfway through a film.",
@@ -587,58 +603,18 @@ export const personal = {
   languages: "English and Arabic · learning Mandarin and French",
 };
 
-/** Home Journey card: the confirmed milestones (from the résumé), newest first; the older ones are kept short. */
+/** Home Journey: the confirmed milestones (from the résumé), oldest first, so the timeline ends at now. */
 export const path = {
   number: "04",
   heading: "My journey",
-  kinds: { work: "Work", study: "Study", lead: "Leadership" },
   rows: [
-    {
-      dates: "Mar 2026 – now",
-      kind: "work",
-      title: "Co-founder & CTO",
-      place: "KBT",
-      current: true,
-    },
-    {
-      dates: "Jul – Aug 2026",
-      kind: "work",
-      title: "Software Engineering Intern",
-      place: "Fiddlie, London",
-    },
-    {
-      dates: "2026 – 2027",
-      kind: "study",
-      title: "Exchange year",
-      place: "UC San Diego",
-      detail: "Computer Science, plus data science in COGS 108.",
-    },
-    {
-      dates: "2024 – 2028",
-      kind: "study",
-      title: "BSc Computer Science with Management",
-      place: "King's College London",
-      detail: "Data structures, databases, operating systems and a software engineering group project.",
-    },
-    {
-      dates: "Oct 2023 – now",
-      kind: "lead",
-      title: "Computer Science Student Representative",
-      place: "King's College London",
-      detail: "I speak for my cohort to faculty, from course issues to assessment.",
-    },
-    {
-      dates: "2023 – 2024",
-      kind: "study",
-      title: "International Foundation Programme",
-      place: "King's College London · Computer Science and Maths, graded A",
-    },
-    {
-      dates: "Aug 2023",
-      kind: "work",
-      title: "Consulting Intern",
-      place: "Pure Group Consulting, Riyadh",
-    },
+    { dates: "Aug 2023", title: "Consulting Intern", place: "Pure Group Consulting, Riyadh" },
+    { dates: "2023 – 2024", title: "International Foundation Programme", place: "King's College London" },
+    { dates: "Oct 2023 – now", title: "Computer Science Student Representative", place: "King's College London" },
+    { dates: "2024 – 2028", title: "BSc Computer Science with Management", place: "King's College London" },
+    { dates: "Mar 2026 – now", title: "Co-founder & CTO", place: "KBT", current: true },
+    { dates: "Jul – Aug 2026", title: "Software Engineering Intern", place: "Fiddlie, London" },
+    { dates: "2026 – 2027", title: "Exchange year", place: "UC San Diego" },
   ],
 } as const;
 

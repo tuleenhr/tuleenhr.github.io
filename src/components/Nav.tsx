@@ -20,17 +20,16 @@ export function Nav({ home = false }: { home?: boolean }) {
     if (!home) return;
     let frame = 0;
     let programmatic = false;
-    // The active section is the one crossing a line 40% down the viewport. When two cross it (side by
-    // side), the one picked from the nav wins, otherwise the first in reading order.
+    // The active section is the one crossing a line 40% down the viewport. When several cross it (About
+    // sits inside the Work area), the one picked from the nav wins, otherwise the innermost (smallest).
     const update = () => {
       frame = 0;
       const line = window.innerHeight * 0.4;
-      const crossing = nav.links
-        .map((l) => l.id)
-        .filter((id) => {
-          const r = document.getElementById(id)?.getBoundingClientRect();
-          return r && r.top <= line && r.bottom > line;
-        });
+      const hits = nav.links
+        .map((l) => ({ id: l.id, r: document.getElementById(l.id)?.getBoundingClientRect() }))
+        .filter((h): h is { id: string; r: DOMRect } => !!h.r && h.r.top <= line && h.r.bottom > line)
+        .sort((x, y) => x.r.height - y.r.height);
+      const crossing = hits.map((h) => h.id);
       if (chosen.current && !crossing.includes(chosen.current) && !programmatic) chosen.current = null;
       setActive(chosen.current && crossing.includes(chosen.current) ? chosen.current : (crossing[0] ?? null));
     };

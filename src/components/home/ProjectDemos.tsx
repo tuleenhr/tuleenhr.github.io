@@ -181,14 +181,24 @@ export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string
   // "idle" until asked; "preparing" for PREPARE_MS; then "reveal", keyed by run so the fades restart.
   const [phase, setPhase] = useState<"idle" | "preparing" | "reveal">("idle");
   const [run, setRun] = useState(0);
+  // Which sample brief is showing; each ask brings the next one.
+  const [v, setV] = useState(0);
+  const V = B.versions[v];
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   function ask() {
     clearTimeout(timer.current);
-    if (prefersReducedMotion()) return;
+    const next = (v + 1) % B.versions.length;
+    // Reduced motion: the other brief appears at once, with no preparing step or fades.
+    if (prefersReducedMotion()) {
+      setV(next);
+      setPhase("idle");
+      return;
+    }
     setPhase("preparing");
     timer.current = setTimeout(() => {
+      setV(next);
       setRun((r) => r + 1);
       setPhase("reveal");
     }, PREPARE_MS);
@@ -198,7 +208,7 @@ export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string
     <div>
       <div className={`rounded-[18px] bg-white p-4 shadow-[var(--shadow-lift)] ${sheetClassName}`}>
         <p className="sr-only">
-          {S.label}: {S.text}
+          {S.label}: {V.text}
         </p>
         <p aria-live="polite" className="sr-only">
           {phase === "preparing" ? B.preparing : phase === "reveal" ? B.ready : ""}
@@ -234,10 +244,10 @@ export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string
               className={`transition-opacity duration-150 ${phase === "preparing" ? "opacity-0" : "opacity-100"} ${phase === "reveal" ? "brief-replay" : ""}`}
             >
               <p className="brief-part mt-2 text-[1.2rem] leading-tight font-bold tracking-[-0.02em]" style={part(REVEAL_AT.headline)}>
-                {B.headline}
+                {V.headline}
               </p>
               <ol className="mt-3 grid gap-2">
-                {B.priorities.map((p, i) => (
+                {V.priorities.map((p, i) => (
                   <li key={p.text} className="brief-part flex items-center gap-2.5 text-[14px]" style={part(REVEAL_AT.priorities[i] ?? REVEAL_AT.priorities[1])}>
                     <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-[#e2efea] text-[12px] font-extrabold text-[#1f5c4a]">
                       {i + 1}
@@ -272,13 +282,13 @@ export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string
                 <div className="relative mt-1 h-6 rounded-lg bg-[#f1eff5]">
                   <span
                     className="absolute inset-y-0 flex items-center justify-center rounded-lg bg-[#1f5c4a] text-xs font-semibold whitespace-nowrap text-white"
-                    style={{ left: at(B.free.from), width: `${((B.free.to - B.free.from) / span) * 100}%` }}
+                    style={{ left: at(V.free.from), width: `${((V.free.to - V.free.from) / span) * 100}%` }}
                   >
-                    {B.free.label}
+                    {V.free.label}
                   </span>
                 </div>
                 <p className="mt-2.5 text-[13.5px] text-fg-2">
-                  <b className="text-fg">{B.firstStepLabel}</b> {B.firstStep}
+                  <b className="text-fg">{B.firstStepLabel}</b> {V.firstStep}
                 </p>
               </div>
             </div>
@@ -291,7 +301,7 @@ export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string
         disabled={phase === "preparing"}
         className="mt-3 rounded-full border border-[#1f5c4a]/40 px-3.5 py-1.5 text-sm font-semibold text-[#1f5c4a] transition-colors hover:border-[#1f5c4a] hover:bg-white disabled:opacity-60"
       >
-        {B.ask}
+        {run > 0 || v > 0 ? B.askAgain : B.ask}
       </button>
     </div>
   );
