@@ -1,7 +1,7 @@
 import { ArrowDown, Mail } from "lucide-react";
 import { contact, intro } from "@/content";
 import { ButtonLink } from "../ButtonLink";
-import { ResumeLink } from "../ResumeLink";
+import { ResumeMenu } from "../ResumeMenu";
 import { GitHubIcon, LinkedInIcon } from "../ui";
 
 const LINK_ICONS = { mail: Mail, linkedin: LinkedInIcon, github: GitHubIcon } as const;
@@ -79,7 +79,7 @@ export function Hero() {
               <ButtonLink href={intro.primary.href} variant="primary">
                 {intro.primary.label} <ArrowDown className="size-4" aria-hidden="true" />
               </ButtonLink>
-              <ResumeLink label={intro.resume} variant="light" />
+              <ResumeMenu label={intro.resume} variant="light" />
               {/* Email, LinkedIn and GitHub, one tap from the first screen: round buttons like Résumé. */}
               <ul className="flex items-center gap-1.5">
                 {contact.links.map((l) => {

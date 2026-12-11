@@ -1,6 +1,6 @@
 import { ArrowUp, Mail } from "lucide-react";
 import { contact, footer, site } from "@/content";
-import { ResumeLink } from "./ResumeLink";
+import { ResumeMenu } from "./ResumeMenu";
 import { GitHubIcon, LinkedInIcon } from "./ui";
 
 const linkIcons = { mail: Mail, linkedin: LinkedInIcon, github: GitHubIcon } as const;
@@ -54,7 +54,7 @@ export function Footer({ withContact = false }: { withContact?: boolean }) {
             </p>
           </div>
           <div className="flex items-center gap-6">
-            <ResumeLink label={footer.resumeLabel} variant="link" />
+            <ResumeMenu label={footer.resumeLabel} variant="link" />
             <a href="#top" className="inline-flex items-center gap-1.5">
               {footer.backToTop} <ArrowUp className="size-4" aria-hidden="true" />
             </a>

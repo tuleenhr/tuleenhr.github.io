@@ -20,8 +20,11 @@ export const site = {
     "Software engineer looking for a summer 2027 internship. Co-founder & CTO of KBT, launched with Hajruss, a Saudi menswear brand; sole developer of Fiddlie's client portal, built in six weeks for a London product studio. Computer Science with Management at King's College London, Class of 2028, on exchange at UC\u00a0San\u00a0Diego.",
   email: "tuleenhr@gmail.com",
   resume: "/docs/resume.pdf",
-  /** Secondary: a plain link in the Contact section only. Résumé buttons everywhere go to `resume`. */
-  cvUk: { label: "UK CV (A4)", href: "/docs/cv-uk.pdf" },
+  /** Every Résumé button opens this menu, US first. */
+  resumes: [
+    { label: "US résumé (Letter)", href: "/docs/resume.pdf" },
+    { label: "UK CV (A4)", href: "/docs/cv-uk.pdf" },
+  ],
   /** Public repo for this site. Leave empty and the footer shows no source link. */
   sourceUrl: "",
   copyright: "© 2026 Tuleen Rowaihy",
@@ -600,7 +603,7 @@ export const contact = {
 
 export const footer = {
   copyright: site.copyright,
-  resumeLabel: "Résumé (PDF)",
+  resumeLabel: "Résumé",
   backToTop: "Back to top",
   builtWith: "Built with Next.js",
   lastUpdated: "Last updated",

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { contact, site } from "@/content";
-import { ResumeLink } from "../ResumeLink";
+import { contact } from "@/content";
+import { ResumeMenu } from "../ResumeMenu";
 import { GitHubIcon, LinkedInIcon, Reveal } from "../ui";
 import { CopyEmail } from "./CopyEmail";
 
@@ -56,15 +56,8 @@ export function Contact() {
                   </a>
                 );
               })}
-              <ResumeLink label={contact.resume} variant="button" />
+              <ResumeMenu label={contact.resume} variant="button" />
             </div>
-            {/* The UK CV, for UK roles: a plain secondary link. */}
-            <p className="mt-4 text-[15px] text-[#faf8f5]/80">
-              <a href={site.cvUk.href} target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-[#faf8f5]/40 underline-offset-4 hover:decoration-[#faf8f5]">
-                {site.cvUk.label} <span aria-hidden="true">↗</span>
-                <span className="sr-only">(PDF, opens in a new tab)</span>
-              </a>
-            </p>
           </div>
         </div>
       </Reveal>

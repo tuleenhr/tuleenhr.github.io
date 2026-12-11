@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { SCROLL_END, SCROLL_START } from "@/lib/scrollToTarget";
 import { nav, site } from "@/content";
 import { ButtonLink } from "./ButtonLink";
-import { ResumeLink } from "./ResumeLink";
+import { ResumeMenu } from "./ResumeMenu";
 
 /**
  * Compact light nav. On the home page it underlines the section in view. It shrinks a little (and gets
@@ -181,7 +181,7 @@ export function Nav({ home = false, progress = false }: { home?: boolean; progre
             />
           )}
           <li>
-            <ResumeLink label={nav.resume} variant="nav" />
+            <ResumeMenu label={nav.resume} variant="nav" />
           </li>
         </ul>
 
@@ -224,7 +224,7 @@ export function Nav({ home = false, progress = false }: { home?: boolean; progre
           ))}
         </ul>
         <div className="mx-auto grid max-w-[1344px] gap-3 border-t border-hair py-4">
-          <ResumeLink label={nav.resume} variant="menu" onClick={() => setOpen(false)} />
+          <ResumeMenu label={nav.resume} variant="menu" onSelect={() => setOpen(false)} />
           <a
             href={hrefFor(nav.cta.id)}
             onClick={() => {
