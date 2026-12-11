@@ -17,7 +17,7 @@ export const site = {
   // Browser tab and og:title: just the name. The intro lives in the description (link previews, search results).
   title: "Tuleen Rowaihy",
   description:
-    "Software engineer looking for a summer 2027 internship. Co-founder & CTO of KBT, launched with Hajruss, a Saudi menswear brand; sole developer of Fiddlie's client portal, built in six weeks for a London product studio. Computer Science with Management at King's College London, Class of 2028, on exchange at UC\u00a0San\u00a0Diego.",
+    "Software engineer looking for a summer 2027 internship. Co-founder & CTO of KBT, a sizing platform for fashion brands, launched with Hajruss; sole developer of Fiddlie's client portal, built in six weeks for a London product studio. Computer Science with Management at King's College London, Class of 2028, on exchange at UC\u00a0San\u00a0Diego.",
   email: "tuleenhr@gmail.com",
   resume: "/docs/resume.pdf",
   /** Every Résumé button opens this menu, US first. */
@@ -181,7 +181,9 @@ export const intro = {
   lineShort: "Computer Science with Management at King's College London, on exchange at UC San Diego.",
   // The last two words of each line are joined by a no-break space, so a wrap never leaves one alone.
   proof: [
-    { lead: "Co-founder & CTO of KBT", text: "launched with Hajruss, a Saudi menswear\u00a0brand" },
+    // What KBT is, so it can't read as a clothing brand. Hajruss is introduced as a Saudi menswear
+    // brand on the KBT card and in the case study.
+    { lead: "Co-founder & CTO of KBT", text: "a sizing platform for fashion brands, launched with\u00a0Hajruss" },
     { lead: "Sole developer of Fiddlie's client portal", text: "built in six weeks for a London product\u00a0studio" },
   ],
   primary: { label: "See my work", href: "#work" },
@@ -308,6 +310,8 @@ export type Project = {
   href: string | null;
   /** Small interactive touch on the card. */
   demo?: "respawn" | "sidekick";
+  /** Team projects: what I did, in one line (shown after "My part:"). */
+  part?: string;
 };
 
 // Shared by the featured project card and the Fiddlie case study.
@@ -374,16 +378,18 @@ export const projects = {
       // the report's CRediT list and git blame: 546 of 827 lines of modules/analysis.py, Analysis 1A
       // (the main estimate and the pre-trend check), datasets #4–#6.
       title: "Did legal cannabis stores cut opioid deaths?",
-      description:
-        "A difference-in-differences study of the 50 states and D.C., 2010–2023. The apparent 11.6% drop began before any store opened.",
+      description: "A team study of the 50 states and D.C., 2010–2023: the apparent 11.6% drop began before any store opened.",
+      // REVIEW(Tuleen): from the comment above (Analysis 1A).
+      part: "the main estimate, and the pre-trend check that showed the drop started early.",
       stack: ["Python", "pandas", "statsmodels"],
       label: "Team project · 2026",
       href: "https://github.com/tuleenhr/cannabis-opioid-study",
     },
     {
       title: "Live classroom polling",
-      description:
-        "Teachers run live quiz sessions; students join with a room code or QR, answer in real time and climb a points leaderboard.",
+      description: "Teachers run live quizzes; students join with a room code and climb a points leaderboard.",
+      // REVIEW(Tuleen): from the résumé bullet.
+      part: "live response stats, the points and leaderboard system, and ordering questions, with tests for scoring and live polls.",
       stack: ["React", "Django Channels", "PostgreSQL"],
       label: "Team project · 2026",
       href: "https://github.com/tuleenhr/classroom-polling",
@@ -509,6 +515,8 @@ export const work = {
     illustration: "Illustration, not a screenshot",
     /** Shown on a tile with no public repository, so it doesn't read as a missing link. */
     noCode: "Code not public",
+    /** Lead-in for a team project's own line. */
+    myPart: "My part:",
     // Titles from projects.grid, in display order, each with its illustration and colour.
     tiles: [
       { title: "Tidy Up for OpenRefine", art: "tidy", tone: "peach" },
