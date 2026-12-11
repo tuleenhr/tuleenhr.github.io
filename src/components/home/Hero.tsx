@@ -21,7 +21,7 @@ export function Hero() {
   const s = intro.stage;
   return (
     <section aria-labelledby="hero-title" className="theme-light px-5 sm:px-8 xl:px-12">
-      <div className="mx-auto grid max-w-[1344px] gap-x-8 gap-y-7 pt-8 pb-6 sm:pt-12 sm:pb-8 lg:grid-cols-12 lg:items-center lg:pb-10">
+      <div className="mx-auto grid max-w-[1344px] gap-x-8 gap-y-6 pt-7 pb-4 sm:pt-10 sm:pb-6 lg:grid-cols-12 lg:items-center lg:pb-6">
         <div className="lg:col-span-7">
           {/* What I'm looking for, visible on every screen size (not tucked into the menu). */}
           <p className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13.5px] font-semibold text-[#2f6b4c] shadow-[var(--shadow-rest)] sm:text-sm">
@@ -30,7 +30,7 @@ export function Hero() {
           </p>
           <h1
             id="hero-title"
-            className="mt-5 text-[clamp(3.25rem,7vw,6rem)] leading-[0.9] font-bold tracking-[-0.045em] text-[#1e1b22] lg:mt-6"
+            className="mt-5 text-[clamp(3rem,6vw,5rem)] leading-[0.9] font-bold tracking-[-0.045em] text-[#1e1b22] lg:mt-6"
           >
             {intro.name.map((part, i) => (
               <span key={part} className="name-line" style={{ marginLeft: NAME_INK_OFFSET[i] }}>
@@ -39,11 +39,11 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="mt-5 max-w-[36rem] text-lg leading-[1.5] text-pretty text-fg-2 sm:mt-6 sm:text-[1.2rem]">{intro.line}</p>
+          <p className="mt-4 max-w-[34rem] text-[17px] leading-[1.5] text-pretty text-fg-2 sm:mt-5 sm:text-[1.1rem]">{intro.line}</p>
           {/* The two strongest facts, before anyone has to go looking. */}
-          <ul className="mt-6 grid max-w-[36rem] gap-3 sm:mt-7">
+          <ul className="mt-5 grid max-w-[34rem] gap-2.5 sm:mt-6">
             {intro.proof.map((p) => (
-              <li key={p.lead} className="flex gap-3 text-[1.05rem] leading-[1.45] sm:text-[1.15rem]">
+              <li key={p.lead} className="flex gap-3 text-[1rem] leading-[1.45] sm:text-[1.05rem]">
                 <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent-deep" />
                 <span>
                   <strong className="font-bold">{p.lead}</strong> {p.text}
@@ -51,7 +51,7 @@ export function Hero() {
               </li>
             ))}
           </ul>
-          <div className="mt-7 flex flex-wrap gap-3 sm:mt-9">
+          <div className="mt-6 flex flex-wrap gap-3 sm:mt-7">
             <ButtonLink href={intro.primary.href} variant="primary">
               {intro.primary.label} <ArrowDown className="size-4" aria-hidden="true" />
             </ButtonLink>
@@ -60,7 +60,7 @@ export function Hero() {
         </div>
 
         {/* From 640px. On phones the KBT feature comes straight after, so the figure would only push the work down. */}
-        <div className="hero-media hidden w-full sm:mx-auto sm:mt-6 sm:block sm:max-w-[500px] lg:col-span-5 lg:mt-0 lg:mr-0 lg:ml-auto lg:max-w-[440px]">
+        <div className="hero-media hidden w-full sm:mx-auto sm:mt-6 sm:block sm:max-w-[440px] lg:col-span-5 lg:mt-0 lg:mr-0 lg:ml-auto lg:max-w-[380px]">
           <div className="rounded-[32px] bg-stage px-3 pt-3 sm:rounded-[44px] sm:px-[8%] sm:pt-[8%]">
             <div className="relative z-10 translate-y-6 -rotate-1 rounded-[24px] bg-white p-3 shadow-[var(--shadow-lift)] sm:translate-y-12 sm:-rotate-[1.5deg] sm:rounded-[28px]">
               <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 px-1.5 pt-1">
@@ -82,7 +82,7 @@ export function Hero() {
             </div>
           </div>
           {/* Under the card (which runs past the stage by 24px / 48px), by the size control. */}
-          <p className="mt-9 flex items-start justify-end gap-1 pr-2 font-hand text-[1.45rem] leading-[0.95] font-semibold text-stage-ink sm:mt-[60px] sm:text-[1.7rem]">
+          <p className="mt-8 flex items-start justify-end gap-1 pr-2 font-hand text-[1.35rem] leading-[0.95] font-semibold text-stage-ink sm:mt-[52px] sm:text-[1.5rem]">
             <svg
               viewBox="0 0 40 34"
               aria-hidden="true"

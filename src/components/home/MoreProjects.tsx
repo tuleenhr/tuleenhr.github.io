@@ -22,7 +22,7 @@ export function MoreProjects() {
   const m = work.more;
   return (
     <section aria-labelledby="more-title" className="theme-light px-5 sm:px-8 xl:px-12">
-      <div className="mx-auto mt-14 max-w-[1344px] lg:mt-16">
+      <div className="mx-auto mt-10 max-w-[1344px] lg:mt-12">
         <div className="flex items-baseline justify-between gap-4">
           {/* Numbered like Featured work, About and Journey. */}
           <h2 id="more-title" className="flex items-baseline gap-3 text-[1.85rem] leading-none font-bold tracking-[-0.035em] sm:text-[2rem]">
@@ -31,17 +31,17 @@ export function MoreProjects() {
           </h2>
           <p className="hidden text-sm text-fg-2 sm:block">{m.subheading}</p>
         </div>
-        <ul className="mt-5 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <ul className="mt-4 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {m.tiles.map((t, i) => {
             const p = grid.find((g) => g.title === t.title);
             if (!p) return null;
             const c = tones[t.tone];
             return (
-              <Reveal as="li" key={t.title} delay={i * 60} className={`rounded-[26px] p-5 ${c.bg}`}>
+              <Reveal as="li" key={t.title} delay={i * 60} className={`rounded-[22px] p-4 ${c.bg}`}>
                 {/* Drawn illustrations get a dashed edge, so they never read as a screenshot or a live demo. */}
                 <div
                   aria-hidden="true"
-                  className={`relative h-40 overflow-hidden rounded-[16px] bg-white ${t.art === "heatmap" ? "" : "p-4"} ${
+                  className={`relative h-32 overflow-hidden rounded-[14px] bg-white ${t.art === "heatmap" ? "" : "p-4"} ${
                     t.art === "polling" || t.art === "recipes" ? "border-2 border-dashed border-current/15 bg-white/70" : ""
                   }`}
                 >
@@ -67,12 +67,12 @@ export function MoreProjects() {
                     <span className="font-mono text-[11.5px]">{m.no2Scale.high}</span>
                   </div>
                 )}
-                <h3 className="mt-4 text-lg font-bold tracking-[-0.015em]">{p.title}</h3>
-                <p className={`mt-1.5 text-[15px] leading-relaxed ${c.ink}`}>{p.description}</p>
-                <p className={`mt-3 font-mono text-xs ${c.ink}`}>
+                <h3 className="mt-3 text-[17px] font-bold tracking-[-0.015em]">{p.title}</h3>
+                <p className={`mt-1 text-[14px] leading-relaxed ${c.ink}`}>{p.description}</p>
+                <p className={`mt-2 font-mono text-xs ${c.ink}`}>
                   {p.stack.join(" · ")} · {p.label.replace(/^Team project · /, "")}
                 </p>
-                <div className="mt-3">
+                <div className="mt-2">
                   {p.href ? (
                     <CodeLink href={p.href} title={p.title} className={c.tag} />
                   ) : (

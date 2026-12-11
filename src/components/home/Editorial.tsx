@@ -23,12 +23,12 @@ export function Editorial() {
 
   return (
     <div className="theme-light px-5 sm:px-8 xl:px-12">
-      <div className="mx-auto mt-6 grid max-w-[1344px] gap-6">
+      <div className="mx-auto mt-5 grid max-w-[1344px] gap-5">
         <Reveal>
           <Fiddlie />
         </Reveal>
         {/* Personal projects: a smaller secondary row under the two main pieces of work. */}
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           <Reveal className="h-full">
             <Respawn project={respawn} />
           </Reveal>
@@ -47,7 +47,7 @@ export function Editorial() {
 export function Background() {
   return (
     <div className="theme-light px-5 sm:px-8 xl:px-12">
-      <div className="mx-auto mt-12 grid max-w-[1344px] gap-6 lg:mt-14 lg:grid-cols-2">
+      <div className="mx-auto mt-10 grid max-w-[1344px] gap-5 lg:mt-12 lg:grid-cols-2">
         <Reveal className="h-full">
           <About />
         </Reveal>
@@ -80,11 +80,10 @@ function BrowserWindow({ label, className = "", children }: { label: string; cla
 
 /**
  * Fiddlie: a desktop web app, so desktop windows on dusty pink (KBT is phones on lilac).
- * From 768px: the name, promise and summary in columns 1–7 with the case-study link under them; the
- * studio's real project list in 8–12, bottom-aligned, with the one handwritten note above it; and
- * the client's view of one project below, with the live milestone-reorder demo where the real
- * stage timeline sits; the studio window reaches down behind its top edge (the one overlap). Only the
- * client window shows a timeline. Below 768px: intro, the live demo, then the link.
+ * From 1024px: the name, promise and summary on the left with the case-study link; on the right the
+ * client's view of a project, with the live milestone-reorder demo, in front of the studio's real
+ * project list (the one overlap), with the handwritten note above. Below 1024px: the intro, then the
+ * client window with the demo.
  */
 function Fiddlie() {
   const f = work.fiddlie;
@@ -93,10 +92,10 @@ function Fiddlie() {
     <article
       id={f.id}
       aria-labelledby="fiddlie-title"
-      className="grid gap-y-5 rounded-[28px] bg-[#f0cbd7] p-6 sm:rounded-[36px] sm:p-8 lg:px-12 lg:py-9 md:grid-cols-12 md:gap-x-8 md:gap-y-5"
+      className="grid gap-6 rounded-[28px] bg-[#f0cbd7] p-5 sm:rounded-[32px] sm:p-7 lg:grid-cols-12 lg:items-center lg:gap-x-8 lg:px-10 lg:py-7"
     >
-      <div className="md:col-span-7 md:row-start-1">
-        <h3 id="fiddlie-title" className="text-[clamp(2.6rem,4.4vw,3.5rem)] leading-none font-bold tracking-[-0.055em]">
+      <div className="lg:col-span-5">
+        <h3 id="fiddlie-title" className="text-[clamp(2.3rem,3.4vw,2.9rem)] leading-none font-bold tracking-[-0.055em]">
           {f.title}
         </h3>
         {/* Each item stays on one line, so a wrap never splits "6 weeks". */}
@@ -108,103 +107,95 @@ function Fiddlie() {
             </span>
           ))}
         </p>
-        <p className="mt-4 max-w-[26rem] text-[clamp(1.25rem,1.8vw,1.55rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-balance">
+        <p className="mt-3 max-w-[24rem] text-[clamp(1.15rem,1.5vw,1.35rem)] leading-[1.2] font-semibold tracking-[-0.02em] text-balance">
           {f.tagline}
         </p>
-        <p className="mt-3 text-[15px] leading-relaxed text-[#4f3a44]">
-          <span className="sm:hidden">{f.summaryShort}</span>
-          <span className="hidden sm:inline">{f.summary}</span>
-        </p>
+        <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#4f3a44]">{f.summaryShort}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <ButtonLink href={f.story.href} variant="primary">
+            {f.story.label} <ArrowRight className="size-4" aria-hidden="true" />
+          </ButtonLink>
+          <p className="font-mono text-[12.5px] text-[#7d2a4b]">{f.shortStack.join(" · ")}</p>
+        </div>
       </div>
 
-      <div className="hidden md:col-span-4 md:col-start-9 md:row-span-2 md:row-start-1 md:-mb-14 md:flex md:flex-col md:justify-end md:gap-4">
-        <p className="-rotate-3 font-hand text-[clamp(1.4rem,2vw,1.8rem)] leading-none font-semibold text-[#7d2a4b]">
-          {f.note}
-          <svg
-            viewBox="0 0 50 60"
-            aria-hidden="true"
-            className="mt-1 ml-[55%] block w-9"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M8 4 C30 12 40 30 36 54 M28 46 L36 55 L44 46" />
-          </svg>
-        </p>
-        <BrowserWindow label={studio.label}>
-          <Image src={studio.image.src} alt={studio.image.alt} width={studio.image.width} height={studio.image.height} sizes="(min-width: 1280px) 280px, 32vw" className="h-auto w-full" />
+      <div className="relative lg:col-span-7 lg:pt-14">
+        {/* The studio's project list, behind and to the right (from 1024px), with the note above it. */}
+        <div className="absolute top-0 right-0 hidden w-[52%] lg:block">
+          <p className="mb-2 -rotate-3 font-hand text-[1.4rem] leading-none font-semibold text-[#7d2a4b]">{f.note}</p>
+          <BrowserWindow label={studio.label}>
+            <Image src={studio.image.src} alt={studio.image.alt} width={studio.image.width} height={studio.image.height} sizes="300px" className="h-auto w-full" />
+          </BrowserWindow>
+        </div>
+        <BrowserWindow label={f.screen.label} className="relative z-10 lg:mt-6 lg:w-[78%]">
+          <Image src={f.screenHead.src} alt={f.screenHead.alt} width={f.screenHead.width} height={f.screenHead.height} sizes="(min-width: 1024px) 520px, 92vw" className="h-auto w-full" />
+          <ReorderDemo tone="embedded" />
         </BrowserWindow>
-      </div>
-
-      <BrowserWindow label={f.screen.label} className="relative z-10 md:col-span-9 lg:col-span-8 md:row-start-3">
-        <Image src={f.screenHead.src} alt={f.screenHead.alt} width={f.screenHead.width} height={f.screenHead.height} sizes="(min-width: 1280px) 660px, 92vw" className="h-auto w-full" />
-        <ReorderDemo tone="embedded" />
-      </BrowserWindow>
-
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 md:col-span-7 md:row-start-2">
-        <ButtonLink href={f.story.href} variant="primary">
-          {f.story.label} <ArrowRight className="size-4" aria-hidden="true" />
-        </ButtonLink>
-        <p className="font-mono text-[12.5px] text-[#7d2a4b]">{f.shortStack.join(" · ")}</p>
       </div>
     </article>
   );
 }
 
 /**
- * Respawn: a game, so a dark card in the app's own violet and pink. Copy first, then the live XP
- * HUD as the main visual (it's the real interaction, not a screenshot).
+ * Respawn: a game, so a dark card in the app's own violet and pink. From 1280px the copy and code
+ * link sit on the left and the live XP HUD (the real interaction, not a screenshot) on the right;
+ * below that, stacked.
  */
 function Respawn({ project: p }: { project: Project }) {
   const r = work.respawn;
   return (
-    <article aria-labelledby="respawn-title" className="flex h-full flex-col rounded-[28px] bg-rs-bg p-6 text-[#f4f1ff]">
-      <p className="font-mono text-xs tracking-[0.08em] text-rs-violet uppercase">{r.label}</p>
-      <h3 id="respawn-title" className="mt-2 text-[clamp(1.9rem,2.4vw,2.2rem)] leading-none font-bold tracking-[-0.05em]">
-        {r.title}
-      </h3>
-      <p className="mt-2 text-lg font-semibold text-rs-pink">{r.tagline}</p>
-      <p className="mt-2.5 text-[15px] leading-relaxed text-white/72">{p.short}</p>
-      {/* Centred in any height the row gives the card beyond its own content. */}
-      <div className="my-auto pt-5">
-        <RespawnDemo
-          note={<span className="-rotate-3 font-hand text-[1.4rem] leading-none font-semibold whitespace-nowrap text-rs-pink">{r.note}</span>}
-        />
+    <article
+      aria-labelledby="respawn-title"
+      className="grid h-full gap-y-4 rounded-[24px] bg-rs-bg p-5 text-[#f4f1ff] xl:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] xl:gap-x-5"
+    >
+      <div className="flex flex-col">
+        <p className="font-mono text-xs tracking-[0.08em] text-rs-violet uppercase">{r.label}</p>
+        <h3 id="respawn-title" className="mt-2 text-[clamp(1.6rem,2vw,1.9rem)] leading-none font-bold tracking-[-0.05em]">
+          {r.title}
+        </h3>
+        <p className="mt-1.5 text-base font-semibold text-rs-pink">{r.tagline}</p>
+        <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/72">{p.short}</p>
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-4">
+          <CodeLink href={r.href} title={r.title} className="text-rs-violet [--focus:#f9a8d4]" />
+          <p className="text-[13px] text-white/60">{p.stack.slice(0, 3).join(" · ")}</p>
+        </div>
       </div>
-      {/* Same footer as Sidekick's: the code link, then one line of what it runs on. */}
-      <div className="flex flex-col items-start gap-1.5 pt-5">
-        <CodeLink href={r.href} title={r.title} className="text-rs-violet [--focus:#f9a8d4]" />
-        <p className="text-[13px] text-white/60">{p.stack.slice(0, 3).join(" · ")}</p>
+      <div className="xl:self-center">
+        <RespawnDemo
+          note={<span className="-rotate-3 font-hand text-[1.3rem] leading-none font-semibold whitespace-nowrap text-rs-pink">{r.note}</span>}
+        />
       </div>
     </article>
   );
 }
 
 /**
- * Sidekick: the name and what it does first, then the sample morning brief as the main visual: a
- * white briefing sheet, straight and inside the mint card, as Respawn's HUD sits inside its own.
+ * Sidekick: the name and what it does, then the sample morning brief (a white briefing sheet) as the
+ * main visual; from 1280px side by side, like Respawn.
  */
 function Sidekick({ project: p }: { project: Project }) {
   const s = work.sidekick;
   return (
-    <article aria-labelledby="sidekick-title" className="flex h-full flex-col rounded-[28px] bg-[#cfeadf] p-6">
-      <p className="font-mono text-xs tracking-[0.08em] text-[#1f5c4a] uppercase">{s.label}</p>
-      <h3 id="sidekick-title" className="mt-2 text-[clamp(1.9rem,2.4vw,2.2rem)] leading-none font-bold tracking-[-0.05em] text-[#10382c]">
-        {s.title}
-      </h3>
-      <p className="mt-2 text-lg font-semibold text-[#1f5c4a]">{s.tagline}</p>
-      <p className="mt-2.5 text-[15px] leading-relaxed text-[#36514a]">{p.short}</p>
-      {/* Centred in any height the row gives the card beyond its own content, like Respawn's HUD. */}
-      <div className="my-auto pt-5">
-        <SidekickBrief />
+    <article
+      aria-labelledby="sidekick-title"
+      className="grid h-full gap-y-4 rounded-[24px] bg-[#cfeadf] p-5 xl:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] xl:gap-x-5"
+    >
+      <div className="flex flex-col">
+        <p className="font-mono text-xs tracking-[0.08em] text-[#1f5c4a] uppercase">{s.label}</p>
+        <h3 id="sidekick-title" className="mt-2 text-[clamp(1.6rem,2vw,1.9rem)] leading-none font-bold tracking-[-0.05em] text-[#10382c]">
+          {s.title}
+        </h3>
+        <p className="mt-1.5 text-base font-semibold text-[#1f5c4a]">{s.tagline}</p>
+        <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#36514a]">{p.short}</p>
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-4">
+          <CodeLink href={s.href} title={s.title} className="text-[#1f5c4a]" />
+          <p className="text-[13px] text-[#44524d]">
+            {s.integrationsLabel} {s.integrations.join(" and ")} · {s.model}
+          </p>
+        </div>
       </div>
-      <div className="flex flex-col items-start gap-1.5 pt-5">
-        <CodeLink href={s.href} title={s.title} className="text-[#1f5c4a]" />
-        <p className="text-[13px] text-[#44524d]">
-          {s.integrationsLabel} {s.integrations.join(" and ")} · {s.model}
-        </p>
+      <div className="xl:self-center">
+        <SidekickBrief />
       </div>
     </article>
   );
@@ -224,7 +215,7 @@ function SectionTitle({ id, number, children }: { id: string; number: string; ch
 function About() {
   const a = personal;
   return (
-    <section id="about" aria-labelledby="about-title" className="h-full rounded-[24px] bg-[#f3eee8] p-6 sm:p-7">
+    <section id="about" aria-labelledby="about-title" className="h-full rounded-[24px] bg-[#f3eee8] p-5 sm:p-6">
       <SectionTitle id="about-title" number={a.number}>
         {a.heading}
       </SectionTitle>
@@ -233,7 +224,7 @@ function About() {
       <div className="mt-5 grid gap-5 sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1fr)] sm:items-start">
         {/* The portrait leads (4:5, left); the whole photobooth strip, which opens the gallery, lies
             over its lower right like a print, tilted 3° (the one overlap). */}
-        <div className="relative max-w-[260px] pb-6">
+        <div className="relative max-w-[220px] pb-5">
           <Image
             src={a.portrait.src}
             alt={a.portrait.alt}
@@ -257,7 +248,7 @@ function About() {
       {/* Building, then the three things in its last line, drawn. */}
       <Doodles className="mt-3" />
 
-      <div className="mt-5 border-t border-[#e4dcd2] pt-5">
+      <div className="mt-4 border-t border-[#e4dcd2] pt-4">
         <p className="font-hand text-[1.4rem] leading-none font-semibold text-accent-deep">{a.note}</p>
         <div className="mt-3">
           <CityRoute />
@@ -293,7 +284,7 @@ function Connector({ flip }: { flip: boolean }) {
 function Journey() {
   const rows = path.rows;
   return (
-    <section id="journey" aria-labelledby="journey-title" className="flex h-full flex-col rounded-[24px] bg-[#f1eff5] p-6 sm:p-7">
+    <section id="journey" aria-labelledby="journey-title" className="flex h-full flex-col rounded-[24px] bg-[#f1eff5] p-5 sm:p-6">
       <SectionTitle id="journey-title" number={path.number}>
         {path.heading}
       </SectionTitle>
@@ -302,14 +293,14 @@ function Journey() {
           const current = "current" in r && r.current;
           const last = i === rows.length - 1;
           return (
-            <li key={r.title + r.dates} className={`relative grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 ${last ? "" : "pb-5 lg:flex-1"}`}>
+            <li key={r.title + r.dates} className={`relative grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 ${last ? "" : "pb-4 lg:flex-1"}`}>
               {!last && <Connector flip={i % 2 === 1} />}
               <span aria-hidden="true" className="relative z-10 flex h-[19px] w-7 items-center justify-center">
                 <span className={`size-3.5 rounded-full border-2 border-accent-deep ${current ? "bg-accent-deep" : "bg-[#f1eff5]"}`} />
               </span>
               <div className="min-w-0">
                 <p className="font-mono text-[12.5px] leading-[19px] text-fg-2">{r.dates}</p>
-                <p className="mt-0.5 text-[16px] leading-snug font-semibold">{r.title}</p>
+                <p className="mt-0.5 text-[15px] leading-snug font-semibold">{r.title}</p>
               </div>
             </li>
           );

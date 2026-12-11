@@ -66,17 +66,17 @@ export function RespawnDemo({ note }: { note?: ReactNode }) {
 
   return (
     <div>
-      <div className={`rounded-[24px] bg-[#251f3a] p-4 text-white ring-1 ring-white/10 transition-shadow sm:p-5 ${levelUp ? "respawn-levelup" : ""}`}>
+      <div className={`rounded-[20px] bg-[#251f3a] p-4 text-white ring-1 ring-white/10 transition-shadow ${levelUp ? "respawn-levelup" : ""}`}>
         <div className="flex items-center gap-4">
           {/* Re-keyed on every log, so it bumps (see .respawn-bump). */}
           <span
             key={bump}
-            className={`flex size-14 shrink-0 flex-col items-center justify-center rounded-[16px] leading-none text-[#1a1625] shadow-[0_4px_0_#b8417f] transition-colors ${
+            className={`flex size-12 shrink-0 flex-col items-center justify-center rounded-[14px] leading-none text-[#1a1625] shadow-[0_4px_0_#b8417f] transition-colors ${
               levelUp ? "bg-white" : "bg-rs-pink"
             } ${bump ? "respawn-bump" : ""}`}
           >
             <span className="font-mono text-[11px] font-semibold">LV</span>
-            <span className="text-[26px] font-extrabold">{level}</span>
+            <span className="text-[22px] font-extrabold">{level}</span>
             <span className="sr-only">{R.levelLabel} {level}</span>
           </span>
           <div className="min-w-0 flex-1">
@@ -110,7 +110,7 @@ export function RespawnDemo({ note }: { note?: ReactNode }) {
           </div>
         </div>
 
-        <div role="group" aria-label={R.groupLabel} className="mt-8 grid grid-cols-3 gap-2.5">
+        <div role="group" aria-label={R.groupLabel} className="mt-5 grid grid-cols-3 gap-2">
           {R.habits.map((h) => {
             const on = last?.habit === h;
             return (
@@ -119,7 +119,7 @@ export function RespawnDemo({ note }: { note?: ReactNode }) {
                   type="button"
                   onClick={() => log(h)}
                   aria-pressed={on}
-                  className={`w-full rounded-[14px] py-3.5 text-sm font-semibold transition-[transform,background-color,box-shadow] duration-150 active:translate-y-1 active:shadow-none ${
+                  className={`w-full rounded-[12px] py-2.5 text-sm font-semibold transition-[transform,background-color,box-shadow] duration-150 active:translate-y-1 active:shadow-none ${
                     on
                       ? "bg-rs-violet text-[#1a1625] shadow-[0_4px_0_#7c5ce6]"
                       : "bg-[#3a3070] text-white shadow-[0_4px_0_#16112e] hover:bg-[#463b84]"
@@ -147,11 +147,11 @@ export function RespawnDemo({ note }: { note?: ReactNode }) {
             {R.more}
           </span>
         </div>
-        <p aria-live="polite" className="mt-4 min-h-[1.25rem] text-center text-[13px] leading-tight text-white/80">
+        <p aria-live="polite" className="mt-3 min-h-[1.25rem] text-center text-[13px] leading-tight text-white/80">
           {status || R.hint}
         </p>
       </div>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <p className="text-[13px] whitespace-nowrap text-white/60">{R.caption}</p>
         <span className="ml-auto">{note}</span>
       </div>
@@ -196,7 +196,7 @@ export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string
 
   return (
     <div>
-      <div className={`rounded-[22px] bg-white p-5 shadow-[var(--shadow-lift)] sm:p-6 ${sheetClassName}`}>
+      <div className={`rounded-[18px] bg-white p-4 shadow-[var(--shadow-lift)] ${sheetClassName}`}>
         <p className="sr-only">
           {S.label}: {S.text}
         </p>
@@ -212,7 +212,7 @@ export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string
             <span className="text-xs text-fg-2">{B.sample}</span>
           </div>
           {/* The sample request, always there, so the sheet keeps one height. */}
-          <p className="mt-3 flex justify-end">
+          <p className="mt-2.5 flex justify-end">
             <span className="rounded-[14px_14px_4px_14px] bg-[#e2efea] px-3 py-1.5 text-[13.5px] font-medium text-[#10382c]">{B.request}</span>
           </p>
           <div className="relative">
@@ -233,13 +233,13 @@ export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string
               key={run}
               className={`transition-opacity duration-150 ${phase === "preparing" ? "opacity-0" : "opacity-100"} ${phase === "reveal" ? "brief-replay" : ""}`}
             >
-              <p className="brief-part mt-4 text-[1.45rem] leading-tight font-bold tracking-[-0.02em]" style={part(REVEAL_AT.headline)}>
+              <p className="brief-part mt-2 text-[1.2rem] leading-tight font-bold tracking-[-0.02em]" style={part(REVEAL_AT.headline)}>
                 {B.headline}
               </p>
-              <ol className="mt-4 grid gap-2.5">
+              <ol className="mt-3 grid gap-2">
                 {B.priorities.map((p, i) => (
-                  <li key={p.text} className="brief-part flex items-center gap-2.5 text-[15px]" style={part(REVEAL_AT.priorities[i] ?? REVEAL_AT.priorities[1])}>
-                    <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-[#e2efea] text-[13px] font-extrabold text-[#1f5c4a]">
+                  <li key={p.text} className="brief-part flex items-center gap-2.5 text-[14px]" style={part(REVEAL_AT.priorities[i] ?? REVEAL_AT.priorities[1])}>
+                    <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-[#e2efea] text-[12px] font-extrabold text-[#1f5c4a]">
                       {i + 1}
                     </span>
                     <span className="min-w-0 flex-1">{p.text}</span>
@@ -251,7 +251,7 @@ export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string
                   </li>
                 ))}
               </ol>
-              <div className="brief-part mt-4" style={part(REVEAL_AT.day)}>
+              <div className="brief-part mt-3" style={part(REVEAL_AT.day)}>
                 <div className="relative h-4 font-mono text-xs text-fg-2">
                   {B.day.ticks.map((h, i) => (
                     <span
@@ -269,7 +269,7 @@ export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string
                     </span>
                   ))}
                 </div>
-                <div className="relative mt-1 h-7 rounded-lg bg-[#f1eff5]">
+                <div className="relative mt-1 h-6 rounded-lg bg-[#f1eff5]">
                   <span
                     className="absolute inset-y-0 flex items-center justify-center rounded-lg bg-[#1f5c4a] text-xs font-semibold whitespace-nowrap text-white"
                     style={{ left: at(B.free.from), width: `${((B.free.to - B.free.from) / span) * 100}%` }}
@@ -277,7 +277,7 @@ export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string
                     {B.free.label}
                   </span>
                 </div>
-                <p className="mt-3 text-[14px] text-fg-2">
+                <p className="mt-2.5 text-[13.5px] text-fg-2">
                   <b className="text-fg">{B.firstStepLabel}</b> {B.firstStep}
                 </p>
               </div>
@@ -289,7 +289,7 @@ export function SidekickBrief({ sheetClassName = "" }: { sheetClassName?: string
         type="button"
         onClick={ask}
         disabled={phase === "preparing"}
-        className="mt-4 rounded-full border border-[#1f5c4a]/40 px-4 py-2 text-sm font-semibold text-[#1f5c4a] transition-colors hover:border-[#1f5c4a] hover:bg-white disabled:opacity-60"
+        className="mt-3 rounded-full border border-[#1f5c4a]/40 px-3.5 py-1.5 text-sm font-semibold text-[#1f5c4a] transition-colors hover:border-[#1f5c4a] hover:bg-white disabled:opacity-60"
       >
         {B.ask}
       </button>

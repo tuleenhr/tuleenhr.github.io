@@ -15,7 +15,7 @@ const icons = { linkedin: LinkedInIcon, github: GitHubIcon } as const;
 export function Contact() {
   const photo = contact.photo;
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative mt-16 overflow-hidden bg-[#2a2433] text-[#faf8f5] lg:mt-20">
+    <section id="contact" aria-labelledby="contact-title" className="relative mt-12 overflow-hidden bg-[#2a2433] text-[#faf8f5] lg:mt-14">
       <div className="relative h-52 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[42%] lg:max-w-[620px]">
         <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover object-[50%_58%]" />
         <div
@@ -24,10 +24,10 @@ export function Contact() {
         />
       </div>
       {/* Same side padding and 1344px container as the rest of the page, so the heading lines up. */}
-      <Reveal className="relative px-5 pt-4 pb-14 sm:px-8 lg:py-24 xl:px-12">
+      <Reveal className="relative px-5 pt-4 pb-12 sm:px-8 lg:py-16 xl:px-12">
         <div className="mx-auto max-w-[1344px]">
           <div className="max-w-[640px]">
-            <h2 id="contact-title" className="flex items-baseline gap-4 text-[clamp(2.6rem,5vw,3.75rem)] leading-none font-bold tracking-[-0.045em]">
+            <h2 id="contact-title" className="flex items-baseline gap-4 text-[clamp(2.3rem,4vw,3.1rem)] leading-none font-bold tracking-[-0.045em]">
               <span className="font-mono text-sm font-normal tracking-normal text-[#faf8f5]/70">{contact.number}</span>
               {contact.heading}
             </h2>
