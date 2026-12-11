@@ -422,16 +422,19 @@ export const work = {
     role: "Co-founder & CTO",
     dates: "Mar 2026 – now",
     tagline: "Your size for every piece, from one scan.",
-    // TODO(Tuleen): pick one button name, “Check My Fit” or “Find my size”, and use it everywhere.
-    body: "Fashion brands add a “Find my size” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. We launched with Hajruss, a Saudi menswear brand, and our Shopify app for more brands is built and ready to launch.",
+    // The button is called “Find my size” everywhere.
+    body: "Brands add a “Find my size” button; shoppers scan once with their phone and get their size, area by area, for each piece. We launched with Hajruss, a Saudi menswear brand.",
     myPart:
       "I lead product and engineering. Bodygram's scanner supplies the body measurements; I built what turns them into a size: the fit engine, which compares them with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow and the AWS deployment. The Shopify app is built and ready to launch.",
     /** body, shortened for phones. */
-    bodyShort: "Shoppers scan once with their phone and get their size for each piece. Launched with Hajruss, a Saudi menswear brand; the Shopify app is ready to launch.",
+    bodyShort: "Brands add a “Find my size” button. Launched with Saudi menswear brand Hajruss.",
     /** The home card's version of myPart (the full one is on /kbt). */
     myPartShort: "I lead product and engineering, and built the fit engine, the platform API and the Shopify widget.",
-    /** One number from the repo: the platform suite's last full run was 5,336 passed, 0 failed (KBT-WIDGET-099). */
-    stat: { value: "5,000+", label: "automated tests" },
+    /** myPartShort for phones (the role line above already says CTO). */
+    myPartPhone: "I built the fit engine, the platform API and the Shopify widget.",
+    // TODO(Tuleen): pick the card's number (candidates in the round-2 summary). Placeholder until then:
+    // the Hajruss catalogue matched to fit rules, as the case study's "Back to the brand" step says.
+    stat: { value: "17 products", label: "· 90 variants" },
     stack: ["Next.js", "PostgreSQL", "AWS"],
     story: { label: "Open the case study", href: "/kbt" },
     live: { label: "Try the Hajruss launch", href: liveKbtUrl },
@@ -877,7 +880,6 @@ export const kbtCase: CaseStudy & {
     "Passkey Fit profile with encrypted, erasable fit data (in our demo, not yet launched)",
     "Strict CSP and short-lived scan tokens",
     "k6 load tests of the shopper journey",
-    "5,000+ automated tests",
   ],
   stack:
     "Next.js · TypeScript · PostgreSQL · Prisma · Bodygram · Shopify · WebAuthn · AWS",
@@ -893,7 +895,7 @@ export const kbtCase: CaseStudy & {
       { label: "Rejected", text: "Doubling every \u201c½\u201d row. On a knit or wrap top the flat width isn't the real size, so the answer would be wrong with no warning." },
     ],
     tests:
-      "The invariant: ×2 never runs on a garment that isn't established as safe. A table-driven test tries each case (low and high stretch, compression, unknown stretch, a wrap front, asymmetry, an elastic waist) and expects the chart to fail to load; another checks that marking the fabric \u201cunknown\u201d in review can't unlock it.",
+      "The invariant: ×2 never runs on a garment that isn't established as safe. A table-driven test tries each case (low and high stretch, compression, unknown stretch, a wrap front, asymmetry, an elastic waist) and expects the chart to fail to load; another checks that marking the fabric \u201cunknown\u201d in review can't unlock it. Both are part of a suite of 5,000+ automated tests (last full run: 5,336 passed, 0 failed).",
   },
   challenges: [
     {

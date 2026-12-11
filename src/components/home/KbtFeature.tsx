@@ -24,7 +24,7 @@ export function KbtFeature() {
           <article
             id={k.id}
             aria-labelledby="kbt-title"
-            className="grid gap-y-6 rounded-[28px] bg-stage px-5 pt-6 pb-6 sm:rounded-[32px] sm:px-8 sm:pt-7 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr] lg:gap-x-10 lg:gap-y-0 lg:px-10 lg:py-9"
+            className="grid gap-y-4 rounded-[28px] bg-stage px-5 pt-6 pb-6 sm:gap-y-6 sm:rounded-[32px] sm:px-8 sm:pt-7 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr] lg:gap-x-10 lg:gap-y-0 lg:px-10 lg:py-9"
           >
             <div className="lg:col-span-6 lg:row-start-1">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -46,6 +46,7 @@ export function KbtFeature() {
                 <span className="sm:hidden">{k.bodyShort}</span>
                 <span className="hidden sm:inline">{k.body}</span>
               </p>
+              <p className="mt-3 font-mono text-[12.5px] text-stage-ink">{k.stack.join(" · ")}</p>
             </div>
 
             {/* On phones and tablets this comes right after the summary, before the demo. */}
@@ -72,15 +73,13 @@ export function KbtFeature() {
             <div className="lg:col-span-6 lg:row-start-2 lg:mt-5">
               <p className="text-[14.5px] leading-relaxed text-[#3a3449]">
                 <span className="font-semibold text-fg">{work.myPartLabel}: </span>
-                {k.myPartShort}
+                <span className="sm:hidden">{k.myPartPhone}</span>
+                <span className="hidden sm:inline">{k.myPartShort}</span>
               </p>
-              <div className="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-2">
-                <p className="flex items-baseline gap-2">
-                  <span className="text-[1.6rem] leading-none font-bold tracking-[-0.03em]">{k.stat.value}</span>
-                  <span className="text-[14px] font-semibold text-stage-ink">{k.stat.label}</span>
-                </p>
-                <p className="font-mono text-[12.5px] text-stage-ink">{k.stack.join(" · ")}</p>
-              </div>
+              <p className="mt-3 flex items-baseline gap-2">
+                <span className="text-[1.6rem] leading-none font-bold tracking-[-0.03em]">{k.stat.value}</span>
+                <span className="text-[14px] font-semibold text-stage-ink">{k.stat.label}</span>
+              </p>
             </div>
           </article>
         </Reveal>
