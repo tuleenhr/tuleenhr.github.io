@@ -681,11 +681,11 @@ export const fiddlieCase: CaseStudy & {
   outcome: { text: string; small: string };
 } = {
   backHref: "/#fiddlie",
-  eyebrow: "CASE STUDY · SOFTWARE ENGINEERING INTERN · SUMMER 2026",
+  eyebrow: "CASE STUDY · FIDDLIE",
   heading: "A client portal that turns a proposal into a live project.",
   intro:
-    "A client portal for Fiddlie, a London product and innovation studio, from the first proposal to the final handover.",
-  pills: ["6 weeks", "Sole developer", "Summer 2026"],
+    "For Fiddlie, a London product and innovation studio: one app with two sides. The studio runs projects, and clients follow progress and give feedback, from the first proposal to the final handover.",
+  pills: ["Software engineering intern", "Sole developer", "6 weeks, summer 2026"],
   heroImage: images.fiddlieClientDashboardTop,
   facts: [
     {
@@ -775,11 +775,12 @@ export const kbtCase: CaseStudy & {
   widget: { label: string; caption: string; shots: Img[] };
 } = {
   backHref: "/#kbt",
-  eyebrow: "CASE STUDY · CO-FOUNDER & CTO · 2026 – NOW",
+  eyebrow: "CASE STUDY · KBT",
   heading: "Find your size before you buy.",
   intro:
-    "KBT gives fashion brands a “Find my size” button. Scan once with your phone and get your size, area by area, for every piece. We launched with Hajruss, a Saudi menswear brand.",
-  pills: ["Co-founder & CTO", "Launched with Hajruss", "2026 – now"],
+    "KBT gives fashion brands a “Find my size” button. Scan once with your phone and get your size, area by area, for every piece. We launched with Hajruss, a Saudi menswear brand, in August 2026.",
+  // KBT started in March 2026; the Hajruss launch was August 2026.
+  pills: ["Co-founder & CTO", "Mar 2026 – now", "Launched with Hajruss, Aug 2026"],
   facts: [
     {
       title: "Problem",
@@ -830,13 +831,16 @@ export const kbtCase: CaseStudy & {
     "Next.js · TypeScript · PostgreSQL · Prisma · Bodygram · Shopify · WebAuthn · AWS",
   stackNote: "In the Hajruss launch, KBT keeps no scan images or body measurements, only anonymous scan events.",
   // REVIEW(Tuleen): from lib/recommender-v2/chart-data.ts (V6, V12) and chart-units-v6.test.ts. The
-  // 50 → 100 cm values are the test fixture's, shown as an example.
+  // 50 → 100 cm values are the test fixture's, shown as an example. What follows a refusal: validate.ts
+  // marks the chart REFUSED, publish.ts leaves its products out, the widget answers NOT_AVAILABLE for
+  // them, and onboarding review can only keep it unknown or reject it ("construction facts are the
+  // brand's to declare"), so the brand has to declare the construction and resubmit.
   worked: {
     title: "Half a chest isn't a chest.",
     steps: [
       { label: "Input", text: "A brand's chart row reads \u201c½ chest\u201d: the garment measured flat, e.g. 50\u00a0cm." },
       { label: "Rule", text: "Double it only if the row is a flat width and the brand has declared the garment woven, non-stretch and how it was measured." },
-      { label: "Result", text: "A woven shirt becomes a 100\u00a0cm chest to compare with the scan. Stretch, a wrap front or an unknown fabric: the chart is refused." },
+      { label: "Result", text: "A woven shirt becomes a 100\u00a0cm chest to compare with the scan. Stretch, a wrap front or an unknown fabric: the chart is refused, and those pieces get no size until the brand says how they're made." },
       { label: "Rejected", text: "Doubling every \u201c½\u201d row. On a knit or wrap top the flat width isn't the real size, so the answer would be wrong with no warning." },
     ],
     tests:
