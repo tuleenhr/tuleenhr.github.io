@@ -76,8 +76,8 @@ export function KbtFeature() {
                 <span className="sm:hidden">{k.myPartPhone}</span>
                 <span className="hidden sm:inline">{k.myPartShort}</span>
               </p>
-              <p className="mt-3 flex items-baseline gap-2">
-                <span className="text-[1.6rem] leading-none font-bold tracking-[-0.03em]">{k.stat.value}</span>
+              <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span className="text-[1.3rem] leading-tight font-bold tracking-[-0.025em]">{k.stat.value}</span>
                 <span className="text-[14px] font-semibold text-stage-ink">{k.stat.label}</span>
               </p>
             </div>

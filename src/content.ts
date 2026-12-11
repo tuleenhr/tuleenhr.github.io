@@ -435,8 +435,9 @@ export const work = {
     myPartShort: "I lead product and engineering, and built the fit engine, the platform API and the Shopify widget.",
     /** myPartShort for phones (the role line above already says CTO). */
     myPartPhone: "I built the fit engine, the platform API and the Shopify widget.",
-    // Tuleen's figure (round 3). The test count stays in the case study only.
-    stat: { value: "190+ scans", label: "since the August launch" },
+    // Tuleen's figure: shoppers who opened the fit tool, not completed scans (KBT's facts doc: opens are
+    // never called scans or "used"). The test count stays in the case study only.
+    stat: { value: "190+ shoppers opened the fit\u00a0tool", label: "since the August launch" },
     stack: ["Next.js", "PostgreSQL", "AWS"],
     story: { label: "Open the case study", href: "/kbt" },
     live: { label: "Try the Hajruss launch", href: liveKbtUrl },
@@ -831,8 +832,8 @@ export const kbtCase: CaseStudy & {
     },
     {
       title: "Outcome",
-      // Tuleen's figure. Kept exactly as scans: not shoppers or users.
-      text: "190+ scans since the Hajruss launch in August 2026.",
+      // Tuleen's figure: opens of the fit tool, never "scans", "users" or "used".
+      text: "190+ shoppers opened the fit tool since the August launch with Hajruss.",
     },
   ],
   stepAspect: "600 / 640",
@@ -898,7 +899,7 @@ export const kbtCase: CaseStudy & {
   next: { label: "Fiddlie", href: "/fiddlie" },
   // The full outcome, at the bottom. REVIEW(Tuleen): nothing else about the launch is published yet;
   // a candidate line is in the round-3 summary.
-  outcome: "190+ scans since the Hajruss launch in August 2026.",
+  outcome: "190+ shoppers opened the fit tool since the August launch with Hajruss.",
   // What's next is about the Shopify app only: KBT itself is launched with Hajruss. "Ready to launch"
   // is the badge next to it, so the sentence starts with what's next.
   whatsNext:
