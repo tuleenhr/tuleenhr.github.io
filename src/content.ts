@@ -433,6 +433,8 @@ export const work = {
     bodyShort: "Shoppers scan once with their phone and get their size for each piece. Launched with Hajruss; the Shopify app is ready to launch.",
     /** The home card's version of myPart (the full one is on /kbt). */
     myPartShort: "I lead product and engineering, and built the fit engine, the platform API and the Shopify widget.",
+    /** One number from the repo: the platform suite's last full run was 5,336 passed, 0 failed (KBT-WIDGET-099). */
+    stat: { value: "5,000+", label: "automated tests" },
     stack: ["Next.js", "PostgreSQL", "AWS"],
     story: { label: "Open the case study", href: "/kbt" },
     live: { label: "Try the Hajruss launch", href: liveKbtUrl },

@@ -167,12 +167,12 @@ export function FitFigure({
                   style={{ backgroundColor: COLOURS[fit].area }}
                 />
                 <span className="flex min-w-0 flex-col leading-tight">
-                  <span className="text-[clamp(9px,3cqw,13px)] font-semibold text-fg">
+                  <span className="text-[clamp(10.5px,3.2cqw,14px)] font-semibold text-fg">
                     {a.label}
                   </span>
                   <span
                     key={fit}
-                    className="fit-fade text-[clamp(8px,2.5cqw,11px)] font-semibold"
+                    className="fit-fade text-[clamp(9.5px,2.8cqw,12.5px)] font-semibold"
                     style={{ color: COLOURS[fit].text }}
                   >
                     {F.fitLabels[fit]}
