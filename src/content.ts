@@ -891,6 +891,7 @@ export const fiddlieCase: CaseStudy & {
 export const kbtCase: CaseStudy & {
   whatsNext: string;
   live: { label: string; href: string };
+  widget: { label: string; caption: string; shots: Img[] };
 } = {
   backHref: "/#kbt",
   eyebrow: "CASE STUDY · CO-FOUNDER & CTO · 2026 – NOW",
@@ -972,4 +973,31 @@ export const kbtCase: CaseStudy & {
   whatsNext:
     "Taking the Shopify app from our development store to the next brand, launching the Fit profile, and more of our own body-measurement research.",
   live: { label: "Try it live", href: liveKbtUrl },
+  // The Shopify app on KBT's own demo store (a fictional label, nothing for sale). The first two screens
+  // are frames from the 18 Nov demo recording (before the scan, so nobody is in them); the result is the
+  // widget's built-in example from KBT-WIDGET-084, labelled "not a real shopper" on screen.
+  widget: {
+    label: "The Shopify app, on our demo store",
+    caption: "KBT's demo store is a fictional label, and nothing is for sale. The result is the app's built-in example, not a real shopper.",
+    shots: [
+      {
+        src: "/kbt/widget-store.webp",
+        alt: "A product page in KBT's demo Shopify store, with a Find my size button under the size picker",
+        width: 364,
+        height: 630,
+      },
+      {
+        src: "/kbt/widget-intro.webp",
+        alt: "The fit window's first screen: scan with your phone, or skip the scan and see an example",
+        width: 368,
+        height: 637,
+      },
+      {
+        src: "/kbt/widget-result.webp",
+        alt: "An example result in the fit window: size M, with a 3D figure marking the chest and neck as good fits",
+        width: 750,
+        height: 1297,
+      },
+    ],
+  },
 };
