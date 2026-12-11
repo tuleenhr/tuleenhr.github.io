@@ -169,12 +169,6 @@ export type BrowserShot = {
 };
 
 /** Home Fiddlie card (a desktop web app): studio view behind, client view in front. */
-export const fiddlieWindows: { studio: BrowserShot; client: BrowserShot } = {
-  studio: { label: "Studio view", image: images.fiddlieAllProjects },
-  // Shown whole: cropping this wider screenshot to the old window shape cut off its headings.
-  client: { label: "Client view", image: images.fiddlieProgress },
-};
-
 export const kbtVideo = {
   src: "/kbt/kbt-flow.mp4",
   poster: "/kbt/kbt-flow-poster.jpg",
@@ -185,25 +179,20 @@ export const kbtVideo = {
 export const liveKbtUrl = "https://fit.kbtcloset.com/hajruss";
 
 /**
- * Home hero. The first screen carries the four facts a recruiter needs: what I'm looking for, where
- * I study, KBT launched with a real brand, and Fiddlie's portal built alone in six weeks.
+ * Home hero: what I'm looking for, who I am and where I study. The two main projects follow straight
+ * under it as short rows, so the hero doesn't repeat their facts.
  */
 export const intro = {
   label: "Software engineer & co-founder",
   status: "Looking for a summer 2027 software engineering internship",
   name: ["Tuleen", "Rowaihy"],
-  line: "Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
+  line: "Software engineer and co-founder, studying Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
   /** Also the share image's line. */
   lineShort: "Computer Science with Management at King's College London, on exchange at UC San Diego.",
-  proof: [
-    { lead: "Co-founder of KBT.", text: "I built its fit engine, and we launched with the fashion brand Hajruss." },
-    { lead: "Sole developer at Fiddlie.", text: "I built a London studio's client portal in six weeks." },
-  ],
-  /** The KBT stage beside the name: the app card's header says whose it is and that it launched with Hajruss. */
+  /** The KBT stage beside the name: the app card's header says whose it is. */
   stage: {
     title: "KBT",
     role: "My startup",
-    status: { label: "Launched with Hajruss", href: liveKbtUrl },
     /** The one handwritten note, by the S / M / L control. */
     note: "my startup — pick a size",
   },
@@ -253,57 +242,6 @@ export const startup = {
   qr: { url: liveKbtUrl, caption: "Scan to try it on your phone" },
 };
 
-export const projectCodeLabel = "Code";
-
-/** Respawn card: log habits for XP and watch the level bar fill (state is in memory only). */
-export const respawnDemo = {
-  habits: ["Study", "Movement", "Language", "Books", "Fun"],
-  baseXp: 10,
-  /** Logging the same habit again in a row: 10 → 8 → 5 → 3 XP. Switching habit resets to 10. */
-  repeatMultipliers: [1, 0.75, 0.5, 0.25],
-  xpPerLevel: 50,
-  rareDropChance: 0.1,
-  rareDrop: "✨ Rare drop! +1 credit",
-  diminishing: "Diminishing returns: try another habit.",
-  levelUp: "Level up!",
-  barLabel: "Respawn level progress",
-  groupLabel: "Log a habit",
-  caption: "Demo: tap a habit to log it",
-  /** The sixth tile: the four categories the demo leaves out (the real app has nine). */
-  more: "+4 more in the app",
-  levelLabel: "Level",
-  progressLabel: "Level progress",
-  hint: "Log the same habit twice and it earns less.",
-};
-
-/** Sidekick card: an example of the morning brief. */
-export const sidekickDemo = {
-  open: "See a sample brief",
-  close: "Back to the card",
-  skip: "Show all",
-  label: "Sample brief (not real data)",
-  text: "Morning. Two things matter today: send the COGS 108 draft before 5pm, and reply to the landlord about the move-out date. You're free 2–4pm, so that's your writing block. First step: open the draft and fix the intro.",
-  /** The same sample brief, broken into its parts for the home card. */
-  brief: {
-    eyebrow: "Morning brief",
-    sample: "Sample, not real data",
-    headline: "Two things matter today.",
-    priorities: [
-      { text: "Send the COGS 108 draft", tag: "before 5pm", urgent: true },
-      { text: "Reply to the landlord", tag: "move-out date", urgent: false },
-    ],
-    day: { start: 9, end: 18, ticks: [9, 12, 14, 16, 18] },
-    free: { from: 14, to: 16, label: "free", sr: "You're free 2–4pm: that's your writing block." },
-    firstStepLabel: "First step:",
-    firstStep: "open the draft and fix the intro.",
-    /** The sample request: asked on the card, answered with the brief above (sample data only). */
-    request: "What matters today?",
-    ask: "Ask for a sample brief",
-    preparing: "Preparing a sample brief…",
-    ready: "Sample brief ready.",
-  },
-};
-
 export type Project = {
   title: string;
   description: string;
@@ -313,30 +251,16 @@ export type Project = {
   short?: string;
   /** Public code link. Leave null and the card shows no link. */
   href: string | null;
-  /** Small interactive touch on the card. */
-  demo?: "respawn" | "sidekick";
 };
 
 // Shared by the featured project card and the Fiddlie case study.
-// The portal launches to clients in early 2027, so nothing here should say clients already use it.
-const fiddlieOutcome = "It's Fiddlie's first client portal, and it goes out to all their clients in early 2027.";
+// The rollout to clients is planned for early 2027, so nothing here should say clients already use it.
+const fiddlieOutcome = "It's Fiddlie's first client portal. Its rollout to all their clients is planned for early 2027.";
 
 export const projects = {
   eyebrow: "02 · PROJECTS",
   heading: "Things I've built",
   note: "some with a team, some just for me",
-  featured: {
-    label: "Software Engineering Intern · Summer 2026",
-    title: "Fiddlie client portal",
-    description:
-      "Fiddlie is a product studio, and their client work was spread across email, shared drives and PDFs. I spent my summer building them one portal for all of it, from the first proposal to the final handover.",
-    windows: fiddlieWindows,
-    pills: ["6 weeks", "Sole developer"],
-    outcomeLabel: "Outcome",
-    outcome: fiddlieOutcome,
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Postgres", "Vercel"],
-    cta: { label: "Read the case study", href: "/fiddlie" },
-  },
   grid: [
     {
       title: "Respawn",
@@ -346,7 +270,6 @@ export const projects = {
       stack: ["Next.js", "Prisma", "PostgreSQL", "Groq", "PWA"],
       label: "Personal project",
       href: "https://github.com/tuleenhr/respawn",
-      demo: "respawn",
     },
     {
       title: "Sidekick",
@@ -356,7 +279,6 @@ export const projects = {
       stack: ["Next.js", "Supabase", "Llama 3.3 (Groq)", "Gmail API", "iCloud CalDAV"],
       label: "Personal project",
       href: "https://github.com/tuleenhr/sidekick",
-      demo: "sidekick",
     },
     {
       // COGS 108 (UCSD, Fall 2026), Group 71. Repo is private to the course, so no link. My part, from
@@ -415,6 +337,11 @@ export const work = {
     role: "Co-founder & CTO",
     dates: "Mar 2026 – now",
     tagline: "Your size for every piece, from one scan.",
+    /** The home row: what it is and my part, then one proof point. */
+    summary:
+      "A “Find my size” button for fashion brands: shoppers scan once with their phone and get their size for each piece. I lead product and engineering and built the fit engine.",
+    proof: "Launched with Hajruss: 17 products and 90 variant SKUs matched to their fit rules.",
+    preview: images.kbtSizeResult,
     body: "Fashion brands add a “Find my size” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. We launched with our first brand, Hajruss, and I'm now turning it into a Shopify app for more brands.",
     myPart:
       "I lead product and engineering. Bodygram's scanner supplies the body measurements; I built what turns them into a size: the fit engine, which compares them with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow and the AWS deployment. Now I'm getting the Shopify app ready for production, with a Fit profile shoppers can reuse at other stores.",
@@ -434,10 +361,15 @@ export const work = {
     id: "fiddlie",
     title: "Fiddlie",
     status: "Delivered",
-    role: "Summer internship",
+    role: "Software engineering intern",
     duration: "6 weeks",
     dates: "Jul – Aug 2026",
     tagline: "One portal, from the first proposal to the final handover.",
+    /** The home row: what I delivered and my part, then one proof point. */
+    summaryHome:
+      "A client portal for a London product studio, from the first proposal to the final handover. I was the sole developer, from database design to deployment.",
+    proof: "Six weeks, solo: proposal import, project timelines, client feedback and versioned handover.",
+    preview: images.fiddlieClientDashboardTop,
     body: "Fiddlie is a product and innovation studio in London, and their client work was spread across email, shared drives and PDFs. In six weeks, as the only developer, I built them a client portal for all of it.",
     builtLabel: "What I built",
     built: [
@@ -489,10 +421,16 @@ export const work = {
     model: "Llama 3.3 on Groq",
   },
   codeLabel: "View code",
+  personalLabel: "Personal projects",
   more: {
     number: "02",
     heading: "More things I've built",
     subheading: "Smaller and team projects",
+    /** Shown first; the rest sit behind "show more". */
+    first: ["Did legal cannabis stores cut opioid deaths?", "London air-pollution explorer"],
+    showMore: (n: number) => `Show ${n} more`,
+    resultLabel: "See the result",
+    mapLabel: "See the map",
     illustration: "Illustration, not a screenshot",
     /** Shown on a tile with no public repository, so it doesn't read as a missing link. */
     noCode: "Code not public (team project)",
@@ -527,7 +465,10 @@ export const work = {
       label: "Real results",
       opens: "stores open",
       /** Axes, from modules/analysis.py. */
-      caption: "Change in the opioid death rate (%) against states with no legal sales, by year since sales began. Lines are 95% intervals.",
+      caption:
+        "Event study, all 20 states with legal sales: each point is the change in the age-adjusted opioid death rate against states with no legal sales, relative to the year before sales began (−1). Lines are 95% bootstrap intervals. The decline starts before the stores open.",
+      xLabel: "Years since retail sales began",
+      yLabel: "Change in death rate (%)",
       // pct with its 95% bootstrap CI; -1 is the reference year, 0 by construction.
       points: [
         { t: -5, pct: 7.4, lo: -9.9, hi: 29.7 },
@@ -551,11 +492,11 @@ export const personal = {
   number: "03",
   heading: "About me",
   hello: "Hi, I'm Tuleen.",
-  body: "My favourite part of building is the bit before the code: working out what someone actually needs. Most of what I build starts as a small annoyance in my own life. Off the clock I'm baking, planning a trip, or halfway through a film.",
+  body: "My favourite part of building is the bit before the code: working out what someone actually needs. Most of what I build starts as a small annoyance in my own life.",
+  offClock: "Off the clock I'm baking, planning a trip, or halfway through a film.",
   /** body, shortened for phones. */
   bodyShort: "My favourite part of building is working out what someone actually needs, before any code. Off the clock I'm baking, planning a trip, or halfway through a film.",
   portrait: { src: "/me.jpg", alt: "Tuleen wearing a black blazer outdoors", width: 900, height: 866 },
-  note: "home is a bit of everywhere",
   photobooth: {
     image: { src: "/photos/photobooth.jpg", alt: "A hand holding two black-and-white photobooth strips", width: 360, height: 638 },
     title: "Photobooth with friends",
@@ -578,69 +519,23 @@ export const personal = {
   },
   clocksLabel: "San Diego, London and Riyadh, with their local times",
   currentLabel: "now",
-  /** West to east along the route. One confirmed line per city, shown when it's selected. */
-  cities: [
-    { name: "San Diego", timeZone: "America/Los_Angeles", detail: "UC San Diego, exchange year 2026 – 27", current: true },
-    { name: "London", timeZone: "Europe/London", detail: "King's College London, since 2023", current: false },
-    { name: "Riyadh", timeZone: "Asia/Riyadh", detail: "Consulting internship, Aug 2023", current: false },
-  ],
   languages: "English and Arabic · learning Mandarin and French",
 };
 
-/** Home Journey card: the confirmed milestones (from the résumé), newest first; the older ones are kept short. */
+/** Home Journey: the confirmed milestones (from the résumé), newest first, one line each; the
+ *  2023–2024 entries fold away under "Earlier". */
 export const path = {
   number: "04",
   heading: "My journey",
-  kinds: { work: "Work", study: "Study", lead: "Leadership" },
+  earlierLabel: "Earlier",
   rows: [
-    {
-      dates: "Mar 2026 – now",
-      kind: "work",
-      title: "Co-founder & CTO",
-      place: "KBT",
-      detail: "I lead product and engineering, from the fit engine to the AWS deployment.",
-      current: true,
-    },
-    {
-      dates: "Jul – Aug 2026",
-      kind: "work",
-      title: "Software Engineering Intern",
-      place: "Fiddlie, London",
-      detail: "Their client portal, delivered in August; it rolls out to their clients in early 2027.",
-    },
-    {
-      dates: "2026 – 2027",
-      kind: "study",
-      title: "Exchange year",
-      place: "UC San Diego",
-      detail: "Computer Science, plus data science in COGS 108.",
-    },
-    {
-      dates: "2024 – 2028",
-      kind: "study",
-      title: "BSc Computer Science with Management",
-      place: "King's College London",
-      detail: "Data structures, databases, operating systems and a software engineering group project.",
-    },
-    {
-      dates: "Oct 2023 – now",
-      kind: "lead",
-      title: "Computer Science Student Representative",
-      place: "King's College London",
-      detail: "I speak for my cohort to faculty, from course issues to assessment.",
-    },
-    {
-      dates: "2023 – 2024",
-      kind: "study",
-      title: "International Foundation Programme",
-      place: "King's College London · Computer Science and Maths, graded A",
-    },
-    {
-      dates: "Aug 2023",
-      kind: "work",
-      title: "Consulting Intern",
-      place: "Pure Group Consulting, Riyadh",
-    },
+    { dates: "Mar 2026 – now", title: "Co-founder & CTO", place: "KBT", current: true },
+    { dates: "Jul – Aug 2026", title: "Software Engineering Intern", place: "Fiddlie, London" },
+    { dates: "2026 – 2027", title: "Exchange year", place: "UC San Diego" },
+    { dates: "2024 – 2028", title: "BSc Computer Science with Management", place: "King's College London" },
+    { dates: "Oct 2023 – now", title: "Computer Science Student Representative", place: "King's College London" },
+    { dates: "2023 – 2024", title: "International Foundation Programme, graded A", place: "King's College London", earlier: true },
+    { dates: "Aug 2023", title: "Consulting Intern", place: "Pure Group Consulting, Riyadh", earlier: true },
   ],
 } as const;
 

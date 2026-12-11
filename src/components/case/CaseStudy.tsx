@@ -180,8 +180,22 @@ export function CaseStudyLayout({
   );
 }
 
-/** Closing panel text: a small label row, then one bold statement. */
-export function ClosingText({ id, label, tone, chip, children }: { id: string; label: string; tone: CaseTone; chip?: string; children: ReactNode }) {
+/** Closing panel text: a small label row, then one bold statement (or, `quiet`, a plain paragraph for planned work). */
+export function ClosingText({
+  id,
+  label,
+  tone,
+  chip,
+  quiet = false,
+  children,
+}: {
+  id: string;
+  label: string;
+  tone: CaseTone;
+  chip?: string;
+  quiet?: boolean;
+  children: ReactNode;
+}) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-3">
@@ -190,7 +204,11 @@ export function ClosingText({ id, label, tone, chip, children }: { id: string; l
         </h2>
         {chip && <span className="rounded-full bg-white px-2.5 py-0.5 text-[12px] font-semibold shadow-[var(--shadow-rest)]">{chip}</span>}
       </div>
-      <p className="mt-4 max-w-4xl text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.1] font-bold tracking-[-0.035em] text-balance">{children}</p>
+      {quiet ? (
+        <p className={`mt-3 max-w-2xl text-[17px] leading-relaxed ${tone.body}`}>{children}</p>
+      ) : (
+        <p className="mt-4 max-w-4xl text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.1] font-bold tracking-[-0.035em] text-balance">{children}</p>
+      )}
     </>
   );
 }

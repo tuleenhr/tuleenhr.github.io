@@ -13,11 +13,6 @@
   --color-hair-paper: #e2dbd1; /* hairlines on paper */
   --color-stage: #d9cff8; /* KBT's lilac product stage (hero) */
   --color-stage-ink: #3b2f86; /* text on the stage */
-  /* Respawn's own palette (from the Respawn app), used only on its tile. */
-  --color-rs-bg: #1a1625;
-  --color-rs-raised: #211d30;
-  --color-rs-violet: #a78bfa;
-  --color-rs-pink: #f472b6;
 
   --color-go: #34c77b;
 
@@ -273,44 +268,6 @@ section[id],
     animation: media-in 500ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
   }
 
-  /* Respawn: a short glow on the HUD when a level is reached. */
-  @keyframes respawn-levelup {
-    0% { box-shadow: 0 0 0 0 rgb(244 114 182 / 0.7); }
-    60% { box-shadow: 0 0 0 10px rgb(244 114 182 / 0); }
-    100% { box-shadow: 0 0 0 0 rgb(244 114 182 / 0); }
-  }
-  .respawn-levelup {
-    animation: respawn-levelup 900ms ease-out;
-  }
-  /* Sidekick: after the sample request, each part of the brief fades in at its own delay (opacity
-     only), and the preparing dots pulse in turn. */
-  @keyframes brief-dot {
-    0%, 100% { opacity: 0.3; }
-    40% { opacity: 1; }
-  }
-  .brief-dots > span {
-    animation: brief-dot 900ms ease-in-out infinite;
-  }
-  .brief-dots > span:nth-child(2) { animation-delay: 150ms; }
-  .brief-dots > span:nth-child(3) { animation-delay: 300ms; }
-  @keyframes brief-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  .brief-replay .brief-part {
-    animation: brief-in 300ms ease-out var(--brief-delay, 0ms) both;
-  }
-
-  /* Respawn: the level badge bumps each time a habit is logged. */
-  @keyframes respawn-bump {
-    0% { transform: scale(1); }
-    40% { transform: scale(1.12) rotate(-4deg); }
-    100% { transform: scale(1); }
-  }
-  .respawn-bump {
-    animation: respawn-bump 320ms cubic-bezier(0.3, 1.5, 0.5, 1);
-  }
-
   /* Photo gallery: a small fade and zoom as the dialog opens. */
   @keyframes gallery-in {
     from { opacity: 0; transform: scale(0.97); }
@@ -319,20 +276,6 @@ section[id],
   .gallery-dialog[open] {
     animation: gallery-in 200ms ease-out;
   }
-
-  /* About route: a soft pulse on the current city's dot. */
-  @keyframes route-pulse {
-    from { opacity: 0.55; transform: scale(1); }
-    to { opacity: 0; transform: scale(3); }
-  }
-  .route-pulse {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: route-pulse 2.4s ease-out infinite;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-pulse { display: none; }
 }
 
 /* Hero fit figure: labels fade in when the size changes. */

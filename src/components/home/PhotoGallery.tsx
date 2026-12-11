@@ -9,11 +9,11 @@ const G = personal.gallery;
 const P = personal.photobooth;
 
 /**
- * The photobooth strip opens the gallery in a native <dialog> (focus is trapped and Escape closes it).
+ * A "Photos (7)" link opens the gallery in a native <dialog> (focus is trapped and Escape closes it).
  * The dialog sizes itself to the photo, so portrait photos don't float in empty margins.
- * Arrow keys, the buttons or the thumbnails move between photos; closing returns focus to the strip.
+ * Arrow keys, the buttons or the thumbnails move between photos; closing returns focus to the link.
  */
-export function PhotoGallery() {
+export function PhotoGallery({ className = "" }: { className?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [i, setI] = useState(0);
@@ -39,20 +39,14 @@ export function PhotoGallery() {
 
   return (
     <>
-      <button ref={trigger} type="button" onClick={open} aria-haspopup="dialog" className="group relative block cursor-zoom-in rounded-[16px] text-left">
-        <Image
-          src={P.image.src}
-          alt={P.image.alt}
-          width={P.image.width}
-          height={P.image.height}
-          sizes="(min-width: 1280px) 150px, (min-width: 768px) 20vw, 38vw"
-          // Fixed shape and a neutral fill, so a failed load shows a quiet panel, never wrapped alt text.
-          style={{ aspectRatio: `${P.image.width} / ${P.image.height}` }}
-          className="h-auto w-full rounded-[16px] bg-[#e7e1d8] object-cover text-transparent transition-[filter] duration-200 group-hover:brightness-[1.04]"
-        />
-        <span className="absolute inset-x-2 bottom-2 rounded-full bg-white/92 px-2 py-1.5 text-center text-[12.5px] leading-tight font-semibold whitespace-nowrap text-fg shadow-sm backdrop-blur">
-          {P.open} ({n})
-        </span>
+      <button
+        ref={trigger}
+        type="button"
+        onClick={open}
+        aria-haspopup="dialog"
+        className={`font-semibold text-accent-deep decoration-accent decoration-2 underline-offset-4 hover:underline ${className}`}
+      >
+        {P.open} ({n})
       </button>
 
       <dialog

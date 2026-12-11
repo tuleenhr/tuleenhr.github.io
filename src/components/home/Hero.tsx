@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { intro } from "@/content";
 import { ButtonLink } from "../ButtonLink";
 import { FitFigure } from "../FitFigure";
@@ -30,7 +30,7 @@ export function Hero() {
           </p>
           <h1
             id="hero-title"
-            className="mt-5 text-[clamp(3.25rem,8vw,7rem)] leading-[0.9] font-bold tracking-[-0.045em] text-[#1e1b22] lg:mt-6"
+            className="mt-5 text-[clamp(3.25rem,7.4vw,6.25rem)] leading-[0.9] font-bold tracking-[-0.045em] text-[#1e1b22] lg:mt-6"
           >
             {intro.name.map((part, i) => (
               <span key={part} className="name-line" style={{ marginLeft: NAME_INK_OFFSET[i] }}>
@@ -39,18 +39,7 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="mt-5 max-w-[36rem] text-lg leading-[1.5] text-pretty text-fg-2 sm:mt-6 sm:text-[1.2rem]">{intro.line}</p>
-          {/* The two strongest facts, before anyone has to go looking. */}
-          <ul className="mt-6 grid max-w-[36rem] gap-3 sm:mt-7">
-            {intro.proof.map((p) => (
-              <li key={p.lead} className="flex gap-3 text-[1.05rem] leading-[1.45] sm:text-[1.15rem]">
-                <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent-deep" />
-                <span>
-                  <strong className="font-bold">{p.lead}</strong> {p.text}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-5 max-w-[36rem] text-lg leading-[1.5] text-pretty text-fg-2 sm:mt-6 sm:text-[1.25rem]">{intro.line}</p>
           <div className="mt-7 flex flex-wrap gap-3 sm:mt-9">
             <ButtonLink href={intro.primary.href} variant="primary">
               {intro.primary.label} <ArrowDown className="size-4" aria-hidden="true" />
@@ -60,23 +49,12 @@ export function Hero() {
         </div>
 
         {/* From 640px. On phones the KBT feature comes straight after, so the figure would only push the work down. */}
-        <div className="hero-media hidden w-full sm:mx-auto sm:mt-6 sm:block sm:max-w-[560px] lg:col-span-5 lg:mt-0 lg:max-w-none">
+        <div className="hero-media hidden w-full sm:mx-auto sm:mt-6 sm:block sm:max-w-[480px] lg:col-span-5 lg:mt-0 lg:mr-0 lg:max-w-[420px]">
           <div className="rounded-[32px] bg-stage px-3 pt-3 sm:rounded-[44px] sm:px-[8%] sm:pt-[8%]">
             <div className="relative z-10 translate-y-6 -rotate-1 rounded-[24px] bg-white p-3 shadow-[var(--shadow-lift)] sm:translate-y-12 sm:-rotate-[1.5deg] sm:rounded-[28px]">
               <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 px-1.5 pt-1">
                 <span className="text-xl font-bold tracking-[-0.03em]">{s.title}</span>
                 <span className="text-sm text-fg-2">{s.role}</span>
-                <a
-                  href={s.status.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex basis-full items-center gap-1.5 text-sm font-medium text-[#2f7d55] hover:underline sm:basis-auto"
-                >
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-go" />
-                  {s.status.label}
-                  <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
               </div>
               <FitFigure eager />
             </div>

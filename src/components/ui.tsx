@@ -45,3 +45,13 @@ export function LinkedInIcon({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+/** A homepage section heading: the mono section number, then the title. */
+export function SectionTitle({ id, number, children, className = "" }: { id: string; number: string; children: ReactNode; className?: string }) {
+  return (
+    <h2 id={id} className={`flex items-baseline gap-3 text-[1.85rem] leading-none font-bold tracking-[-0.035em] sm:text-[2.1rem] ${className}`}>
+      <span className="font-mono text-[13px] font-normal tracking-normal text-fg-2">{number}</span>
+      {children}
+    </h2>
+  );
+}
