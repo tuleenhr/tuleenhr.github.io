@@ -23,7 +23,7 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="theme-light px-5 sm:px-8 xl:px-12">
       <div className="mx-auto max-w-[1344px] pt-7 pb-12 sm:pt-10 sm:pb-14 lg:px-10 lg:pt-14 lg:pb-20 xl:px-14">
-        <div className="grid gap-y-6 lg:grid-cols-12 lg:items-center lg:gap-x-10">
+        <div className="grid gap-y-6 lg:grid-cols-12 lg:items-start lg:gap-x-10">
           <div className="lg:col-span-6">
             <p className="font-mono text-[12.5px] tracking-[0.14em] text-accent-deep uppercase sm:text-[13px]">{intro.label}</p>
             <h1
@@ -60,10 +60,9 @@ export function Hero() {
           <div className="mt-2 lg:col-span-6 lg:mt-0">
             {/* What I built comes first, in full-contrast text. */}
             <ul className="space-y-2 text-[1.1rem] leading-[1.4] text-balance text-fg sm:text-[1.25rem]">
-              {intro.proof.map((p, i) => (
+              {intro.proof.map((p) => (
                 <li key={p.lead}>
                   <strong className="font-bold">{p.lead}</strong>, {p.text}
-                  {i < intro.proof.length - 1 && <span className="sr-only">.</span>}
                 </li>
               ))}
             </ul>
