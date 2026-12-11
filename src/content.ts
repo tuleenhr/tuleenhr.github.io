@@ -17,7 +17,7 @@ export const site = {
   // Browser tab and og:title: just the name. The intro lives in the description (link previews, search results).
   title: "Tuleen Rowaihy",
   description:
-    "Software engineer looking for a summer 2027 internship. Co-founder & CTO of KBT, launched with Hajruss, a Saudi menswear brand; sole developer of Fiddlie's client portal, built in six weeks for a London product studio. Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
+    "Software engineer looking for a summer 2027 internship. Co-founder & CTO of KBT, launched with Hajruss, a Saudi menswear brand; sole developer of Fiddlie's client portal, built in six weeks for a London product studio. Computer Science with Management at King's College London, Class of 2028, on exchange at UC\u00a0San\u00a0Diego.",
   email: "tuleenhr@gmail.com",
   resume: "/docs/resume.pdf",
   /** Secondary: a plain link in the Contact section only. Résumé buttons everywhere go to `resume`. */
@@ -40,7 +40,6 @@ export const nav = {
   links: [
     { label: "Work", id: "work" },
     { label: "About", id: "about" },
-    { label: "Journey", id: "journey" },
   ],
   resume: "Résumé",
   status: "Open to summer 2027 internships in London, the US and Riyadh",
@@ -190,12 +189,12 @@ export const liveKbtUrl = "https://fit.kbtcloset.com/hajruss";
  * one compact education line with the graduation year, then where and when I can work.
  */
 export const intro = {
-  label: "Software engineer & co-founder",
+  label: "Software engineer \u00b7 Class of 2028",
   status: "Open to London, the US and Riyadh for summer 2027 internships",
   name: ["Tuleen", "Rowaihy"],
-  /** One compact education line. Graduation year: BSc 2024–2028. */
-  line: "CS with Management, King's College London \u201928 \u00b7 exchange at UC\u00a0San\u00a0Diego",
-  /** The share image's line. */
+  /** One compact education line (the class year is in the eyebrow above the name). BSc 2024–2028. */
+  line: "CS with Management, King's College London \u00b7 exchange at UC\u00a0San\u00a0Diego",
+  /** The share image's line (its eyebrow is `label`, which already says Class of 2028). */
   lineShort: "Computer Science with Management at King's College London, on exchange at UC San Diego.",
   // The last two words of each line are joined by a no-break space, so a wrap never leaves one alone.
   proof: [
@@ -600,22 +599,9 @@ export const personal = {
   languages: "English and Arabic · learning Mandarin and French",
 };
 
-/** Home Journey: the confirmed milestones (from the résumé), oldest first, so the timeline ends at now. */
-export const path = {
-  number: "04",
-  heading: "My journey",
-  // Newest first. Education rows are drawn lighter than the work.
-  rows: [
-    { dates: "2026 – 2027", title: "Exchange year", place: "UC San Diego", education: true },
-    { dates: "Jul – Aug 2026", title: "Software Engineering Intern", place: "Fiddlie, London" },
-    { dates: "Mar 2026 – now", title: "Co-founder & CTO", place: "KBT", current: true },
-    { dates: "2024 – 2028", title: "BSc Computer Science with Management", place: "King's College London", education: true },
-  ],
-} as const;
-
 export const contact = {
-  eyebrow: "05 · CONTACT",
-  number: "05",
+  eyebrow: "04 · CONTACT",
+  number: "04",
   heading: "Let's talk.",
   photo: { src: "/photos/coast.jpg", alt: "Rock formations in turquoise seawater", width: 666, height: 1182 },
   resume: "Résumé",

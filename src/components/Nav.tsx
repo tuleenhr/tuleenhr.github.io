@@ -21,7 +21,7 @@ export function Nav({ home = false, progress = false }: { home?: boolean; progre
   const [pastHero, setPastHero] = useState(!home);
   const meter = useRef<HTMLDivElement>(null);
   // The section last picked from the nav. It stays underlined while it's on the line, even where
-  // two sections share a row (About and Journey from 768px), until the visitor scrolls it away.
+  // two sections are on the line at once, until the visitor scrolls it away.
   const chosen = useRef<string | null>(null);
   // One underline that slides to the active link (desktop). `jump` skips the slide when it first
   // appears, so it doesn't sweep in from the left edge.
@@ -32,8 +32,8 @@ export function Nav({ home = false, progress = false }: { home?: boolean; progre
     if (!home) return;
     let frame = 0;
     let programmatic = false;
-    // The active section is the one crossing a line 40% down the viewport. When several cross it (About
-    // sits inside the Work area), the one picked from the nav wins, otherwise the innermost (smallest).
+    // The active section is the one crossing a line 40% down the viewport. When several cross it, the
+    // one picked from the nav wins, otherwise the innermost (smallest).
     const update = () => {
       frame = 0;
       const line = window.innerHeight * 0.4;

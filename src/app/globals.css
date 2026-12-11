@@ -154,26 +154,6 @@ section[id],
       box-shadow 0.3s ease-out;
   }
 
-  /* Journey: the line draws from the first milestone to now, then each dot pops in turn; the dot
-     for the role I'm in now keeps a soft pulse. */
-  .js .journey .journey-seg {
-    clip-path: inset(-4px 100% -4px 0);
-    transition: clip-path 0.22s linear calc(0.3s + var(--i, 0) * 0.15s);
-  }
-  .js .journey[data-in] .journey-seg {
-    clip-path: inset(-4px 0 -4px 0);
-  }
-  .js .journey .journey-pop {
-    scale: 0;
-    transition: scale 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.25s + var(--i, 0) * 0.15s);
-  }
-  .js .journey[data-in] .journey-pop {
-    scale: 1;
-  }
-  @keyframes journey-pulse {
-    from { opacity: 0.5; transform: scale(1); }
-    to { opacity: 0; transform: scale(2.6); }
-  }
   /* Fiddlie home demo: the middle milestone wiggles once and a handwritten "drag me" comes and goes. */
   @keyframes reorder-wiggle {
     0%, 30%, 100% { translate: 0 0; rotate: 0deg; }
@@ -220,15 +200,6 @@ section[id],
   /* Phone menu: drops in. */
   @keyframes menu-in { from { opacity: 0; translate: 0 -8px; } }
   .mobile-menu:not([hidden]) { animation: menu-in 0.22s ease-out; }
-
-  .journey-now::after {
-    content: "";
-    position: absolute;
-    inset: -2px;
-    border-radius: 9999px;
-    background: var(--color-accent-deep);
-    animation: journey-pulse 1.8s ease-out infinite;
-  }
 
 }
 

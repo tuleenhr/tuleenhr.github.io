@@ -26,7 +26,7 @@ export function MoreProjects() {
     <section aria-labelledby="more-title" className="theme-light px-5 sm:px-8 xl:px-12">
       <div className="mx-auto mt-10 max-w-[1344px] lg:mt-12">
         <div className="flex items-baseline justify-between gap-4">
-          {/* Numbered like Featured work, About and Journey. */}
+          {/* Numbered like Featured work, About and Contact. */}
           <h2 id="more-title" className="flex items-baseline gap-3 text-[1.85rem] leading-none font-bold tracking-[-0.035em] sm:text-[2rem]">
             <span className="font-mono text-[13px] font-normal tracking-normal text-fg-2">{m.number}</span>
             {m.heading}

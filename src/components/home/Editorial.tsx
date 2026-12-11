@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import type { CSSProperties, ReactNode } from "react";
-import { path, personal, projects, work, type Project } from "@/content";
+import type { ReactNode } from "react";
+import { personal, projects, work, type Project } from "@/content";
 import { ButtonLink } from "../ButtonLink";
 import { ReorderDemo } from "../case/FiddlieDemos";
 import { CodeLink } from "../CodeLink";
@@ -174,7 +174,7 @@ function Sidekick({ project: p }: { project: Project }) {
   );
 }
 
-/* ---------------- About & Journey ---------------- */
+/* ---------------- About ---------------- */
 
 function SectionTitle({ id, number, children }: { id: string; number: string; children: string }) {
   return (
@@ -244,110 +244,6 @@ export function About() {
         </div>
       </div>
       </Reveal>
-      </div>
-    </section>
-  );
-}
-
-// The connector between two journey markers: a dashed line that bends gently, like the route in About.
-// It stretches to each row's height; the stroke keeps its width (non-scaling-stroke).
-function Connector({ flip }: { flip: boolean }) {
-  return (
-    <span aria-hidden="true" className="absolute top-[9.5px] -bottom-[9.5px] left-0 w-7">
-      <svg viewBox="0 0 28 100" preserveAspectRatio="none" className="block h-full w-full overflow-visible">
-        <path
-          d={flip ? "M14 0 C 26 30, 26 70, 14 100" : "M14 0 C 2 30, 2 70, 14 100"}
-          fill="none"
-          stroke="#a594ee"
-          strokeWidth="1.5"
-          strokeDasharray="4 5"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
-    </span>
-  );
-}
-
-/**
- * Journey, under More things I've built: one dot per milestone (filled for the role I'm in now) with
- * its dates, title and place, oldest first so it ends at "now". A wavy horizontal timeline: all seven
- * in one row from 1280px, two rows (4 + 3) from 1024px. Each dot draws its own stretch of the wave to
- * the next dot, so the line can wrap with the rows; the stretches draw in and the dots pop in turn when
- * it scrolls into view. Below 1024px, the same dots in a column joined by gently bending dashes.
- */
-
-export function Journey() {
-  const rows = path.rows;
-  return (
-    <section id="journey" aria-labelledby="journey-title" className="theme-light px-5 sm:px-8 xl:px-12">
-      <div className="mx-auto mt-10 max-w-[1344px] lg:mt-12">
-        <SectionTitle id="journey-title" number={path.number}>
-          {path.heading}
-        </SectionTitle>
-        <Reveal className="journey mt-4 rounded-[24px] bg-[#f1eff5] p-5 sm:p-6 lg:px-8 lg:pt-12 lg:pb-10">
-          <ol className="relative grid lg:grid-cols-4 lg:gap-x-4">
-            {rows.map((r, i) => {
-              const current = "current" in r && r.current;
-              const last = i === rows.length - 1;
-              const education = "education" in r && r.education;
-              return (
-                <li
-                  key={r.title + r.dates}
-                  className={`group relative grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 lg:block ${last ? "" : "pb-4 lg:pb-0"}`}
-                  style={{ "--i": i } as CSSProperties}
-                >
-                  {!last && (
-                    <span className="contents lg:hidden">
-                      <Connector flip={i % 2 === 1} />
-                    </span>
-                  )}
-                  {/* This dot's stretch of the wave: from its centre to the next dot's, one column (plus the
-                      1rem gap) to the right, from 12px above the middle to 12px below or back. */}
-                  {!last && (
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 100 24"
-                      preserveAspectRatio="none"
-                      className="journey-seg absolute top-[-2.5px] left-1/2 hidden h-6 w-[calc(100%+1rem)] overflow-visible lg:block"
-                    >
-                      <path
-                        d={i % 2 ? "M0 24 C50 24 50 0 100 0" : "M0 0 C50 0 50 24 100 24"}
-                        fill="none"
-                        stroke="#a594ee"
-                        strokeWidth="1.5"
-                        strokeDasharray="4 5"
-                        strokeLinecap="round"
-                        vectorEffect="non-scaling-stroke"
-                      />
-                    </svg>
-                  )}
-                  <span
-                    aria-hidden="true"
-                    className={`journey-pop relative z-10 flex h-[19px] w-7 items-center justify-center lg:mx-auto ${i % 2 ? "lg:translate-y-[12px]" : "lg:-translate-y-[12px]"}`}
-                  >
-                    <span
-                      className={`journey-dot relative size-3.5 rounded-full border-2 border-accent-deep transition-transform duration-200 group-hover:scale-125 ${
-                        current ? "journey-now bg-accent-deep" : education ? "border-accent bg-[#f1eff5]" : "bg-[#f1eff5]"
-                      }`}
-                    />
-                  </span>
-                  <div className="min-w-0 lg:mt-8 lg:text-center">
-                    <p className="font-mono text-[12.5px] leading-[19px] text-fg-2">{r.dates}</p>
-                    <p
-                      className={`mt-0.5 text-[15px] leading-snug transition-colors group-hover:text-accent-deep ${
-                        education ? "font-medium text-[#55525c]" : "font-semibold"
-                      }`}
-                    >
-                      {r.title}
-                    </p>
-                    <p className="mt-0.5 text-[13.5px] leading-snug text-fg-2">{r.place}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </Reveal>
       </div>
     </section>
   );

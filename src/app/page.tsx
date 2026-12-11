@@ -1,6 +1,6 @@
 import { Footer } from "@/components/Footer";
 import { Contact } from "@/components/home/Contact";
-import { About, Editorial, Journey } from "@/components/home/Editorial";
+import { About, Editorial } from "@/components/home/Editorial";
 import { Hero } from "@/components/home/Hero";
 import { KbtFeature } from "@/components/home/KbtFeature";
 import { MoreProjects } from "@/components/home/MoreProjects";
@@ -21,7 +21,6 @@ export default function Home() {
           <MoreProjects />
         </div>
         <About />
-        <Journey />
         <Contact />
       </main>
       <Footer />
