@@ -154,11 +154,13 @@ export function FitFigure({
             return (
               <li
                 key={a.id}
-                className="absolute flex items-center gap-[1.6cqw] rounded-[2.2cqw] border border-fg/10 bg-white px-[2cqw] py-[1.4cqw] shadow-[0_2px_6px_rgb(0_0_0/0.08)]"
+                className="absolute flex w-max items-center gap-[1.6cqw] rounded-[2.2cqw] border border-fg/10 bg-white px-[2cqw] py-[1.4cqw] shadow-[0_2px_6px_rgb(0_0_0/0.08)]"
                 style={{
-                  left: pctX(a.card[0]),
+                  // Anchored on the outer edge, at least CARD_W wide; on a phone-sized figure the 12px
+                  // labels make it wider, and it grows inward over its own connector line.
+                  ...(a.side === "left" ? { left: pctX(a.card[0]) } : { right: pctX(IW - a.card[0] - CARD_W) }),
                   top: pctY(a.card[1] - 6),
-                  width: pctX(CARD_W),
+                  minWidth: pctX(CARD_W),
                 }}
               >
                 <span
@@ -167,12 +169,12 @@ export function FitFigure({
                   style={{ backgroundColor: COLOURS[fit].area }}
                 />
                 <span className="flex min-w-0 flex-col leading-tight">
-                  <span className="text-[clamp(10.5px,3.2cqw,14px)] font-semibold text-fg">
+                  <span className="text-[clamp(12px,3.2cqw,14px)] font-semibold text-fg">
                     {a.label}
                   </span>
                   <span
                     key={fit}
-                    className="fit-fade text-[clamp(9.5px,2.8cqw,12.5px)] font-semibold"
+                    className="fit-fade text-[clamp(12px,2.8cqw,13px)] font-semibold"
                     style={{ color: COLOURS[fit].text }}
                   >
                     {F.fitLabels[fit]}

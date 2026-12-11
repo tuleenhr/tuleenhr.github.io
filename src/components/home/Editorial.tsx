@@ -89,18 +89,19 @@ function Fiddlie() {
           {f.tagline}
         </p>
         <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#4f3a44]">{f.summaryShort}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <p className="mt-3 font-mono text-[12.5px] text-[#7d2a4b]">{f.shortStack.join(" · ")}</p>
+        <div className="mt-5">
           <ButtonLink href={f.story.href} variant="primary">
             {f.story.label} <ArrowRight className="size-4" aria-hidden="true" />
           </ButtonLink>
-          <p className="font-mono text-[12.5px] text-[#7d2a4b]">{f.shortStack.join(" · ")}</p>
         </div>
       </div>
 
       <div className="lg:col-span-7">
         <p className="mb-2 -rotate-2 text-right font-hand text-[1.4rem] leading-none font-semibold text-[#7d2a4b] lg:mr-6">{f.note}</p>
         <BrowserWindow label={f.screen.label}>
-          <Image src={f.screenHead.src} alt={f.screenHead.alt} width={f.screenHead.width} height={f.screenHead.height} sizes="(min-width: 1024px) 520px, 92vw" className="h-auto w-full" />
+          {/* The screenshot strip above the live timeline is too thin to read on phones: from 768px only. */}
+          <Image src={f.screenHead.src} alt={f.screenHead.alt} width={f.screenHead.width} height={f.screenHead.height} sizes="(min-width: 1024px) 520px, 92vw" className="hidden h-auto w-full md:block" />
           <ReorderDemo tone="embedded" />
         </BrowserWindow>
       </div>
