@@ -5,6 +5,7 @@ import { CaseStudyLayout, ClosingText, caseTones } from "@/components/case/CaseS
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { PhoneVideo } from "@/components/PhoneVideo";
 import { QrCode } from "@/components/QrCode";
+import { SwipeRow } from "@/components/SwipeRow";
 import { caseStudyLabels, images, kbtCase as study, startup } from "@/content";
 
 export const metadata: Metadata = {
@@ -40,31 +41,44 @@ export default function KbtPage() {
         </ButtonLink>
       }
       closing={
-        // Text on the left, the Shopify app's three screens on the right from 1024px; stacked below that.
-        <section aria-labelledby="next-title" className="grid grid-cols-[minmax(0,1fr)] items-center gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-x-12">
+        // Outcome and what's next on the left, the Shopify app's three screens on the right from 1024px;
+        // stacked below that.
+        <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-x-12">
           <div>
-            <ClosingText id="next-title" label={caseStudyLabels.whatsNext} tone={tone} chip={caseStudyLabels.notLive} quiet>
-              {study.whatsNext}
-            </ClosingText>
+            <section aria-labelledby="outcome-title">
+              <ClosingText id="outcome-title" label={caseStudyLabels.outcome} tone={tone}>
+                {study.outcome}
+              </ClosingText>
+            </section>
+            <section aria-labelledby="next-title" className="mt-10">
+              <ClosingText id="next-title" label={caseStudyLabels.whatsNext} tone={tone} chip={caseStudyLabels.notLive} quiet>
+                {study.whatsNext}
+              </ClosingText>
+            </section>
           </div>
 
           {/* The Shopify app on the demo store: the product page, the fit window's first screen, an example
-              result. A swipeable row on phones; three across from 768px. */}
+              result. The same swipe row as How it works on phones (arrows and a counter); three across from 768px. */}
           <figure className="min-w-0 border-t border-white/60 pt-8 lg:border-0 lg:pt-0">
-            <p className={`font-mono text-[12px] tracking-[0.08em] uppercase ${tone.ink}`}>{study.widget.label}</p>
-            <ol className="-mx-6 mt-5 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pt-1 pb-10 [scrollbar-width:none] sm:-mx-12 sm:scroll-px-12 sm:px-12 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:gap-4">
-              {study.widget.shots.map((s, i) => (
-                <li key={s.src} className="w-[min(62vw,220px)] shrink-0 snap-start md:w-auto">
+            <p className={`mb-5 text-[15px] font-bold ${tone.ink}`}>{study.widget.label}</p>
+            <SwipeRow
+              label={study.widget.label}
+              tone={tone.ink}
+              gridClassName="pt-1 md:grid-cols-3 md:gap-5 lg:gap-4"
+              bleedClassName="-mx-6 px-6 scroll-px-6 sm:-mx-12 sm:px-12 sm:scroll-px-12"
+              itemClassName="w-[min(62vw,220px)]"
+              items={study.widget.shots.map((s) => ({
+                key: s.src,
+                node: (
                   <PhoneFrame screenStyle={{ aspectRatio: "364 / 630" }}>
                     <Image src={s.src} alt={s.alt} fill sizes="(min-width: 1024px) 180px, (min-width: 768px) 240px, 62vw" className="object-cover object-top" />
                   </PhoneFrame>
-                  <p className={`mt-3 text-center font-mono text-[12px] ${tone.ink}`}>{String(i + 1).padStart(2, "0")}</p>
-                </li>
-              ))}
-            </ol>
-            <figcaption className={`-mt-6 max-w-2xl text-[14.5px] leading-relaxed md:mt-5 ${tone.body}`}>{study.widget.caption}</figcaption>
+                ),
+              }))}
+            />
+            <figcaption className={`mt-5 max-w-2xl text-[14.5px] leading-relaxed ${tone.body}`}>{study.widget.caption}</figcaption>
           </figure>
-        </section>
+        </div>
       }
     />
   );

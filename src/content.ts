@@ -409,9 +409,8 @@ export const work = {
     myPartShort: "I lead product and engineering, and built the fit engine, the platform API and the Shopify widget.",
     /** myPartShort for phones (the role line above already says CTO). */
     myPartPhone: "I built the fit engine, the platform API and the Shopify widget.",
-    // TODO(Tuleen): pick the card's number (candidates in the round-2 summary). Placeholder until then:
-    // the Hajruss catalogue matched to fit rules, as the case study's "Back to the brand" step says.
-    stat: { value: "17 products", label: "· 90 variants" },
+    // Tuleen's figure (round 3). The test count stays in the case study only.
+    stat: { value: "190+ scans", label: "since the August launch" },
     stack: ["Next.js", "PostgreSQL", "AWS"],
     story: { label: "Open the case study", href: "/kbt" },
     live: { label: "Try the Hajruss launch", href: liveKbtUrl },
@@ -621,7 +620,7 @@ export type CaseBlock = {
 export type CaseStudy = {
   backHref: string;
   eyebrow: string;
-  heading: Highlighted;
+  heading: string;
   intro: string;
   pills: string[];
   facts: { title: string; text: string }[];
@@ -629,12 +628,12 @@ export type CaseStudy = {
   stepAspect: string;
   blocks: CaseBlock[];
   stack: string;
-  /** Optional muted line under the stack bar. */
+  /** Optional muted line under the stack. */
   stackNote?: string;
   challenges: { title: string; text: string }[];
   /** One decision traced end to end: input → rule → result → the alternative I rejected, and how it's tested. */
   worked: { title: string; steps: { label: string; text: string }[]; tests: string };
-  /** Small mono chips under "How it works". */
+  /** Small chips under "How it works" (the 3–4 strongest). */
   alsoBuilt?: string[];
   next: { label: string; href: string };
 };
@@ -669,12 +668,13 @@ export const fiddlieDemos = {
 export const caseStudyLabels = {
   back: "← All work",
   howItWorks: "How it works",
+  overview: "Overview",
   alsoBuilt: "Also built",
-  prevStep: "Previous step",
-  nextStep: "Next step",
-  underTheHood: "Under the hood",
-  challenges: "Key challenges",
-  worked: "Worked example",
+  prevStep: "Previous",
+  nextStep: "Next",
+  builtWith: "Built with",
+  hardProblem: "One hard problem",
+  alsoHard: "Also hard",
   tested: "How it's tested",
   outcome: "Outcome",
   whatsNext: "What's next",
@@ -688,29 +688,27 @@ export const fiddlieCase: CaseStudy & {
 } = {
   backHref: "/#fiddlie",
   eyebrow: "CASE STUDY · SOFTWARE ENGINEERING INTERN · SUMMER 2026",
-  heading: {
-    before: "A client portal that turns a proposal into a ",
-    highlight: "live project",
-    after: ".",
-  },
+  heading: "A client portal that turns a proposal into a live project.",
   intro:
     "A client portal for Fiddlie, a London product and innovation studio, from the first proposal to the final handover.",
   pills: ["6 weeks", "Sole developer", "Summer 2026"],
   heroImage: images.fiddlieClientDashboardTop,
   facts: [
     {
-      title: "The problem",
+      title: "Problem",
       text: "Client work was scattered across email, shared drives and PDFs.",
     },
     {
-      title: "What I built",
-      text: "One app, two sides: the studio runs projects, and clients see progress and give feedback.",
+      title: "My role",
+      text: "Sole developer, from database design to deployment: the schema and access rules, the studio and client sides, and file storage, working directly with the founder.",
     },
     {
-      title: "Scope",
-      text: "Database design to deployment: the schema and access rules, the studio and client sides, and file storage, working directly with the founder.",
+      title: "Outcome",
+      text: "Handed over in six weeks. The team can run it without me, and plans to launch it to clients in early 2027.",
     },
   ],
+  // TODO(Tuleen): the Fiddlie repo shows no pull requests or code review (one merge commit, sole
+  // developer), so nothing is said about either. Add a line only if there was review outside the repo.
   stepAspect: "1 / 1",
   blocks: [
     {
@@ -759,42 +757,48 @@ export const fiddlieCase: CaseStudy & {
   },
   challenges: [
     {
-      title: "Dragging without breaking the timeline.",
-      text: "Every move is revision-checked in the database, so two edits can't collide and stages never leave a gap. Each move saves as it lands, and undo goes through the same check.",
+      title: "Dragging without breaking the timeline",
+      text: "every move is revision-checked in the database, so two edits can't collide and stages never leave a gap.",
     },
     {
-      title: "Big design files, serverless host.",
-      text: "Files go straight from the browser to storage, skipping server size limits, with versions tracked in the database.",
+      title: "Big design files, serverless host",
+      text: "files go straight from the browser to storage, skipping server size limits.",
     },
   ],
   next: { label: "KBT", href: "/kbt" },
   outcome: {
     text: fiddlieOutcome,
-    // The demo is described once, in `text`; this is the rest of the story, in order.
+    // The demo is described once, in `text`; the handover and launch plan are in the overview above.
     small:
-      "I worked directly with the founder and built around her feedback, and asked the wider team for theirs too. The team was excited to use it, and with everything handed over they can run it without me. They plan to launch it to clients in early 2027.",
+      "I worked directly with the founder and built around her feedback, and asked the wider team for theirs too. The team was excited to use it.",
   },
 };
 
 export const kbtCase: CaseStudy & {
+  outcome: string;
   whatsNext: string;
   live: { label: string; href: string };
   widget: { label: string; caption: string; shots: Img[] };
 } = {
   backHref: "/#kbt",
   eyebrow: "CASE STUDY · CO-FOUNDER & CTO · 2026 – NOW",
-  heading: { before: "Find ", highlight: "your size", after: " before you buy." },
+  heading: "Find your size before you buy.",
   intro:
     "KBT gives fashion brands a “Find my size” button. Scan once with your phone and get your size, area by area, for every piece. We launched with Hajruss, a Saudi menswear brand.",
   pills: ["Co-founder & CTO", "Launched with Hajruss", "2026 – now"],
   facts: [
     {
-      title: "The problem",
+      title: "Problem",
       text: "Every brand sizes differently, so people order two sizes and send one back.",
     },
     {
       title: "My role",
       text: "Bodygram's scanner supplies the body measurements. I lead everything after that: the fit rules and engine, the recommendation API, the shopper flow, the Shopify widget and the deployment.",
+    },
+    {
+      title: "Outcome",
+      // Tuleen's figure. Kept exactly as scans: not shoppers or users.
+      text: "190+ scans since the Hajruss launch in August 2026.",
     },
   ],
   stepAspect: "600 / 640",
@@ -842,22 +846,26 @@ export const kbtCase: CaseStudy & {
       { label: "Rejected", text: "Doubling every \u201c½\u201d row. On a knit or wrap top the flat width isn't the real size, so the answer would be wrong with no warning." },
     ],
     tests:
-      "The invariant: ×2 never runs on a garment that isn't established as safe. A table-driven test tries each case (low and high stretch, compression, unknown stretch, a wrap front, asymmetry, an elastic waist) and expects the chart to fail to load; another checks that marking the fabric \u201cunknown\u201d in review can't unlock it. Both are part of a suite of 5,000+ automated tests (last full run: 5,336 passed, 0 failed).",
+      "The invariant: ×2 never runs on a garment that isn't established as safe. A table-driven test tries each unsafe case, such as high stretch, a wrap front or an elastic waist, and expects the chart to fail to load; it's one of 5,000+ automated tests (last full run: 5,336 passed, 0 failed).",
   },
   challenges: [
     {
-      title: "A swim short isn't a jacket.",
-      text: "So fit bands and rules are set per garment type, instead of one tolerance for everything.",
+      title: "Per garment type",
+      text: "a swim short isn't a jacket, so fit bands and rules are set per type.",
     },
     {
-      title: "Mid-thigh isn't thigh.",
-      text: "The body scanner returns thigh and mid-thigh as different measurements. The engine refuses to treat one as the other, and asks for better data instead of guessing.",
+      title: "Mid-thigh isn't thigh",
+      text: "the engine won't treat one scanner measurement as the other.",
     },
   ],
   next: { label: "Fiddlie", href: "/fiddlie" },
-  // What's next is about the Shopify app only: KBT itself is launched with Hajruss.
+  // The full outcome, at the bottom. REVIEW(Tuleen): nothing else about the launch is published yet;
+  // a candidate line is in the round-3 summary.
+  outcome: "190+ scans since the Hajruss launch in August 2026.",
+  // What's next is about the Shopify app only: KBT itself is launched with Hajruss. "Ready to launch"
+  // is the badge next to it, so the sentence starts with what's next.
   whatsNext:
-    "The Shopify app is built and ready to launch. Next, we take it from our demo store to production for any Shopify brand, then a public App Store listing and other platforms such as Zid.",
+    "Next: take it from our demo store to production for any Shopify brand, then a public App Store listing and other platforms such as Zid.",
   live: { label: "Try the Hajruss launch", href: liveKbtUrl },
   // The Shopify app on KBT's own demo store (a fictional label, nothing for sale). The first two screens
   // are frames from the 18 Nov demo recording (before the scan, so nobody is in them); the result is the

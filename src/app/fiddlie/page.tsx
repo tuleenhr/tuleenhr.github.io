@@ -24,7 +24,7 @@ export default function FiddliePage() {
           <ClosingText id="outcome-title" label={caseStudyLabels.outcome} tone={tone}>
             {study.outcome.text}
           </ClosingText>
-          <p className={`mt-6 max-w-2xl text-[17px] leading-relaxed ${tone.body}`}>{study.outcome.small}</p>
+          <p className={`mt-5 max-w-2xl text-[17px] leading-relaxed ${tone.body}`}>{study.outcome.small}</p>
         </section>
       }
     />
