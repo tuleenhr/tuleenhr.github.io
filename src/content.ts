@@ -734,16 +734,13 @@ export const fiddlieCase: CaseStudy & {
       image: images.fiddlieStepHandoverCrop,
     },
   ],
+  // The four strongest; dropped in round 3 (swap any back): status & archive, no-login demo with sample
+  // data (not public), dark mode, shared design tokens.
   alsoBuilt: [
-    "Invite-only accounts",
-    "Team roles & deactivation",
-    "Project versions (V1, V2)",
-    "Status & archive",
+    "Invite-only accounts with team roles & deactivation",
     "Activity feed from database triggers",
+    "Project versions (V1, V2)",
     "Daily email digest (gated)",
-    "No-login demo with sample data (not public)",
-    "Dark mode",
-    "Shared design tokens",
   ],
   stack:
     "Next.js 16 · TypeScript · Tailwind CSS · Supabase (Postgres, Auth, Storage, Realtime) · PDF.js · Vitest · pgTAP · Vercel",
@@ -823,10 +820,11 @@ export const kbtCase: CaseStudy & {
       image: images.kbtStepBrand,
     },
   ],
+  // Dropped in round 3 (swap back if wanted): Passkey Fit profile with encrypted, erasable fit data
+  // (in our demo, not yet launched).
   alsoBuilt: [
     "A Shopify app with a fit panel on the product page (shown on our demo store)",
     "Fit rules stored as data, drafted for every garment style",
-    "Passkey Fit profile with encrypted, erasable fit data (in our demo, not yet launched)",
     "Strict CSP and short-lived scan tokens",
     "k6 load tests of the shopper journey",
   ],
