@@ -114,7 +114,7 @@ export function CaseStudyLayout({
                   {L.howItWorks}
                 </CaseHeading>
               </Reveal>
-              <HowItWorks steps={study.blocks} device={study.device} />
+              <HowItWorks steps={study.blocks} aspect={study.stepAspect} />
               {study.alsoBuilt && (
                 <Reveal className="mt-12 md:mt-14">
                   <h3 className="font-mono text-[12px] tracking-[0.08em] text-fg-2 uppercase">{L.alsoBuilt}</h3>

@@ -26,9 +26,12 @@ function snapHome(els: Iterable<HTMLElement>) {
 export function ReorderDemo({
   tone = "light",
   className = "",
+  showCaption = true,
 }: {
   tone?: "light" | "embedded";
   className?: string;
+  /** Off where the caption is shown as a label over the demo instead. */
+  showCaption?: boolean;
 }) {
   const embedded = tone === "embedded";
   const hintId = useId();
@@ -109,8 +112,9 @@ export function ReorderDemo({
   function onPointerDown(e: PointerEvent<HTMLButtonElement>, id: string) {
     if (e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    const axis = window.matchMedia("(min-width: 640px)").matches ? "x" : "y";
+    // Horizontal when the nodes sit side by side (the demo is wide enough), vertical otherwise.
     const rects = order.map((o) => nodes.current.get(o)!.getBoundingClientRect());
+    const axis = rects[1].left - rects[0].left > rects[1].top - rects[0].top ? "x" : "y";
     const centers = rects.map((r) => (axis === "x" ? r.left + r.width / 2 : r.top + r.height / 2));
     drag.current = { id, axis, start: axis === "x" ? e.clientX : e.clientY, moved: false, centers, step: centers[1] - centers[0] };
   }
@@ -191,7 +195,7 @@ export function ReorderDemo({
         touched.current = true;
         setNudge(false);
       }}
-      className={`${
+      className={`@container ${
         embedded
           ? "bg-white px-[4%] pt-1 pb-5"
           : "rounded-[18px] border border-hair bg-white p-4 shadow-[0_30px_56px_-26px_rgb(80_30_50/0.5)] sm:p-5 sm:px-6"
@@ -210,18 +214,18 @@ export function ReorderDemo({
         </button>
       </div>
 
-      <div className={`relative ${embedded ? "mt-4 sm:mt-2" : "mt-7 sm:mt-9"}`}>
+      <div className={`relative ${embedded ? "mt-4 @sm:mt-2" : "mt-7 @sm:mt-9"}`}>
         {/* Track: muted behind all three nodes, pink from node 1 to node 2 (progress so far).
             Horizontal from 640px (node centres at 1/6, 1/2, 5/6), vertical below. */}
-        <div aria-hidden="true" className={`absolute top-[22px] bottom-[22px] left-[20px] w-1 rounded-full bg-[#E9E6EC] sm:top-[20px] sm:right-[16.67%] sm:bottom-auto sm:left-[16.67%] sm:h-1 sm:w-auto`} />
-        <div aria-hidden="true" className={`absolute top-[22px] left-[20px] h-[calc(50%-22px)] w-1 rounded-full bg-[#E0457B] sm:top-[20px] sm:left-[16.67%] sm:h-1 sm:w-[33.33%]`} />
+        <div aria-hidden="true" className={`absolute top-[22px] bottom-[22px] left-[20px] w-1 rounded-full bg-[#E9E6EC] @sm:top-[20px] @sm:right-[16.67%] @sm:bottom-auto @sm:left-[16.67%] @sm:h-1 @sm:w-auto`} />
+        <div aria-hidden="true" className={`absolute top-[22px] left-[20px] h-[calc(50%-22px)] w-1 rounded-full bg-[#E0457B] @sm:top-[20px] @sm:left-[16.67%] @sm:h-1 @sm:w-[33.33%]`} />
 
-        <ol aria-label={D.listLabel} className="relative grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-0">
+        <ol aria-label={D.listLabel} className="relative grid grid-cols-1 gap-6 @sm:grid-cols-3 @sm:gap-0">
           {order.map((id, slot) => {
             const status = D.statuses[slot];
             const lifted = dragging === id;
             return (
-              <li key={id} className="flex sm:justify-center">
+              <li key={id} className="flex @sm:justify-center">
                 <button
                   ref={(el) => {
                     if (el) nodes.current.set(id, el);
@@ -234,7 +238,7 @@ export function ReorderDemo({
                   onPointerUp={onPointerUp}
                   onPointerCancel={onPointerUp}
                   onKeyDown={(e) => onKeyDown(e, id)}
-                  className={`group relative flex cursor-grab touch-none items-center gap-4 rounded-2xl text-left select-none active:cursor-grabbing sm:flex-col sm:gap-3 sm:text-center ${
+                  className={`group relative flex cursor-grab touch-none items-center gap-4 rounded-2xl text-left select-none active:cursor-grabbing @sm:flex-col @sm:gap-3 @sm:text-center ${
                     lifted ? "z-10" : ""
                   } ${nudge && slot === 1 ? "reorder-nudge" : ""}`}
                 >
@@ -242,7 +246,7 @@ export function ReorderDemo({
                     <span
                       aria-hidden="true"
                       onAnimationEnd={() => setNudge(false)}
-                      className="reorder-hint pointer-events-none absolute -top-7 left-12 font-hand text-[1.25rem] leading-none font-semibold whitespace-nowrap text-accent-deep sm:left-1/2 sm:ml-8"
+                      className="reorder-hint pointer-events-none absolute -top-7 left-12 font-hand text-[1.25rem] leading-none font-semibold whitespace-nowrap text-accent-deep @sm:left-1/2 @sm:ml-8"
                     >
                       {D.nudge}
                     </span>
@@ -276,13 +280,15 @@ export function ReorderDemo({
         </ol>
       </div>
 
-      <p
-        className={
-          embedded ? "mt-5 text-center text-[13px] text-fg-2" : "mt-5 border-t border-hair pt-3 text-sm text-fg-2"
-        }
-      >
-        {D.caption}
-      </p>
+      {showCaption && (
+        <p
+          className={
+            embedded ? "mt-5 text-center text-[13px] text-fg-2" : "mt-5 border-t border-hair pt-3 text-sm text-fg-2"
+          }
+        >
+          {D.caption}
+        </p>
+      )}
       <p id={hintId} className="sr-only">
         {D.hint}
       </p>

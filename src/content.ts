@@ -56,18 +56,6 @@ export const images = {
     width: 591,
     height: 560,
   },
-  kbtCatalogue: {
-    src: "/kbt/kbt-catalogue.jpg",
-    alt: "KBT catalogue on a phone: “Find your size before you buy.” above a grid of Hajruss Summer 2026 shirts, each with a “Find my size” button.",
-    width: 600,
-    height: 1298,
-  },
-  kbtSizeResult: {
-    src: "/kbt/kbt-size-result.jpg",
-    alt: "KBT size result for a long sleeve black shirt: “Size M”, a note that size L also fits for a roomier feel, and chest rated Good, bicep More fitted.",
-    width: 600,
-    height: 1298,
-  },
   // Cropped (top 640px only, nothing edited) from kbt-closest-size.jpg, which is kept: the older Hajruss
   // version also suggested a second size here, which contradicts "outside the range".
   kbtOutsideRange: {
@@ -77,17 +65,30 @@ export const images = {
     height: 640,
   },
   // Cropped from kbt-size-result.jpg: the real "Fit by body area" card.
+  // "How it works" crops (600×640, nothing edited) from the full screens above and below.
+  kbtStepScan: {
+    src: "/kbt/kbt-step-scan.jpg",
+    alt: "KBT body scan intro: “Find your perfect fit in one quick scan.”, with tips to use a well-lit space, leave room to step back and wear close-fitting clothing.",
+    width: 600,
+    height: 640,
+  },
+  kbtStepSize: {
+    src: "/kbt/kbt-step-size.jpg",
+    alt: "KBT size result: “Size M”, “Want it roomier? Size L also fits.”, and fit by body area: chest Good, bicep More fitted.",
+    width: 600,
+    height: 640,
+  },
+  kbtStepBrand: {
+    src: "/kbt/kbt-step-brand.jpg",
+    alt: "KBT return screen: Long Sleeve Black Shirt (2026), recommended size M, also consider size L, and a “Buy on Hajruss” button.",
+    width: 600,
+    height: 640,
+  },
   kbtFitByArea: {
     src: "/kbt/kbt-fit-by-area.jpg",
     alt: "KBT “Fit by body area” card: chest Good, bicep More fitted.",
     width: 564,
     height: 196,
-  },
-  kbtFitDetails: {
-    src: "/kbt/kbt-fit-details.jpg",
-    alt: "KBT fit details screen: tabs for the recommended size M and alternate size L above the 3D figure, with chest and bicep fit labels.",
-    width: 600,
-    height: 1298,
   },
   kbtProduct: {
     src: "/kbt/kbt-product.jpg",
@@ -95,41 +96,18 @@ export const images = {
     width: 600,
     height: 1334,
   },
-  kbtBackToBrand: {
-    src: "/kbt/kbt-back-to-brand.jpg",
-    alt: "KBT “Return to Hajruss” screen: the black shirt with the recommended size M, “Also consider size L”, and a “Buy on Hajruss” button.",
-    width: 600,
-    height: 1334,
+  // "How it works" crops (square, nothing edited) from the step screenshots.
+  fiddlieStepImportCrop: {
+    src: "/fiddlie/fiddlie-step-import-crop.jpg",
+    alt: "Fiddlie proposal import, extracted side: a “hardware” workstream with the milestone “Project commences” and its agreed deliverable “Signed service agreement”.",
+    width: 342,
+    height: 342,
   },
-  fiddlieStepImport: {
-    src: "/fiddlie/fiddlie-step-import.jpg",
-    alt: "Fiddlie proposal import: the proposal text on the left and the extracted workstreams, milestones and agreed deliverables on the right, ready to review.",
-    width: 1400,
-    height: 787,
-  },
-  fiddlieStepTimeline: {
-    src: "/fiddlie/fiddlie-step-timeline.jpg",
-    alt: "Fiddlie workstream editor: a phase timeline with “service agreement signed” complete, “UX designs approved” in progress, and two parallel upcoming milestones.",
-    width: 1400,
-    height: 787,
-  },
-  fiddlieStepShare: {
-    src: "/fiddlie/fiddlie-step-share-dialog.jpg",
-    alt: "Fiddlie “share with client” dialog with three choices: post an update, share files, or request feedback.",
-    width: 1400,
-    height: 787,
-  },
-  fiddlieStepFeedback: {
-    src: "/fiddlie/fiddlie-step-feedback.jpg",
-    alt: "Fiddlie feedback tab on a milestone: a direction waiting for client feedback, the attached file version, and a box for the team's response.",
-    width: 1400,
-    height: 787,
-  },
-  fiddlieStepHandover: {
-    src: "/fiddlie/fiddlie-step-handover.jpg",
-    alt: "Fiddlie deliverables tab: “handover complete” with a full progress bar, above a handover checklist of delivered and optional items.",
-    width: 1400,
-    height: 787,
+  fiddlieStepHandoverCrop: {
+    src: "/fiddlie/fiddlie-step-handover-crop.jpg",
+    alt: "Fiddlie deliverables: “handover complete.” with a full progress bar, above the handover checklist with “All primary deliverables delivered” ticked.",
+    width: 400,
+    height: 400,
   },
   fiddlieProgress: {
     src: "/fiddlie/fiddlie-progress.jpg",
@@ -632,17 +610,11 @@ export const footer = {
 
 export type CaseBlock = {
   title: string;
-  /** What the shopper, team or client sees (plain body text, no label). */
-  lead: string;
-  /** The engineering underneath. */
-  built: string;
-  /** Leave out for a step whose screenshot isn't ready yet: the device shows an empty screen. */
+  /** One line, led by what I built. */
+  text: string;
+  /** A crop of the real screen for this step (leave out when the step shows a demo). */
   image?: Img;
-  /** Show the whole screenshot instead of cropping it: letterboxed in a browser frame, top-aligned in a phone. */
-  contain?: boolean;
-  /** The screen colour around a contained screenshot (the app's own background). */
-  screenBg?: string;
-  /** Small interactive demo under the step text (the "pins" demo becomes the screen if the step has no image). */
+  /** A small live demo shown instead of a screenshot. */
   demo?: "reorder" | "pins";
 };
 
@@ -653,8 +625,8 @@ export type CaseStudy = {
   intro: string;
   pills: string[];
   facts: { title: string; text: string }[];
-  /** Device used by the "How it works" demo. */
-  device: "phone" | "browser";
+  /** Ratio of the step visuals in "How it works" (the crops share one size per page). */
+  stepAspect: string;
   blocks: CaseBlock[];
   stack: string;
   /** Optional muted line under the stack bar. */
@@ -672,6 +644,8 @@ export const fiddlieDemos = {
   reorder: {
     eyebrow: "PRODUCT DESIGN · WORKSTREAM",
     caption: "Try it: drag a milestone to reorder",
+    /** Shorter label over the demo in a "How it works" step (Undo shares its row). */
+    label: "Try it: drag a milestone",
     /** Handwritten hint by the middle milestone, once, on the home card. */
     nudge: "drag me",
     undo: "Undo",
@@ -695,7 +669,6 @@ export const fiddlieDemos = {
 export const caseStudyLabels = {
   back: "← All work",
   howItWorks: "How it works",
-  whatIBuilt: "What I built",
   alsoBuilt: "Also built",
   prevStep: "Previous step",
   nextStep: "Next step",
@@ -738,33 +711,27 @@ export const fiddlieCase: CaseStudy & {
       text: "Database design to deployment: the schema and access rules, the studio and client sides, and file storage, working directly with the founder.",
     },
   ],
-  device: "browser",
+  stepAspect: "1 / 1",
   blocks: [
     {
       title: "Paste a proposal, get a plan.",
-      lead: "Upload the PDF and the portal pulls out workstreams, milestones and deliverables to review.",
-      built: "Every agreed deliverable becomes a suggested handover item.",
-      image: images.fiddlieStepImport,
+      text: "The PDF's workstreams, milestones and deliverables come out ready to review, and every agreed deliverable becomes a suggested handover item.",
+      image: images.fiddlieStepImportCrop,
     },
     {
       title: "Plan in lanes.",
-      lead: "Drag milestones across a stage timeline to reorder or regroup them.",
-      built: "Keyboard moves, undo, saved on every move, and no gaps allowed.",
-      image: images.fiddlieStepTimeline,
+      text: "Milestones drag across a stage timeline, with keyboard moves, undo, a save on every move, and no gaps allowed.",
       demo: "reorder",
     },
     {
       title: "Feedback in rounds.",
-      lead: "Clients pin comments on images and PDFs and pick between concepts. Round 2 builds on round 1.",
-      built: "Comments are tied to an exact file version, so they never land on the wrong draft.",
-      image: images.fiddlieStepFeedback,
+      text: "Clients pin comments on images and PDFs, each tied to an exact file version, so feedback never lands on the wrong draft.",
       demo: "pins",
     },
     {
       title: "One-click handover.",
-      lead: "Every file is versioned. Mark a deliverable ready and hand it over in one click.",
-      built: "Each deliverable locks to the version that was agreed.",
-      image: images.fiddlieStepHandover,
+      text: "Each deliverable locks to the version that was agreed, and hands over in one click.",
+      image: images.fiddlieStepHandoverCrop,
     },
   ],
   alsoBuilt: [
@@ -833,34 +800,27 @@ export const kbtCase: CaseStudy & {
       text: "Bodygram's scanner supplies the body measurements. I lead everything after that: the fit rules and engine, the recommendation API, the shopper flow, the Shopify widget and the deployment.",
     },
   ],
-  device: "phone",
+  stepAspect: "600 / 640",
   blocks: [
     {
       title: "Scan once.",
-      lead: "Scan with your phone from any product. On a laptop, a QR code hands you over.",
-      built: "One scan covers the whole visit and survives a refresh.",
-      image: images.kbtCatalogue,
+      text: "One scan covers the whole visit and survives a refresh, and a QR code hands laptop shoppers to their phone.",
+      image: images.kbtStepScan,
     },
     {
       title: "Your size, and a backup.",
-      lead: "Your best size, a roomier option, and how it fits each area.",
-      built: "Each size is checked on the areas that matter for that garment, with rules for each garment type.",
-      image: images.kbtSizeResult,
+      text: "Each size is checked on the areas that matter for that garment, so you get your best size, a roomier option, and how it fits each area.",
+      image: images.kbtStepSize,
     },
     {
       title: "Honest when it can't tell.",
-      lead: "If a scan is unreadable or misses an area the garment needs, it says so and asks you to scan again. Outside the size range, it shows the closest size and says how it will fit.",
-      built: "The engine stops rather than guessing when a measurement is missing.",
+      text: "The engine stops rather than guessing when a measurement is missing; outside the size range, it shows the closest size and says it's outside the fit range.",
       image: images.kbtOutsideRange,
-      // The crop is shorter than a phone screen: show it at the top, on the app's own background.
-      contain: true,
-      screenBg: "#f6f3ee",
     },
     {
       title: "Back to the brand.",
-      lead: "One tap to the brand's store with your size.",
-      built: "17 Hajruss products and 90 variant SKUs matched to their fit rules.",
-      image: images.kbtBackToBrand,
+      text: "17 Hajruss products and 90 variant SKUs are matched to their fit rules, so one tap takes you back to the store with your size.",
+      image: images.kbtStepBrand,
     },
   ],
   alsoBuilt: [
