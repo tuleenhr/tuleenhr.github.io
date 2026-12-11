@@ -268,11 +268,13 @@ section[id],
     display: none;
   }
   .how[data-enhanced] .how-step {
-    flex: 0 0 85vw;
+    /* Each card keeps its own height, and the next one peeks in by about 1.5rem. */
+    flex: 0 0 calc(100% - 2.5rem);
+    align-self: flex-start;
     scroll-snap-align: start;
-    border: 1px solid var(--color-line-dark);
     border-radius: 24px;
-    background: #161618;
+    background: #fff;
+    box-shadow: var(--shadow-rest);
     padding: 1.25rem;
   }
   .how[data-enhanced] .how-text {

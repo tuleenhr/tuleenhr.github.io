@@ -3,22 +3,22 @@ import type { ReactNode } from "react";
 import type { BrowserShot } from "@/content";
 import { RoleTag } from "./ui";
 
-/** Simple browser window chrome: thin border, three neutral dots, ~16px radius. */
+/** Browser window chrome in the homepage's style: white, soft lift shadow, a pale title bar with three dots. */
 export function BrowserChrome({
   children,
-  onDark = false,
   className = "",
 }: {
   children: ReactNode;
+  /** @deprecated The case studies are light now; kept so older callers still compile. */
   onDark?: boolean;
   className?: string;
 }) {
   return (
-    <div className={`overflow-hidden rounded-2xl border bg-panel ${onDark ? "border-cream/80" : "border-ink-text/80"} ${className}`}>
-      <div aria-hidden="true" className="flex h-6 items-center gap-1.5 border-b border-ink-text/10 bg-[#ece6dd] px-3">
-        <span className="size-2 rounded-full bg-ink-text/25" />
-        <span className="size-2 rounded-full bg-ink-text/25" />
-        <span className="size-2 rounded-full bg-ink-text/25" />
+    <div className={`overflow-hidden rounded-[14px] bg-white shadow-[var(--shadow-lift)] ${className}`}>
+      <div aria-hidden="true" className="flex h-7 items-center gap-1.5 border-b border-hair bg-[#f6f5f8] px-3.5">
+        <span className="size-2 rounded-full bg-[#d6d3da]" />
+        <span className="size-2 rounded-full bg-[#d6d3da]" />
+        <span className="size-2 rounded-full bg-[#d6d3da]" />
       </div>
       {children}
     </div>

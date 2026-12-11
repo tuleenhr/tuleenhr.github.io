@@ -79,7 +79,7 @@ export function HowItWorks({ steps, device }: { steps: CaseBlock[]; device: Devi
           <DeviceScreens steps={steps} device={device} active={active} />
           <ol aria-hidden="true" className="mt-6 flex justify-center gap-2">
             {steps.map((s, i) => (
-              <li key={s.title} className={`h-1.5 w-8 rounded-full ${i === active ? "bg-lilac" : "bg-cream/20"}`} />
+              <li key={s.title} className={`h-1.5 w-8 rounded-full ${i === active ? "bg-accent-deep" : "bg-[#d9d5e3]"}`} />
             ))}
           </ol>
         </div>
@@ -88,7 +88,7 @@ export function HowItWorks({ steps, device }: { steps: CaseBlock[]; device: Devi
       <div className="min-w-0">
         {enhanced && (
           <div className="how-nav mb-5 items-center justify-between">
-            <p className="font-mono text-sm text-muted-dark" aria-live="polite">
+            <p className="font-mono text-sm text-fg-2" aria-live="polite">
               {active + 1} / {steps.length}
             </p>
             <div className="flex gap-2">
@@ -97,7 +97,7 @@ export function HowItWorks({ steps, device }: { steps: CaseBlock[]; device: Devi
                 onClick={() => goTo(active - 1)}
                 disabled={active === 0}
                 aria-label={L.prevStep}
-                className="flex size-10 items-center justify-center rounded-full border-2 border-cream/70 disabled:opacity-35"
+                className="flex size-10 items-center justify-center rounded-full border border-fg/25 bg-white disabled:opacity-35"
               >
                 <ArrowLeft className="size-4" aria-hidden="true" />
               </button>
@@ -106,7 +106,7 @@ export function HowItWorks({ steps, device }: { steps: CaseBlock[]; device: Devi
                 onClick={() => goTo(active + 1)}
                 disabled={active === steps.length - 1}
                 aria-label={L.nextStep}
-                className="flex size-10 items-center justify-center rounded-full border-2 border-cream/70 disabled:opacity-35"
+                className="flex size-10 items-center justify-center rounded-full border border-fg/25 bg-white disabled:opacity-35"
               >
                 <ArrowRight className="size-4" aria-hidden="true" />
               </button>
@@ -122,14 +122,14 @@ export function HowItWorks({ steps, device }: { steps: CaseBlock[]; device: Devi
                 <DemoCaption step={s} />
               </div>
               <div className="how-text">
-                <p className="font-mono text-3xl text-lilac lg:text-4xl">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-3 font-display text-[1.6rem] leading-[1.1] lg:text-[2rem]">{s.title}</h3>
-                <p className="mt-4 text-lg leading-relaxed text-cream">{s.lead}</p>
-                <div className="mt-5 border-l-2 border-lilac pl-4">
-                  <p className="font-mono text-xs tracking-[0.18em] text-muted-dark uppercase">{L.whatIBuilt}</p>
-                  <p className="mt-1.5 text-lg leading-relaxed text-cream/80">{s.built}</p>
+                <p className="font-mono text-2xl text-accent-deep lg:text-3xl">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-2 text-[1.6rem] leading-[1.1] font-bold tracking-[-0.03em] lg:text-[1.9rem]">{s.title}</h3>
+                <p className="mt-3 text-[17px] leading-relaxed text-[#4a4552]">{s.lead}</p>
+                <div className="mt-5 border-l-2 border-accent pl-4">
+                  <p className="font-mono text-[11.5px] tracking-[0.08em] text-fg-2 uppercase">{L.whatIBuilt}</p>
+                  <p className="mt-1 text-[17px] leading-relaxed text-fg">{s.built}</p>
                 </div>
-                {s.demo === "reorder" && <ReorderDemo />}
+                {s.demo === "reorder" && <ReorderDemo tone="light" />}
                 {s.demo === "pins" && s.image && <PinCard />}
               </div>
             </li>
@@ -150,13 +150,13 @@ function SingleScreen({ step, device }: { step: CaseBlock; device: Device }) {
   const img = step.image;
   if (device === "phone") {
     return (
-      <PhoneFrame onDark className="mx-auto w-[min(56vw,250px)]" screenStyle={{ aspectRatio: "600 / 1298" }}>
+      <PhoneFrame className="mx-auto w-[min(56vw,250px)]" screenStyle={{ aspectRatio: "600 / 1298" }}>
         {img && <Image src={img.src} alt={img.alt} fill sizes="250px" className="object-cover object-top" />}
       </PhoneFrame>
     );
   }
   return (
-    <BrowserChrome onDark>
+    <BrowserChrome>
       {/* An empty cream screen until the step has a screenshot */}
       <div className="relative aspect-[16/10] bg-cream">
         {step.demo === "pins" && !img && <PinDemo />}
@@ -178,12 +178,12 @@ function SingleScreen({ step, device }: { step: CaseBlock; device: Device }) {
 function PinCard() {
   return (
     <div className="mt-6 max-w-[380px]">
-      <BrowserChrome onDark>
+      <BrowserChrome>
         <div className="relative aspect-[16/10] bg-cream">
           <PinDemo />
         </div>
       </BrowserChrome>
-      <p className="mt-3 font-mono text-xs text-muted-dark">{fiddlieDemos.pins.caption}</p>
+      <p className="mt-3 font-mono text-xs text-fg-2">{fiddlieDemos.pins.caption}</p>
     </div>
   );
 }
@@ -191,7 +191,7 @@ function PinCard() {
 /** Caption under a screen that holds a demo. */
 function DemoCaption({ step }: { step: CaseBlock }) {
   if (step.demo !== "pins" || step.image) return null;
-  return <p className="mt-3 text-center font-mono text-xs text-muted-dark">{fiddlieDemos.pins.caption}</p>;
+  return <p className="mt-3 text-center font-mono text-xs text-fg-2">{fiddlieDemos.pins.caption}</p>;
 }
 
 /**
@@ -230,14 +230,14 @@ function DeviceScreens({ steps, device, active }: { steps: CaseBlock[]; device: 
   );
   if (device === "phone") {
     return (
-      <PhoneFrame onDark className="mx-auto w-[280px]" screenStyle={{ aspectRatio: "600 / 1298" }}>
+      <PhoneFrame className="mx-auto w-[280px]" screenStyle={{ aspectRatio: "600 / 1298" }}>
         {layers}
       </PhoneFrame>
     );
   }
   return (
     <>
-      <BrowserChrome onDark>
+      <BrowserChrome>
         <div className="relative aspect-[16/10] bg-cream">
           {layers}
           {demoLayers}
