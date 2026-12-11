@@ -8,10 +8,18 @@ import { nav, site } from "@/content";
 import { ButtonLink } from "./ButtonLink";
 import { ResumeMenu } from "./ResumeMenu";
 
-/** Compact light nav. On the home page it underlines the section in view. */
-export function Nav({ home = false }: { home?: boolean }) {
+/**
+ * Compact light nav. On the home page it underlines the section in view. It shrinks a little (and gets
+ * its bottom line) once the page scrolls; the availability dot by the name shows once the hero (which
+ * says the same thing) is out of sight, and on every other page. With `progress` (case studies), a thin
+ * line along its bottom edge fills as you read.
+ */
+export function Nav({ home = false, progress = false }: { home?: boolean; progress?: boolean }) {
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(!home);
+  const meter = useRef<HTMLDivElement>(null);
   // The section last picked from the nav. It stays underlined while it's on the line, even where
   // two sections share a row (About and Journey from 768px), until the visitor scrolls it away.
   const chosen = useRef<string | null>(null);
@@ -83,15 +91,64 @@ export function Nav({ home = false }: { home?: boolean }) {
     return () => window.removeEventListener("resize", measure);
   }, [active]);
 
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 8);
+      if (home) {
+        const title = document.getElementById("hero-title");
+        setPastHero(!!title && title.getBoundingClientRect().bottom < 64);
+      }
+      if (progress && meter.current) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        meter.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [home, progress]);
+
   const hrefFor = (id: string) => (home ? `#${id}` : `/#${id}`);
 
   return (
     // Same container as every section (px-4/sm:px-8 outside, max-w-[1344px] inside) so the wordmark lines up with content.
-    <header className="theme-light sticky top-0 z-50 border-b border-hair bg-page/90 px-5 backdrop-blur-md sm:px-8 xl:px-12">
-      <nav aria-label="Main" className="mx-auto flex h-16 max-w-[1344px] items-center justify-between gap-4">
-        <Link href="/" className="text-[17px] font-bold tracking-[-0.01em]">
-          {site.name}
-        </Link>
+    <header
+      className={`theme-light sticky top-0 z-50 border-b bg-page/90 px-5 backdrop-blur-md transition-colors sm:px-8 xl:px-12 ${
+        scrolled || open ? "border-hair" : "border-transparent"
+      }`}
+    >
+      <nav
+        aria-label="Main"
+        className={`mx-auto flex max-w-[1344px] items-center justify-between gap-4 motion-safe:transition-[height] motion-safe:duration-200 ${
+          scrolled ? "h-[52px]" : "h-16"
+        }`}
+      >
+        <div className="flex min-w-0 items-center gap-3">
+          <Link href="/" className="text-[17px] font-bold tracking-[-0.01em] whitespace-nowrap">
+            {site.name}
+          </Link>
+          {/* Availability, once the hero's own line is out of sight: a dot, with the words from 1024px. */}
+          <span
+            aria-hidden={!pastHero}
+            title={nav.status}
+            className={`hidden items-center gap-1.5 rounded-full bg-white px-2 py-1 text-[12.5px] font-semibold whitespace-nowrap text-[#2f6b4c] shadow-[var(--shadow-rest)] transition-opacity duration-300 sm:inline-flex lg:px-2.5 ${
+              pastHero ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
+          >
+            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-go shadow-[0_0_0_3px_rgb(52_199_123/0.18)]" />
+            <span className="sr-only lg:not-sr-only">{nav.statusShort}</span>
+          </span>
+        </div>
 
         <ul ref={links} className="relative hidden items-center gap-7 md:flex">
           {nav.links.map((l) => {
@@ -129,9 +186,12 @@ export function Nav({ home = false }: { home?: boolean }) {
         </ul>
 
         <div className="flex items-center gap-4">
-          <ButtonLink href={hrefFor(nav.cta.id)} size="sm" variant="primary">
-            {nav.cta.label}
-          </ButtonLink>
+          {/* On phones the open menu has its own Contact button, so this one steps aside. */}
+          <span className={open ? "max-md:hidden" : ""}>
+            <ButtonLink href={hrefFor(nav.cta.id)} size="sm" variant="primary">
+              {nav.cta.label}
+            </ButtonLink>
+          </span>
           <button
             type="button"
             className="inline-flex size-10 items-center justify-center rounded-full border border-hair bg-white md:hidden"
@@ -145,7 +205,7 @@ export function Nav({ home = false }: { home?: boolean }) {
         </div>
       </nav>
 
-      <div id="mobile-menu" hidden={!open} className="-mx-5 border-t border-hair px-5 sm:-mx-8 sm:px-8 md:hidden">
+      <div id="mobile-menu" hidden={!open} className="mobile-menu -mx-5 border-t border-hair px-5 sm:-mx-8 sm:px-8 md:hidden">
         <ul className="mx-auto max-w-[1344px] py-2">
           {nav.links.map((l) => (
             <li key={l.id}>
@@ -155,34 +215,53 @@ export function Nav({ home = false }: { home?: boolean }) {
                   chosen.current = l.id;
                   setOpen(false);
                 }}
-                className="flex items-center justify-between py-3 text-xl font-bold tracking-[-0.01em]"
+                className="flex items-center justify-between py-3 text-2xl font-bold tracking-[-0.02em]"
               >
                 {l.label}
-                {active === l.id && <span aria-hidden="true" className="h-[2px] w-5 rounded-full bg-accent" />}
+                {active === l.id && <span aria-hidden="true" className="h-[3px] w-6 rounded-full bg-accent" />}
               </a>
             </li>
           ))}
-          {site.resumes.map((r) => (
-            <li key={r.href}>
+        </ul>
+        <div className="mx-auto grid max-w-[1344px] gap-3 border-t border-hair py-4">
+          <div className="grid grid-cols-2 gap-2">
+            {site.resumes.map((r) => (
               <a
+                key={r.href}
                 href={r.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between py-3 text-base font-medium text-fg-2"
+                className="flex min-h-11 items-center justify-center gap-1 rounded-full border border-fg/25 bg-white px-2 text-[13px] font-semibold whitespace-nowrap"
               >
                 {r.label}
                 <span aria-hidden="true">↗</span>
                 <span className="sr-only">(PDF, opens in a new tab)</span>
               </a>
-            </li>
-          ))}
-        </ul>
-        <p className="mx-auto flex max-w-[1344px] items-center gap-2 border-t border-hair py-4 text-sm text-fg-2">
-          <span aria-hidden="true" className="size-2 rounded-full bg-go" />
-          {nav.status}
-        </p>
+            ))}
+          </div>
+          <a
+            href={hrefFor(nav.cta.id)}
+            onClick={() => {
+              chosen.current = null;
+              setOpen(false);
+            }}
+            className="flex min-h-12 items-center justify-center rounded-full bg-fg text-base font-semibold text-page"
+          >
+            {nav.cta.label}
+          </a>
+          <p className="flex items-center justify-center gap-2 pt-1 text-sm text-fg-2">
+            <span aria-hidden="true" className="size-2 rounded-full bg-go" />
+            {nav.status}
+          </p>
+        </div>
       </div>
+
+      {progress && (
+        <div aria-hidden="true" className="absolute inset-x-0 -bottom-px h-[2px]">
+          <div ref={meter} className="h-full origin-left bg-accent" style={{ transform: "scaleX(0)" }} />
+        </div>
+      )}
     </header>
   );
 }

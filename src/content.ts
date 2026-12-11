@@ -47,6 +47,8 @@ export const nav = {
   resume: "Résumé",
   // TODO(Tuleen): confirm the availability wording (and whether to mention ML roles).
   status: "Looking for a summer 2027 internship",
+  /** The header's availability pill, from 1024px once the hero is out of sight. */
+  statusShort: "Summer 2027 internships",
   cta: { label: "Contact", id: "contact" },
   menu: { open: "Open menu", close: "Close menu" },
 };
@@ -202,7 +204,6 @@ export const intro = {
   /** The KBT stage beside the name: the app card's header says whose it is and that it launched with Hajruss. */
   stage: {
     title: "KBT",
-    role: "My startup",
     status: { label: "Launched with Hajruss", href: liveKbtUrl },
     /** The one handwritten note, by the S / M / L control. */
     note: "my startup — pick a size",
@@ -520,7 +521,6 @@ export const work = {
       { title: "Recipe discovery", art: "recipes", tone: "peach" },
     ] as const,
     /** The explorer's tile shows real data, so it's labelled as such instead of "Illustration". */
-    realData: "Real data · NO₂, 2023",
     /** The map's colour scale (from mapno22023.csv: annual mean, µg/m³; 2nd–98th percentile). */
     no2Scale: { label: "Annual mean NO₂, 1 km grid", low: "8", high: "25 µg/m³" },
     /**

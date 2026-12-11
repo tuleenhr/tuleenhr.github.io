@@ -47,7 +47,7 @@ export function CaseStudyLayout({
   return (
     <>
       <SkipLink />
-      <Nav />
+      <Nav progress />
       <main id="top" tabIndex={-1} className="theme-light outline-none">
         <div className="px-5 sm:px-8 xl:px-12">
           <div className="mx-auto max-w-[1240px]">

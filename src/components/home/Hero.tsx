@@ -64,7 +64,6 @@ export function Hero() {
             <div className="relative z-10 translate-y-6 -rotate-1 rounded-[24px] bg-white p-3 shadow-[var(--shadow-lift)] sm:translate-y-12 sm:-rotate-[1.5deg] sm:rounded-[28px]">
               <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 px-1.5 pt-1">
                 <span className="text-xl font-bold tracking-[-0.03em]">{s.title}</span>
-                <span className="text-sm text-fg-2">{s.role}</span>
                 <a
                   href={s.status.href}
                   target="_blank"

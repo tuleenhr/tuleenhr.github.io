@@ -57,15 +57,7 @@ export function MoreProjects() {
                   {t.art === "heatmap" && <Heatmap />}
                   {t.art === "recipes" && <Recipes />}
                   {t.art === "eventStudy" && <EventStudy />}
-                  {(t.art === "heatmap" || t.art === "eventStudy") && (
-                    <span
-                      className={`absolute bottom-2 text-xs ${c.tag} ${
-                        t.art === "heatmap" ? "left-2.5 rounded-full bg-white/92 px-2 py-0.5 font-semibold" : "right-3"
-                      }`}
-                    >
-                      {t.art === "heatmap" ? m.realData : m.eventStudy.label}
-                    </span>
-                  )}
+                  {t.art === "eventStudy" && <span className={`absolute right-3 bottom-2 text-xs ${c.tag}`}>{m.eventStudy.label}</span>}
                 </div>
                 {/* Under the picture: what it is (illustration), or how to read it (the two real ones). */}
                 <div className={`mt-2 text-[12.5px] leading-snug ${c.ink}`}>
