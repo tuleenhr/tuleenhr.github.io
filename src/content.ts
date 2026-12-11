@@ -20,10 +20,8 @@ export const site = {
     "Software engineer looking for a summer 2027 internship. Co-founder of KBT, launched with Hajruss; sole developer of Fiddlie's client portal. Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
   email: "tuleenhr@gmail.com",
   resume: "/docs/resume.pdf",
-  resumes: [
-    { label: "UK CV (A4)", href: "/docs/cv-uk.pdf" },
-    { label: "US résumé (Letter)", href: "/docs/resume.pdf" },
-  ],
+  /** Secondary: a plain link in the Contact section only. Résumé buttons everywhere go to `resume`. */
+  cvUk: { label: "UK CV (A4)", href: "/docs/cv-uk.pdf" },
   /** Public repo for this site. Leave empty and the footer shows no source link. */
   sourceUrl: "",
   copyright: "© 2026 Tuleen Rowaihy",

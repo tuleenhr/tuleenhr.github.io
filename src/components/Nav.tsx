@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { SCROLL_END, SCROLL_START } from "@/lib/scrollToTarget";
 import { nav, site } from "@/content";
 import { ButtonLink } from "./ButtonLink";
-import { ResumeMenu } from "./ResumeMenu";
+import { ResumeLink } from "./ResumeLink";
 
 /**
  * Compact light nav. On the home page it underlines the section in view. It shrinks a little (and gets
@@ -181,7 +181,7 @@ export function Nav({ home = false, progress = false }: { home?: boolean; progre
             />
           )}
           <li>
-            <ResumeMenu label={nav.resume} variant="nav" />
+            <ResumeLink label={nav.resume} variant="nav" />
           </li>
         </ul>
 
@@ -224,22 +224,7 @@ export function Nav({ home = false, progress = false }: { home?: boolean; progre
           ))}
         </ul>
         <div className="mx-auto grid max-w-[1344px] gap-3 border-t border-hair py-4">
-          <div className="grid grid-cols-2 gap-2">
-            {site.resumes.map((r) => (
-              <a
-                key={r.href}
-                href={r.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="flex min-h-11 items-center justify-center gap-1 rounded-full border border-fg/25 bg-white px-2 text-[13px] font-semibold whitespace-nowrap"
-              >
-                {r.label}
-                <span aria-hidden="true">↗</span>
-                <span className="sr-only">(PDF, opens in a new tab)</span>
-              </a>
-            ))}
-          </div>
+          <ResumeLink label={nav.resume} variant="menu" onClick={() => setOpen(false)} />
           <a
             href={hrefFor(nav.cta.id)}
             onClick={() => {
