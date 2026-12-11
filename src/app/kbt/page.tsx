@@ -6,7 +6,7 @@ import { PhoneFrame } from "@/components/PhoneFrame";
 import { PhoneVideo } from "@/components/PhoneVideo";
 import { QrCode } from "@/components/QrCode";
 import { SwipeRow } from "@/components/SwipeRow";
-import { caseStudyLabels, images, kbtCase as study, startup } from "@/content";
+import { caseStudyLabels, kbtCase as study, startup } from "@/content";
 
 export const metadata: Metadata = {
   title: "KBT · Tuleen Rowaihy",
@@ -15,23 +15,17 @@ export const metadata: Metadata = {
 };
 
 export default function KbtPage() {
-  const fig = images.heroFigure;
   const tone = caseTones.kbt;
   return (
     <CaseStudyLayout
       study={study}
       tone={tone}
       heroVisual={
-        // On the lilac stage, as on the homepage: the shopper-flow video, with the fit figure in front of
-        // its lower-right corner from 1024px (stacked below that). The QR sits in the top-right corner.
+        // On the lilac stage, as on the homepage: the shopper-flow video on its own, so nothing covers the
+        // phone's fit ratings (the old fit figure rated a shirt on thigh). The QR sits in the top-right corner.
         <div className="relative">
           <QrCode url={startup.qr.url} caption={startup.qr.caption} captionClassName="text-stage-ink" className="mx-auto mb-6 lg:absolute lg:top-0 lg:right-0 lg:m-0" />
-          <div className="flex flex-col items-center gap-8 lg:flex-row lg:items-start lg:gap-0">
-            <PhoneVideo className="lg:mx-0 lg:shrink-0" />
-            <div className="relative z-10 w-full max-w-[340px] overflow-hidden rounded-[22px] bg-[#f2ede7] shadow-[var(--shadow-lift)] lg:mt-56 lg:-ml-12 lg:w-[270px] lg:max-w-none">
-              <Image src={fig.src} alt={fig.alt} width={fig.width} height={fig.height} loading="eager" sizes="(min-width: 1024px) 270px, 88vw" className="h-auto w-full" />
-            </div>
-          </div>
+          <PhoneVideo className="mx-auto lg:mr-auto lg:ml-6" />
         </div>
       }
       heroAction={

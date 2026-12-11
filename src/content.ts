@@ -50,12 +50,6 @@ export const nav = {
 };
 
 export const images = {
-  heroFigure: {
-    src: "/kbt/kbt-fit-hero.jpg",
-    alt: "KBT's 3D fit figure with each body area labelled: shoulders Fitted, chest Good fit, waist Relaxed, thigh Good fit.",
-    width: 591,
-    height: 560,
-  },
   // Cropped (top 640px only, nothing edited) from kbt-closest-size.jpg, which is kept: the older Hajruss
   // version also suggested a second size here, which contradicts "outside the range".
   kbtOutsideRange: {
