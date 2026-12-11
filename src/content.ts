@@ -401,7 +401,7 @@ export const projects = {
         "Air pollution across 30+ London boroughs, shown as heat maps and charts over time.",
       stack: ["Java", "JavaFX"],
       label: "2025",
-      href: "https://github.com/tuleenhr/PPAassignment4",
+      href: null,
     },
   ] satisfies Project[],
 };
@@ -507,7 +507,7 @@ export const work = {
     subheading: "Smaller and team projects",
     illustration: "Illustration, not a screenshot",
     /** Shown on a tile with no public repository, so it doesn't read as a missing link. */
-    noCode: "Code not public (team project)",
+    noCode: "Code not public",
     // Titles from projects.grid, in display order (recipes last), each with its illustration and colour.
     tiles: [
       { title: "Did legal cannabis stores cut opioid deaths?", art: "eventStudy", tone: "sage" },
