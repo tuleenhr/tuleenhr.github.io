@@ -447,7 +447,7 @@ export const work = {
     id: "fiddlie",
     title: "Fiddlie",
     status: "Delivered",
-    role: "Summer internship",
+    role: "Sole developer",
     duration: "6 weeks",
     dates: "Jul – Aug 2026",
     tagline: "One portal, from the first proposal to the final handover.",
@@ -461,10 +461,13 @@ export const work = {
       "Versioned files and one-click handover",
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase (Postgres)", "Vitest", "Vercel"],
+    // The card leads with two features she built. Access rules and the client rollout are covered in
+    // the case study (the worked example and the outcome), not here.
     summary:
-      "My summer internship: a client portal for a London product studio. The studio plans in workstream lanes; clients follow progress, give feedback and only ever see their own company, enforced by Postgres row-level security. I built it with the founder's feedback throughout, demoed it to the whole team and handed it over; they plan to launch it to clients in early 2027.",
-    /** summary, shortened for phones. */
-    summaryShort: "My summer internship: one client portal for a London product studio, where each client only ever sees their own company. Demoed to the whole team and handed over; they plan to launch it to clients in early 2027.",
+      "In my summer internship I built a client portal for a London product studio. It turns a proposal PDF into a project plan, pulling out the workstreams, milestones and deliverables for the team to review, and it ties every comment to the exact file version, so feedback never lands on the wrong draft.",
+    /** The home card's summary (all sizes). */
+    summaryShort:
+      "In my summer internship I built a client portal for a London product studio. It turns a proposal PDF into a project plan to review, and ties every comment to the exact file version, so feedback never lands on the wrong draft.",
     shortStack: ["Next.js", "Supabase", "TypeScript"],
     /** The one handwritten note on the home card, pointing down at the live timeline. */
     note: "drag, drop, hand over",

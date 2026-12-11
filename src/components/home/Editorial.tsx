@@ -78,7 +78,7 @@ function Fiddlie() {
         </h3>
         {/* Each item stays on one line, so a wrap never splits "6 weeks". */}
         <p className="mt-3 flex flex-wrap gap-x-1.5 text-[15px] font-semibold text-[#7d2a4b]">
-          {[f.status, ...f.role.split(" · "), f.duration].map((item, i, all) => (
+          {[f.status, f.duration, f.role].map((item, i, all) => (
             <span key={item} className="whitespace-nowrap">
               {item}
               {i < all.length - 1 && <span aria-hidden="true"> ·</span>}
