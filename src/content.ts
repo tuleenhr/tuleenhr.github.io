@@ -196,7 +196,7 @@ export const intro = {
   stage: {
     title: "KBT",
     role: "My startup",
-    status: { label: "Live with Hajruss", href: liveKbtUrl },
+    status: { label: "Launched with Hajruss", href: liveKbtUrl },
     /** The one handwritten note, by the S / M / L control. */
     note: "my startup — pick a size",
   },
@@ -376,6 +376,17 @@ export const projects = {
       demo: "sidekick",
     },
     {
+      // COGS 108 (UCSD, Fall 2026), Group 71. Repo is private to the course, so no link. My part, from
+      // the report's CRediT list and git blame: 546 of 827 lines of modules/analysis.py, Analysis 1A
+      // (the main estimate and the pre-trend check), datasets #4–#6.
+      title: "Did legal cannabis stores cut opioid deaths?",
+      description:
+        "A COGS 108 study of 51 US states, 2010–2023. I wrote most of the difference-in-differences analysis, which showed the apparent 11.6% drop began before any store opened.",
+      stack: ["Python", "pandas", "statsmodels"],
+      label: "Team project · 2026",
+      href: null,
+    },
+    {
       title: "Live classroom polling",
       description:
         "Teachers run live sessions and students join with a room code or QR. My parts: the live stats, the points and leaderboard system, and ordering questions.",
@@ -403,8 +414,10 @@ export const projects = {
 };
 
 /* ---------- Featured work (redesign) ----------
-   Facts only from the confirmed list in the redesign brief. No homepage metrics until confirmed:
-   TODO(Tuleen): confirm "17 pilot products", "90 variant SKUs", "650+ automated tests" (on /kbt/ only for now). */
+   Facts only from the confirmed list in the redesign brief. KBT, checked against its repo on 15 Nov 2026:
+   Hajruss is now a demo (D-HJR-DEMO-01), so "launched", not "live pilot"; the Shopify widget and the
+   Fit profile are in development (dev store, flag off); the admin dashboard, Excel import and worker were
+   the contractor's. The test count is from a full run of the platform suite. */
 
 export const work = {
   number: "01",
@@ -415,18 +428,18 @@ export const work = {
   kbt: {
     id: "kbt",
     title: "KBT",
-    status: "Live pilot",
+    status: "Launched",
     role: "Co-founder & CTO",
     dates: "Mar 2026 – now",
     tagline: "Your size for every piece, from one scan.",
-    body: "Fashion brands add a “Check My Fit” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. It's live with our launch partner, Hajruss.",
+    body: "Fashion brands add a “Check My Fit” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. We launched with our first brand, Hajruss, and I'm now turning it into a Shopify app for more brands.",
     myPart:
-      "I lead product and engineering. I built the fit engine, which compares a scan with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow, the brand dashboard and the AWS deployment.",
+      "I lead product and engineering. I built the fit engine, which compares a scan with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow and the AWS deployment. Now I'm building the Shopify widget and a Fit profile shoppers can reuse at other stores.",
     /** body, shortened for phones. */
-    bodyShort: "Shoppers scan once with their phone and get their size for each piece. Live with our launch partner, Hajruss.",
+    bodyShort: "Shoppers scan once with their phone and get their size for each piece. Launched with Hajruss, now becoming a Shopify app.",
     /** The home card's version of myPart (the full one is on /kbt). */
-    myPartShort: "I lead product and engineering, and built the fit engine, the platform API and the AWS deployment.",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Bodygram", "AWS"],
+    myPartShort: "I lead product and engineering, and built the fit engine, the platform API and the Shopify widget.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Bodygram", "Shopify", "AWS"],
     story: { label: "Open the case study", href: "/kbt" },
     live: { label: "Try it live", href: liveKbtUrl },
     qr: { url: liveKbtUrl, caption: "Scan to try it on your phone" },
@@ -500,6 +513,7 @@ export const work = {
     illustration: "Illustration",
     // Titles from projects.grid, in display order (recipes last), each with its illustration and colour.
     tiles: [
+      { title: "Did legal cannabis stores cut opioid deaths?", art: "eventStudy", tone: "sage" },
       { title: "Live classroom polling", art: "polling", tone: "butter" },
       { title: "London air-pollution explorer", art: "heatmap", tone: "sky" },
       { title: "Recipe discovery", art: "recipes", tone: "peach" },
@@ -516,6 +530,26 @@ export const work = {
       labels: [
         { text: "Central London", x: 0.44, y: 0.34 },
         { text: "Heathrow", x: 0.04, y: 0.6 },
+      ],
+    },
+    /**
+     * The study's real event-study estimates for all opioid deaths (results/event_study_opioid.csv, all
+     * cohorts): % change vs the year before sales (-1), by years since legal sales began.
+     */
+    eventStudy: {
+      label: "Real results",
+      opens: "stores open",
+      // pct with its 95% bootstrap CI; -1 is the reference year, 0 by construction.
+      points: [
+        { t: -5, pct: 7.4, lo: -9.9, hi: 29.7 },
+        { t: -4, pct: 15.1, lo: 1.6, hi: 32.0 },
+        { t: -3, pct: 12.1, lo: 3.4, hi: 22.2 },
+        { t: -2, pct: 4.2, lo: -0.4, hi: 9.6 },
+        { t: -1, pct: 0, lo: 0, hi: 0 },
+        { t: 0, pct: -4.3, lo: -8.1, hi: 0.2 },
+        { t: 1, pct: -8.0, lo: -15.5, hi: 1.6 },
+        { t: 2, pct: -17.4, lo: -29.2, hi: 0.4 },
+        { t: 3, pct: -19.0, lo: -33.5, hi: 2.3 },
       ],
     },
     /** Words on the polling illustration (no real session data). */
@@ -868,8 +902,8 @@ export const kbtCase: CaseStudy & {
   eyebrow: "CASE STUDY · CO-FOUNDER & CTO · 2026 – NOW",
   heading: { before: "Find ", highlight: "your size", after: " before you buy." },
   intro:
-    "KBT gives fashion brands a “Check My Fit” button. Scan once with your phone and get your size, area by area, for every piece. It's live with our first brand partner, Hajruss.",
-  pills: ["Co-founder & CTO", "Live pilot", "Next.js", "Postgres", "AWS"],
+    "KBT gives fashion brands a “Check My Fit” button. Scan once with your phone and get your size, area by area, for every piece. We launched with our first brand partner, Hajruss, and I'm now turning it into a Shopify app for more brands.",
+  pills: ["Co-founder & CTO", "Launched with Hajruss", "Next.js", "Postgres", "Shopify", "AWS"],
   facts: [
     {
       title: "The problem",
@@ -877,7 +911,7 @@ export const kbtCase: CaseStudy & {
     },
     {
       title: "My role",
-      text: "I lead product and engineering: the fit engine, API, shopper flow, brand dashboard and deployment.",
+      text: "I lead product and engineering: the fit engine, API, shopper flow, Shopify widget and deployment.",
     },
   ],
   device: "phone",
@@ -914,17 +948,18 @@ export const kbtCase: CaseStudy & {
     },
   ],
   alsoBuilt: [
-    "Excel size-chart import",
-    "Background import worker",
-    "Brand admin dashboard",
-    "Privacy-first pilot analytics",
-    "Feature-flagged recommender",
-    "650+ automated tests",
-    "AWS App Runner + RDS",
+    "A Shopify app with a fit panel on the product page (in development)",
+    "Coloured, tappable body areas to compare sizes",
+    "Scan once per visit, size on every product",
+    "Fit rules stored as data, drafted for every garment style",
+    "Passkey Fit profile with encrypted, erasable fit data (in development)",
+    "Strict CSP and short-lived scan tokens",
+    "k6 load tests of the shopper journey",
+    "4,000+ automated tests",
   ],
   stack:
-    "Next.js · TypeScript · PostgreSQL · Prisma · Bodygram · AWS App Runner · RDS · Secrets Manager",
-  stackNote: "Raw scan data stays on the server; body measurements and IP addresses are never stored.",
+    "Next.js · TypeScript · PostgreSQL · Prisma · Bodygram · Shopify · WebAuthn · AWS",
+  stackNote: "In the Hajruss launch, raw scan data stays on the server; body measurements and IP addresses are never stored.",
   challenges: [
     {
       title: "Half a chest isn't a chest.",
@@ -941,6 +976,6 @@ export const kbtCase: CaseStudy & {
   ],
   next: { label: "Fiddlie", href: "/fiddlie" },
   whatsNext:
-    "More brands, a widget brands can embed in their own sites, and more body areas on the 3D figure.",
+    "Taking the Shopify app from our development store to the next brand, launching the Fit profile, and more of our own body-measurement research.",
   live: { label: "Try it live", href: liveKbtUrl },
 };

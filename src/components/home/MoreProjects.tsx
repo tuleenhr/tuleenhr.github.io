@@ -7,12 +7,14 @@ const tones = {
   butter: { bg: "bg-[#f6edcf]", ink: "text-[#4f4630]", tag: "text-[#6e5a1f]" },
   sky: { bg: "bg-[#e1ecf6]", ink: "text-[#2f4257]", tag: "text-[#2d4c6e]" },
   peach: { bg: "bg-[#f8e4d8]", ink: "text-[#5a3e2e]", tag: "text-[#7a4e35]" },
+  sage: { bg: "bg-[#e6eddf]", ink: "text-[#39472f]", tag: "text-[#46603a]" },
 } as const;
 
 
 /**
- * Three smaller projects as equal coloured tiles, each with its own miniature: polling and recipes
- * are labelled illustrations (no screenshots exist); the explorer's is real data from the project.
+ * Four smaller projects as equal coloured tiles, each with its own miniature: polling and recipes
+ * are labelled illustrations (no screenshots exist); the explorer and the opioid study show real data
+ * and results from the projects.
  */
 export function MoreProjects() {
   const grid: Project[] = projects.grid;
@@ -28,7 +30,7 @@ export function MoreProjects() {
           </h2>
           <p className="hidden text-sm text-fg-2 sm:block">{m.subheading}</p>
         </div>
-        <ul className="mt-5 grid gap-6 md:grid-cols-3">
+        <ul className="mt-5 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {m.tiles.map((t, i) => {
             const p = grid.find((g) => g.title === t.title);
             if (!p) return null;
@@ -39,12 +41,13 @@ export function MoreProjects() {
                   {t.art === "polling" && <Polling />}
                   {t.art === "heatmap" && <Heatmap />}
                   {t.art === "recipes" && <Recipes />}
+                  {t.art === "eventStudy" && <EventStudy />}
                   <span
                     className={`absolute bottom-2 text-xs ${c.tag} ${
                       t.art === "heatmap" ? "left-2.5 rounded-full bg-white/92 px-2 py-0.5 font-semibold" : "right-3"
                     }`}
                   >
-                    {t.art === "heatmap" ? m.realData : m.illustration}
+                    {t.art === "heatmap" ? m.realData : t.art === "eventStudy" ? m.eventStudy.label : m.illustration}
                   </span>
                 </div>
                 <h3 className="mt-4 text-lg font-bold tracking-[-0.015em]">{p.title}</h3>
@@ -98,6 +101,37 @@ function Polling() {
         </div>
       </div>
     </>
+  );
+}
+
+/**
+ * The study's event-study plot, drawn from its real estimates: each year's change against the year
+ * before sales, with 95% intervals. The slope starts before the stores open, which is the finding.
+ */
+function EventStudy() {
+  const E = work.more.eventStudy;
+  // -36% to +34% covers every interval; top is +34.
+  const y = (p: number) => `${((34 - p) / 70) * 100}%`;
+  const opensAt = (E.points.findIndex((p) => p.t === 0) / E.points.length) * 100;
+  return (
+    <div className="relative h-[calc(100%-14px)]">
+      <span className="absolute inset-x-0 border-t border-dashed border-[#c9d3c2]" style={{ top: y(0) }} />
+      <span className="absolute inset-y-0 border-l border-dashed border-[#46603a]" style={{ left: `${opensAt}%` }} />
+      <span className="absolute top-0 ml-1.5 text-[11px] font-semibold text-[#46603a]" style={{ left: `${opensAt}%` }}>
+        {E.opens}
+      </span>
+      <div className="grid h-full grid-cols-9">
+        {E.points.map((p) => (
+          <div key={p.t} className="relative">
+            <span className="absolute left-1/2 w-px -translate-x-1/2 bg-[#b7c4ae]" style={{ top: y(p.hi), bottom: `calc(100% - ${y(p.lo)})` }} />
+            <span
+              className={`absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#46603a] ${p.t === -1 ? "bg-white" : "bg-[#46603a]"}`}
+              style={{ top: y(p.pct) }}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
