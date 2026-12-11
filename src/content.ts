@@ -421,6 +421,7 @@ export const work = {
     role: "Co-founder & CTO",
     dates: "Mar 2026 – now",
     tagline: "Your size for every piece, from one scan.",
+    // TODO(Tuleen): pick one button name, “Check My Fit” or “Find my size”, and use it everywhere.
     body: "Fashion brands add a “Find my size” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. We launched with our first brand, Hajruss, and our Shopify app for more brands is built and ready to launch.",
     myPart:
       "I lead product and engineering. Bodygram's scanner supplies the body measurements; I built what turns them into a size: the fit engine, which compares them with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow and the AWS deployment. The Shopify app is built and ready to launch.",
