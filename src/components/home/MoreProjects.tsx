@@ -15,7 +15,9 @@ const tones = {
 /**
  * Three smaller projects as equal coloured tiles, each with its own miniature: polling is a labelled
  * illustration (no screenshots exist); the explorer and the opioid study show real data and results
- * from the projects. One column below 1024px, three from there.
+ * from the projects. Below 768px each project is a compact row instead (title, description, stack and
+ * code link; the pictures are display:none, and the one real image is lazy, so it isn't fetched).
+ * One column of tiles from 768px, three from 1024px.
  */
 export function MoreProjects() {
   const grid: Project[] = projects.grid;
@@ -37,18 +39,18 @@ export function MoreProjects() {
             if (!p) return null;
             const c = tones[t.tone];
             return (
-              // Each tile spans five rows of the list's grid (subgrid), so the picture, its caption, the
-              // title, the description and the footer line up across the tiles in a row.
+              // From 768px each tile spans five rows of the list's grid (subgrid), so the picture, its
+              // caption, the title, the description and the footer line up across the tiles in a row.
               <Reveal
                 as="li"
                 key={t.title}
                 delay={i * 60}
-                className={`tile row-span-5 grid grid-rows-subgrid gap-y-0 rounded-[20px] p-3.5 sm:rounded-[22px] sm:p-4 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] ${c.bg}`}
+                className={`tile flex flex-col rounded-[18px] px-4 py-3.5 md:row-span-5 md:grid md:grid-rows-subgrid md:gap-y-0 md:rounded-[22px] md:p-4 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] ${c.bg}`}
               >
                 {/* Drawn illustrations get a dashed edge, so they never read as a screenshot or a live demo. */}
                 <div
                   aria-hidden="true"
-                  className={`relative h-32 overflow-hidden rounded-[14px] bg-white ${t.art === "heatmap" ? "" : "p-4"} ${
+                  className={`relative hidden h-32 overflow-hidden rounded-[14px] bg-white md:block ${t.art === "heatmap" ? "" : "p-4"} ${
                     t.art === "polling" ? "border-2 border-dashed border-current/15 bg-white/70" : ""
                   }`}
                 >
@@ -58,7 +60,7 @@ export function MoreProjects() {
                   {t.art === "eventStudy" && <span className={`absolute right-3 bottom-2 text-xs ${c.tag}`}>{m.eventStudy.label}</span>}
                 </div>
                 {/* Under the picture: what it is (illustration), or how to read it (the two real ones). */}
-                <div className={`mt-2 text-[12.5px] leading-snug ${c.ink}`}>
+                <div className={`mt-2 hidden text-[12.5px] leading-snug md:block ${c.ink}`}>
                   {t.art === "polling" && <p className="italic">{m.illustration}</p>}
                   {t.art === "eventStudy" && <p>{m.eventStudy.caption}</p>}
                   {t.art === "heatmap" && (
@@ -70,7 +72,7 @@ export function MoreProjects() {
                     </p>
                   )}
                 </div>
-                <h3 className="mt-3 text-[17px] leading-snug font-bold tracking-[-0.015em]">{p.title}</h3>
+                <h3 className="text-[17px] leading-snug font-bold tracking-[-0.015em] md:mt-3">{p.title}</h3>
                 <p className={`mt-1 text-[14px] leading-relaxed ${c.ink}`}>{p.description}</p>
                 <div className="mt-3 flex flex-col gap-1.5">
                   <p className={`font-mono text-xs ${c.ink}`}>
