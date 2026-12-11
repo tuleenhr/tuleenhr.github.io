@@ -82,7 +82,7 @@ export function Doodles({ className = "" }: { className?: string }) {
   return (
     <div aria-hidden="true" className={`flex items-end justify-between gap-3 pr-1 ${className}`}>
       {SCENES.map((s) => (
-        <svg key={s.key} viewBox="0 0 72 64" className={`w-[64px] overflow-visible ${s.tilt}`} fill="none">
+        <svg key={s.key} viewBox="0 0 72 64" className={`doodle w-[64px] min-w-0 shrink overflow-visible ${s.tilt}`} fill="none">
           <g fill={WASH} transform="translate(2.5 2)">
             {s.wash}
           </g>

@@ -124,10 +124,10 @@ export function HowItWorks({ steps, device }: { steps: CaseBlock[]; device: Devi
               <div className="how-text">
                 <p className="font-mono text-2xl text-accent-deep lg:text-3xl">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-2 text-[1.6rem] leading-[1.1] font-bold tracking-[-0.03em] lg:text-[1.9rem]">{s.title}</h3>
-                <p className="mt-3 text-[17px] leading-relaxed text-[#4a4552]">{s.lead}</p>
+                <p className="mt-3 text-[16px] leading-relaxed text-[#4a4552]">{s.lead}</p>
                 <div className="mt-5 border-l-2 border-accent pl-4">
                   <p className="font-mono text-[11.5px] tracking-[0.08em] text-fg-2 uppercase">{L.whatIBuilt}</p>
-                  <p className="mt-1 text-[17px] leading-relaxed text-fg">{s.built}</p>
+                  <p className="mt-1 text-[16px] leading-relaxed text-fg">{s.built}</p>
                 </div>
                 {s.demo === "reorder" && <ReorderDemo tone="light" />}
                 {s.demo === "pins" && s.image && <PinCard />}
@@ -150,8 +150,8 @@ function SingleScreen({ step, device }: { step: CaseBlock; device: Device }) {
   const img = step.image;
   if (device === "phone") {
     return (
-      <PhoneFrame className="mx-auto w-[min(56vw,250px)]" screenStyle={{ aspectRatio: "600 / 1298" }}>
-        {img && <Image src={img.src} alt={img.alt} fill sizes="250px" className="object-cover object-top" />}
+      <PhoneFrame className="mx-auto w-[min(50vw,210px)]" screenStyle={{ aspectRatio: "600 / 1298" }}>
+        {img && <Image src={img.src} alt={img.alt} fill sizes="210px" className="object-cover object-top" />}
       </PhoneFrame>
     );
   }
@@ -208,7 +208,7 @@ function DeviceScreens({ steps, device, active }: { steps: CaseBlock[]; device: 
       alt={s.image.alt}
       aria-hidden={i !== active}
       fill
-      sizes={device === "phone" ? "280px" : "520px"}
+      sizes={device === "phone" ? "230px" : "520px"}
       className={`transition-opacity duration-[250ms] ${i === active ? "opacity-100" : "opacity-0"} ${
         s.contain ? "object-contain" : "object-cover object-top"
       }`}
@@ -230,7 +230,7 @@ function DeviceScreens({ steps, device, active }: { steps: CaseBlock[]; device: 
   );
   if (device === "phone") {
     return (
-      <PhoneFrame className="mx-auto w-[280px]" screenStyle={{ aspectRatio: "600 / 1298" }}>
+      <PhoneFrame className="mx-auto w-[230px]" screenStyle={{ aspectRatio: "600 / 1298" }}>
         {layers}
       </PhoneFrame>
     );

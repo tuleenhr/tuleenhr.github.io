@@ -40,17 +40,16 @@ export function Hero() {
             ))}
           </h1>
           <p className="mt-4 max-w-[34rem] text-[17px] leading-[1.5] text-pretty text-fg-2 sm:mt-5 sm:text-[1.1rem]">{intro.line}</p>
-          {/* The two strongest facts, before anyone has to go looking. */}
-          <ul className="mt-5 grid max-w-[34rem] gap-2.5 sm:mt-6">
-            {intro.proof.map((p) => (
-              <li key={p.lead} className="flex gap-3 text-[1rem] leading-[1.45] sm:text-[1.05rem]">
-                <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent-deep" />
-                <span>
-                  <strong className="font-bold">{p.lead}</strong> {p.text}
-                </span>
-              </li>
+          {/* The two strongest facts in one short line, before anyone has to go looking. */}
+          <p className="mt-4 max-w-[36rem] text-[1rem] leading-[1.5] text-pretty sm:mt-5 sm:text-[1.05rem]">
+            {intro.proof.map((p, i) => (
+              <span key={p.lead}>
+                {i > 0 && <span aria-hidden="true" className="mx-2 text-accent-deep">·</span>}
+                <strong className="font-bold">{p.lead}</strong>, {p.text}
+                {i < intro.proof.length - 1 && <span className="sr-only">.</span>}
+              </span>
             ))}
-          </ul>
+          </p>
           <div className="mt-6 flex flex-wrap gap-3 sm:mt-7">
             <ButtonLink href={intro.primary.href} variant="primary">
               {intro.primary.label} <ArrowDown className="size-4" aria-hidden="true" />
@@ -78,7 +77,7 @@ export function Hero() {
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
               </div>
-              <FitFigure eager />
+              <FitFigure eager demo />
             </div>
           </div>
           {/* Under the card (which runs past the stage by 24px / 48px), by the size control. */}

@@ -36,8 +36,13 @@ export function CopyEmail({
       onClick={copy}
       className={`inline-flex shrink-0 items-center gap-1.5 rounded-full font-semibold ${className}`}
     >
-      {/* The "Copied ✓" text carries its own tick */}
-      {!copied && <Copy className="size-4" aria-hidden="true" />}
+      {copied ? (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="copy-check size-4">
+          <path d="M5 12.5 9.5 17 19 7.5" pathLength={1} />
+        </svg>
+      ) : (
+        <Copy className="size-4" aria-hidden="true" />
+      )}
       <span aria-live="polite">{copied ? contact.copyEmail.done : contact.copyEmail.label}</span>
     </button>
   );

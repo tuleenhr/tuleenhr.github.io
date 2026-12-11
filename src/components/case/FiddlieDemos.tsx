@@ -1,7 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { fiddlieDemos } from "@/content";
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -43,6 +43,25 @@ export function ReorderDemo({
   const drag = useRef<{ id: string; axis: "x" | "y"; start: number; moved: boolean; centers: number[]; step: number } | null>(
     null,
   );
+  // Home card only: the middle milestone wiggles once, with a handwritten "drag me", the first time the
+  // demo is well in view; any touch of the demo cancels it. Off with reduced motion.
+  const box = useRef<HTMLDivElement>(null);
+  const touched = useRef(false);
+  const [nudge, setNudge] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!embedded || !el || reduceMotion()) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        if (!touched.current) setNudge(true);
+      },
+      { threshold: 0.7 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [embedded]);
 
   const snapshot = () => {
     flipFrom.current = new Map([...nodes.current].map(([id, el]) => [id, el.getBoundingClientRect()]));
@@ -163,6 +182,15 @@ export function ReorderDemo({
 
   return (
     <div
+      ref={box}
+      onPointerDownCapture={() => {
+        touched.current = true;
+        setNudge(false);
+      }}
+      onKeyDownCapture={() => {
+        touched.current = true;
+        setNudge(false);
+      }}
       className={`${
         embedded
           ? "bg-white px-[4%] pt-1 pb-5"
@@ -208,8 +236,17 @@ export function ReorderDemo({
                   onKeyDown={(e) => onKeyDown(e, id)}
                   className={`group relative flex cursor-grab touch-none items-center gap-4 rounded-2xl text-left select-none active:cursor-grabbing sm:flex-col sm:gap-3 sm:text-center ${
                     lifted ? "z-10" : ""
-                  }`}
+                  } ${nudge && slot === 1 ? "reorder-nudge" : ""}`}
                 >
+                  {nudge && slot === 1 && (
+                    <span
+                      aria-hidden="true"
+                      onAnimationEnd={() => setNudge(false)}
+                      className="reorder-hint pointer-events-none absolute -top-7 left-12 font-hand text-[1.25rem] leading-none font-semibold whitespace-nowrap text-accent-deep sm:left-1/2 sm:ml-8"
+                    >
+                      {D.nudge}
+                    </span>
+                  )}
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute -top-5 left-1/2 hidden -translate-x-1/2 font-mono text-xs tracking-[-0.2em] text-fg-2 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"

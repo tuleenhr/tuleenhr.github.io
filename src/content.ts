@@ -71,10 +71,10 @@ export const images = {
     height: 1298,
   },
   kbtOutsideRange: {
-    src: "/kbt/kbt-outside-range.jpg",
-    alt: "KBT result when a shopper is outside the size range: “Closest fit S” and “This style runs large on you”, explaining their measurements are below the brand's sizing for this shirt so S is the closest and will fit loose, with a “Get size S on Hajruss” button.",
+    src: "/kbt/kbt-closest-size.jpg",
+    alt: "KBT result when a shopper is outside the size range, for a white short sleeve shirt: a “Closest size” badge over “Size XXL”, a note that it's outside the recommended fit range so expect a looser or snugger fit, “Prefer it more fitted? Size XL also fits.”, chest and bicep rated Fitted, and a “Get size XXL on Hajruss” button.",
     width: 600,
-    height: 1302,
+    height: 1298,
   },
   // Cropped from kbt-size-result.jpg: the real "Fit by body area" card.
   kbtFitByArea: {
@@ -114,7 +114,7 @@ export const images = {
     height: 787,
   },
   fiddlieStepShare: {
-    src: "/fiddlie/fiddlie-step-share.jpg",
+    src: "/fiddlie/fiddlie-step-share-dialog.jpg",
     alt: "Fiddlie “share with client” dialog with three choices: post an update, share files, or request feedback.",
     width: 1400,
     height: 787,
@@ -196,8 +196,8 @@ export const intro = {
   /** Also the share image's line. */
   lineShort: "Computer Science with Management at King's College London, on exchange at UC San Diego.",
   proof: [
-    { lead: "Co-founder of KBT.", text: "I built its fit engine, and we launched with the fashion brand Hajruss." },
-    { lead: "Sole developer at Fiddlie.", text: "I built a London studio's client portal in six weeks." },
+    { lead: "Co-founder of KBT", text: "launched with Hajruss" },
+    { lead: "Sole developer at Fiddlie", text: "a client portal in six weeks" },
   ],
   /** The KBT stage beside the name: the app card's header says whose it is and that it launched with Hajruss. */
   stage: {
@@ -270,7 +270,7 @@ export const respawnDemo = {
   groupLabel: "Log a habit",
   caption: "Demo: tap a habit to log it",
   /** The sixth tile: the four categories the demo leaves out (the real app has nine). */
-  more: "+4 more in the app",
+  more: "+4 more",
   levelLabel: "Level",
   progressLabel: "Level progress",
   hint: "Log the same habit twice and it earns less.",
@@ -635,7 +635,7 @@ export const contact = {
     },
     { icon: "github", label: "GitHub", value: "github.com/tuleenhr", href: "https://github.com/tuleenhr" },
   ] as const,
-  copyEmail: { label: "Copy email", done: "Copied ✓" },
+  copyEmail: { label: "Copy email", done: "Copied" },
 };
 
 export const footer = {
@@ -687,6 +687,8 @@ export const fiddlieDemos = {
   reorder: {
     eyebrow: "PRODUCT DESIGN · WORKSTREAM",
     caption: "Try it: drag a milestone to reorder",
+    /** Handwritten hint by the middle milestone, once, on the home card. */
+    nudge: "drag me",
     undo: "Undo",
     milestones: ["Concept sketches", "Design review", "Final CAD"],
     /** Statuses belong to the slot, not the milestone: slot 1 is complete, 2 in progress, 3 upcoming. */

@@ -3,6 +3,7 @@ import { Search } from "lucide-react";
 import { projects, work, type Project } from "@/content";
 import { CodeLink } from "../CodeLink";
 import { Reveal } from "../ui";
+import type { CSSProperties } from "react";
 
 const tones = {
   butter: { bg: "bg-[#f6edcf]", ink: "text-[#4f4630]", tag: "text-[#6e5a1f]" },
@@ -157,8 +158,8 @@ function EventStudy() {
         {E.opens}
       </span>
       <div className="grid h-full grid-cols-9">
-        {E.points.map((p) => (
-          <div key={p.t} className="relative">
+        {E.points.map((p, i) => (
+          <div key={p.t} className="es-pt relative" style={{ "--i": i } as CSSProperties}>
             <span className="absolute left-1/2 w-px -translate-x-1/2 bg-[#b7c4ae]" style={{ top: y(p.hi), bottom: `calc(100% - ${y(p.lo)})` }} />
             <span
               className={`absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#46603a] ${p.t === -1 ? "bg-white" : "bg-[#46603a]"}`}
@@ -176,7 +177,7 @@ function Heatmap() {
   const n = work.more.no2;
   return (
     <>
-      <Image src={n.src} alt="" width={59} height={46} unoptimized className="h-full w-full object-cover [image-rendering:pixelated]" />
+      <Image src={n.src} alt="" width={59} height={46} unoptimized className="heat-img h-full w-full object-cover [image-rendering:pixelated]" />
       {n.labels.map((l) => (
         <span
           key={l.text}

@@ -141,7 +141,7 @@ function Respawn({ project: p }: { project: Project }) {
         </h3>
         <p className="mt-1.5 text-base font-semibold text-rs-pink">{r.tagline}</p>
         <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/72">{p.short}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-4">
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
           <CodeLink href={r.href} title={r.title} className="text-rs-violet [--focus:#f9a8d4]" />
           <p className="text-[13px] text-white/60">{p.stack.slice(0, 3).join(" · ")}</p>
         </div>
@@ -173,7 +173,7 @@ function Sidekick({ project: p }: { project: Project }) {
         </h3>
         <p className="mt-1.5 text-base font-semibold text-[#1f5c4a]">{s.tagline}</p>
         <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#36514a]">{p.short}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-4">
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
           <CodeLink href={s.href} title={s.title} className="text-[#1f5c4a]" />
           <p className="text-[13px] text-[#44524d]">
             {s.integrationsLabel} {s.integrations.join(" and ")} · {s.model}
@@ -198,6 +198,8 @@ function SectionTitle({ id, number, children }: { id: string; number: string; ch
   );
 }
 
+const FAN = personal.gallery.photos.filter((p) => p.src.endsWith("hiking.jpg") || p.src.endsWith("sunset.jpg"));
+
 function About() {
   const a = personal;
   return (
@@ -218,8 +220,20 @@ function About() {
             sizes="(min-width: 1280px) 380px, (min-width: 768px) 45vw, 90vw"
             className="aspect-[3/2] h-auto w-full rounded-[18px] object-cover object-[45%_20%]"
           />
-          <div className="absolute right-0 bottom-0 w-[36%] max-w-[140px] min-w-[108px] rotate-3 rounded-[18px] bg-white p-1.5 shadow-[var(--shadow-lift)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-0">
-            <PhotoGallery />
+          <div className="strip absolute right-0 bottom-0 w-[36%] max-w-[140px] min-w-[108px]">
+            {/* Two of the gallery's photos tucked behind the strip; they fan out on hover or focus. */}
+            {FAN.map((ph, k) => (
+              <div
+                key={ph.src}
+                aria-hidden="true"
+                className={`strip-fan absolute inset-0 overflow-hidden rounded-[18px] bg-white p-1.5 rotate-3 shadow-[var(--shadow-rest)] ${k ? "strip-fan-r" : "strip-fan-l"}`}
+              >
+                <Image src={ph.src} alt="" width={ph.width} height={ph.height} sizes="140px" className="h-full w-full rounded-[13px] object-cover" />
+              </div>
+            ))}
+            <div className="strip-front relative rotate-3 rounded-[18px] bg-white p-1.5 shadow-[var(--shadow-lift)]">
+              <PhotoGallery />
+            </div>
           </div>
         </div>
         <div>
@@ -231,14 +245,22 @@ function About() {
           <p className="mt-2 text-[13px] text-fg-2">{a.languages}</p>
         </div>
       </div>
-      {/* Building, then the three things in the paragraph's last line, drawn. */}
-      <Doodles className="mt-3" />
+      {/* Building, then the three things in the paragraph's last line, drawn. Above the route on phones and
+          in the narrow column from 1280px; beside it (left) when the card is full width, 768–1279px. */}
+      <div className="mt-3 md:hidden xl:block">
+        <Doodles />
+      </div>
 
       <div className="mt-auto pt-3">
-        <div className="border-t border-[#e4dcd2] pt-3">
-          <CityRoute />
-          {/* The handwritten note, signed off in the card's bottom right corner. */}
-          <p className="mt-1 -rotate-2 text-right font-hand text-[1.3rem] leading-none font-semibold text-accent-deep">{a.note}</p>
+        <div className="border-t border-[#e4dcd2] pt-3 md:flex md:items-center md:justify-between md:gap-8 xl:block">
+          <div className="hidden max-w-[360px] min-w-0 flex-1 md:block xl:hidden">
+            <Doodles />
+          </div>
+          <div className="md:w-[min(400px,50%)] md:shrink-0 xl:w-auto">
+            <CityRoute />
+            {/* The handwritten note, signed off in the card's bottom right corner. */}
+            <p className="mt-1 -rotate-2 text-right font-hand text-[1.3rem] leading-none font-semibold text-accent-deep">{a.note}</p>
+          </div>
         </div>
       </div>
     </section>
@@ -267,17 +289,12 @@ function Connector({ flip }: { flip: boolean }) {
 
 /**
  * Journey, under More things I've built: one dot per milestone (filled for the role I'm in now) with
- * its dates and title, oldest first so it ends at "now". From 1024px a horizontal timeline whose line
- * draws in and whose dots pop in turn when it scrolls into view; below, the same dots in a column
- * joined by gently bending dashes.
+ * its dates, title and place, oldest first so it ends at "now". A wavy horizontal timeline: all seven
+ * in one row from 1280px, two rows (4 + 3) from 1024px. Each dot draws its own stretch of the wave to
+ * the next dot, so the line can wrap with the rows; the stretches draw in and the dots pop in turn when
+ * it scrolls into view. Below 1024px, the same dots in a column joined by gently bending dashes.
  */
-/** A smooth wave through n points 100 apart, alternating 12 above and below the middle (y = 12). */
-function wavePath(n: number) {
-  const y = (i: number) => (i % 2 ? 24 : 0);
-  let d = `M0 ${y(0)}`;
-  for (let i = 1; i < n; i++) d += ` C${(i - 1) * 100 + 50} ${y(i - 1)} ${i * 100 - 50} ${y(i)} ${i * 100} ${y(i)}`;
-  return d;
-}
+const ROW_LG = 4;
 
 export function Journey() {
   const rows = path.rows;
@@ -288,21 +305,12 @@ export function Journey() {
           {path.heading}
         </SectionTitle>
         <Reveal className="journey mt-4 rounded-[24px] bg-[#f1eff5] p-5 sm:p-6 lg:px-8 lg:pt-12 lg:pb-10">
-          <ol className="relative grid lg:grid-cols-7 lg:gap-x-4">
-            {/* The wave through the dots (from 1024px), first dot's centre to the last one's. The dots sit
-                evenly along it (each centred in its column), alternately 12px above and below the middle. */}
-            <svg
-              aria-hidden="true"
-              viewBox={`0 0 ${(rows.length - 1) * 100} 24`}
-              preserveAspectRatio="none"
-              className="journey-line absolute top-[-2.5px] hidden h-6 overflow-visible lg:block"
-              style={{ left: "calc((100% - 6 * 1rem) / 14)", width: "calc(100% - (100% - 6 * 1rem) / 7)" }}
-            >
-              <path d={wavePath(rows.length)} fill="none" stroke="#a594ee" strokeWidth="1.5" strokeDasharray="4 5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-            </svg>
+          <ol className="relative grid lg:grid-cols-4 lg:gap-x-4 lg:gap-y-14 xl:grid-cols-7">
             {rows.map((r, i) => {
               const current = "current" in r && r.current;
               const last = i === rows.length - 1;
+              // The last dot of a 1024px row has no stretch until the rows join up at 1280px.
+              const rowEnd = (i + 1) % ROW_LG === 0;
               return (
                 <li
                   key={r.title + r.dates}
@@ -313,6 +321,26 @@ export function Journey() {
                     <span className="contents lg:hidden">
                       <Connector flip={i % 2 === 1} />
                     </span>
+                  )}
+                  {/* This dot's stretch of the wave: from its centre to the next dot's, one column (plus the
+                      1rem gap) to the right, from 12px above the middle to 12px below or back. */}
+                  {!last && (
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 100 24"
+                      preserveAspectRatio="none"
+                      className={`journey-seg absolute top-[-2.5px] left-1/2 hidden h-6 w-[calc(100%+1rem)] overflow-visible ${rowEnd ? "xl:block" : "lg:block"}`}
+                    >
+                      <path
+                        d={i % 2 ? "M0 24 C50 24 50 0 100 0" : "M0 0 C50 0 50 24 100 24"}
+                        fill="none"
+                        stroke="#a594ee"
+                        strokeWidth="1.5"
+                        strokeDasharray="4 5"
+                        strokeLinecap="round"
+                        vectorEffect="non-scaling-stroke"
+                      />
+                    </svg>
                   )}
                   <span
                     aria-hidden="true"

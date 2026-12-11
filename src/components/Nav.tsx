@@ -15,6 +15,10 @@ export function Nav({ home = false }: { home?: boolean }) {
   // The section last picked from the nav. It stays underlined while it's on the line, even where
   // two sections share a row (About and Journey from 768px), until the visitor scrolls it away.
   const chosen = useRef<string | null>(null);
+  // One underline that slides to the active link (desktop). `jump` skips the slide when it first
+  // appears, so it doesn't sweep in from the left edge.
+  const links = useRef<HTMLUListElement>(null);
+  const [bar, setBar] = useState<{ x: number; y: number; w: number; jump: boolean } | null>(null);
 
   useEffect(() => {
     if (!home) return;
@@ -64,6 +68,21 @@ export function Nav({ home = false }: { home?: boolean }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  useEffect(() => {
+    const measure = () => {
+      const ul = links.current;
+      const a = active ? ul?.querySelector<HTMLElement>(`a[data-id="${active}"]`) : null;
+      if (!ul || !a) return setBar((b) => (b ? { ...b, w: 0 } : null));
+      const u = ul.getBoundingClientRect();
+      const r = a.getBoundingClientRect();
+      setBar((b) => ({ x: r.left - u.left, y: r.bottom - u.top + 1, w: r.width, jump: !b || b.w === 0 }));
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [active]);
+
   const hrefFor = (id: string) => (home ? `#${id}` : `/#${id}`);
 
   return (
@@ -74,13 +93,14 @@ export function Nav({ home = false }: { home?: boolean }) {
           {site.name}
         </Link>
 
-        <ul className="hidden items-center gap-7 md:flex">
+        <ul ref={links} className="relative hidden items-center gap-7 md:flex">
           {nav.links.map((l) => {
             const isActive = active === l.id;
             return (
               <li key={l.id}>
                 <a
                   href={hrefFor(l.id)}
+                  data-id={l.id}
                   onClick={() => {
                     chosen.current = l.id;
                   }}
@@ -90,16 +110,19 @@ export function Nav({ home = false }: { home?: boolean }) {
                   }`}
                 >
                   {l.label}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-x-0 -bottom-[3px] h-[2px] rounded-full bg-accent transition-opacity ${
-                      isActive ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
                 </a>
               </li>
             );
           })}
+          {bar && (
+            <li
+              aria-hidden="true"
+              className={`pointer-events-none absolute top-0 left-0 h-[2px] rounded-full bg-accent ${
+                bar.jump ? "" : "motion-safe:transition-[translate,width,opacity] motion-safe:duration-300 motion-safe:ease-out"
+              } ${bar.w ? "opacity-100" : "opacity-0"}`}
+              style={{ translate: `${bar.x}px ${bar.y}px`, width: bar.w || undefined }}
+            />
+          )}
           <li>
             <ResumeMenu label={nav.resume} variant="nav" />
           </li>

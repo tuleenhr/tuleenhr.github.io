@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { fitFigure as F } from "@/content";
 
 type Size = (typeof F.sizes)[number];
@@ -23,15 +23,31 @@ const pctY = (y: number) => `${(y / IH) * 100}%`;
  * The KBT reference figure with live callouts. The figure image is clean (no labels or tints);
  * each fit area is a mask from the original export, tinted by fit, and the labels are HTML.
  * The S / M / L control is a radio group (arrow keys move between sizes).
+ * With `demo`, it steps through S, M and L once shortly after load (then back to the default) to show
+ * that the sizes change the fit; the first click, tap or key press stops it. Off with reduced motion.
  */
 export function FitFigure({
   eager = false,
+  demo = false,
 }: {
   eager?: boolean;
+  demo?: boolean;
 }) {
   const [size, setSize] = useState<Size>(F.defaultSize);
   const radios = useRef<(HTMLButtonElement | null)[]>([]);
+  const touched = useRef(false);
   const fits = F.fits[size];
+
+  useEffect(() => {
+    if (!demo || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const steps: Size[] = ["S", "M", "L", F.defaultSize];
+    const timers = steps.map((s, k) =>
+      setTimeout(() => {
+        if (!touched.current) setSize(s);
+      }, 1600 + k * 1000),
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [demo]);
 
   function onKey(e: KeyboardEvent<HTMLButtonElement>, i: number) {
     const dir =
@@ -47,8 +63,12 @@ export function FitFigure({
     radios.current[n]?.focus();
   }
 
+  const stop = () => {
+    touched.current = true;
+  };
+
   return (
-    <div>
+    <div onPointerDownCapture={stop} onKeyDownCapture={stop}>
       <div
         className="relative overflow-hidden rounded-[16px] bg-paper [container-type:inline-size]"
         style={{ aspectRatio: `${IW} / ${IH}` }}
