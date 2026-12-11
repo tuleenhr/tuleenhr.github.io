@@ -74,14 +74,7 @@ export function MoreProjects() {
                   )}
                 </div>
                 <h3 className="text-[17px] leading-snug font-bold tracking-[-0.015em] md:mt-3">{p.title}</h3>
-                <div className={`mt-1 text-[14px] leading-relaxed ${c.ink}`}>
-                  <p>{p.description}</p>
-                  {p.part && (
-                    <p className="mt-1.5">
-                      <strong className="font-semibold text-fg">{m.myPart}</strong> {p.part}
-                    </p>
-                  )}
-                </div>
+                <p className={`mt-1 text-[14px] leading-relaxed ${c.ink}`}>{p.description}</p>
                 <div className="mt-3 flex flex-col gap-1.5">
                   <p className={`font-mono text-xs ${c.ink}`}>
                     {p.stack.join(" · ")} · {p.label.replace(/^Team project · /, "")}

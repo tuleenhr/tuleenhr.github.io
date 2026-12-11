@@ -310,8 +310,6 @@ export type Project = {
   href: string | null;
   /** Small interactive touch on the card. */
   demo?: "respawn" | "sidekick";
-  /** Team projects: what I did, in one line (shown after "My part:"). */
-  part?: string;
 };
 
 // Shared by the featured project card and the Fiddlie case study.
@@ -358,17 +356,17 @@ export const projects = {
       demo: "sidekick",
     },
     {
-      // REVIEW(Tuleen), every fact here, checked against the course repo (cse190largecodebasesfall2026/
-      // openRefine-group-sathwika-1, branch "project", private): the tidyup package in main/src (column
-      // menu > Edit column > Tidy Up), 4 commit authors, Duckling via the documented docker run (no
-      // Dockerfile in the repo) called by HttpDucklingClient, a preview before Apply, TidyUpOperation
-      // writes a HistoryEntry (undo), 18 merged pull requests (only 4 with a formal review, so "code
-      // review" is left out). Final types at HEAD: dates, prices (with currency conversion) and
-      // temperatures; phone numbers were never built. Not merged upstream (not even to the repo's own
-      // master: PR #46 is open). TODO(Tuleen): add your part in one line; it's left out until you do.
+      // Checked against the course repo (cse190largecodebasesfall2026/openRefine-group-sathwika-1,
+      // branch "project", private): Duckling via the documented docker run, a preview before Apply,
+      // TidyUpOperation writes a HistoryEntry (undo); final types are dates, prices and temperatures.
+      // What I did, from GroupProject/design.md's owner table and my commits: the dialog in
+      // menu-edit-column.js / tidy-up-dialog.html (formats, the day-first toggle, Apply only after a
+      // preview; the preview table is Anvay's), TidyUpOptions, and currency conversion (RatesClient,
+      // HttpRatesClient, PriceConverter, Frankfurter rates). Code review: 4 approved PRs, teammate
+      // comments, and reviews recorded in design.md (#35, #37, #40). Not merged upstream.
       title: "Tidy Up for OpenRefine",
       description:
-        "A team of four added a per-column cleanup to OpenRefine's Java codebase, through pull requests. Duckling, run locally in Docker, spots dates, prices or temperatures; you pick a format, preview it, and it goes into the undo history. Course project, not merged upstream.",
+        "Tidy Up reformats the dates, prices or temperatures in an OpenRefine column, spotted by Duckling running locally in Docker, with undo. In its Java codebase I built the dialog, from picking a format to previewing before Apply, and currency conversion for prices, through pull requests and code review. Course project, not merged upstream.",
       stack: ["Java", "Duckling", "Docker"],
       label: "Team project · UCSD · 2026",
       href: null,
@@ -378,18 +376,18 @@ export const projects = {
       // the report's CRediT list and git blame: 546 of 827 lines of modules/analysis.py, Analysis 1A
       // (the main estimate and the pre-trend check), datasets #4–#6.
       title: "Did legal cannabis stores cut opioid deaths?",
-      description: "A team study of the 50 states and D.C., 2010–2023: the apparent 11.6% drop began before any store opened.",
-      // REVIEW(Tuleen): from the comment above (Analysis 1A).
-      part: "the main estimate, and the pre-trend check that showed the drop started early.",
+      // REVIEW(Tuleen): what I did, from the comment above (Analysis 1A).
+      description:
+        "I ran the main estimate and the pre-trend check across the 50 states and D.C., 2010–2023, showing the apparent 11.6% drop in opioid deaths began before any store opened.",
       stack: ["Python", "pandas", "statsmodels"],
       label: "Team project · 2026",
       href: "https://github.com/tuleenhr/cannabis-opioid-study",
     },
     {
       title: "Live classroom polling",
-      description: "Teachers run live quizzes; students join with a room code and climb a points leaderboard.",
-      // REVIEW(Tuleen): from the résumé bullet.
-      part: "live response stats, the points and leaderboard system, and ordering questions, with tests for scoring and live polls.",
+      // REVIEW(Tuleen): what I did, from the résumé bullet.
+      description:
+        "Live quizzes students join with a room code. I built the response stats, the points and leaderboard system, and ordering questions, with tests for scoring and live polls.",
       stack: ["React", "Django Channels", "PostgreSQL"],
       label: "Team project · 2026",
       href: "https://github.com/tuleenhr/classroom-polling",
@@ -515,8 +513,6 @@ export const work = {
     illustration: "Illustration, not a screenshot",
     /** Shown on a tile with no public repository, so it doesn't read as a missing link. */
     noCode: "Code not public",
-    /** Lead-in for a team project's own line. */
-    myPart: "My part:",
     // Titles from projects.grid, in display order, each with its illustration and colour.
     tiles: [
       { title: "Tidy Up for OpenRefine", art: "tidy", tone: "peach" },
@@ -725,7 +721,7 @@ export const fiddlieCase: CaseStudy & {
 } = {
   backHref: "/#fiddlie",
   eyebrow: "CASE STUDY · FIDDLIE",
-  heading: "A client portal that turns a proposal into a live project.",
+  heading: "I built a client portal that turns a proposal PDF into a live project plan.",
   intro:
     "For Fiddlie, a London product and innovation studio: one app with two sides. The studio runs projects, and clients follow progress and give feedback, from the first proposal to the final handover.",
   pills: ["Software engineering intern", "Sole developer", "6 weeks, summer 2026"],
@@ -744,8 +740,6 @@ export const fiddlieCase: CaseStudy & {
       text: "Handed over in six weeks. The team can run it without me, and plans to launch it to clients in early 2027.",
     },
   ],
-  // TODO(Tuleen): the Fiddlie repo shows no pull requests or code review (one merge commit, sole
-  // developer), so nothing is said about either. Add a line only if there was review outside the repo.
   stepAspect: "1 / 1",
   blocks: [
     {
@@ -819,7 +813,7 @@ export const kbtCase: CaseStudy & {
 } = {
   backHref: "/#kbt",
   eyebrow: "CASE STUDY · KBT",
-  heading: "Find your size before you buy.",
+  heading: "One scan, a size for every piece: the fit engine I built.",
   intro:
     "KBT gives fashion brands a “Find my size” button. Scan once with your phone and get your size, area by area, for every piece. We launched with Hajruss, a Saudi menswear brand, in August 2026.",
   // KBT started in March 2026; the Hajruss launch was August 2026.
@@ -831,7 +825,8 @@ export const kbtCase: CaseStudy & {
     },
     {
       title: "My role",
-      text: "Bodygram's scanner supplies the body measurements. I lead everything after that: the fit rules and engine, the recommendation API, the shopper flow, the Shopify widget and the deployment.",
+      // Phase 11 wording, option B (picked by Tuleen).
+      text: "Bodygram's scanner supplies the body measurements. I own the platform's codebase end to end: the fit rules and engine, the recommendation API, the shopper flow, the Shopify widget and the deployment.",
     },
     {
       title: "Outcome",
