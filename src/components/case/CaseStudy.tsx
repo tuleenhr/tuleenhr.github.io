@@ -132,7 +132,31 @@ export function CaseStudyLayout({
                   {L.challenges}
                 </CaseHeading>
               </Reveal>
-              <ul aria-labelledby="challenges-title" className="mt-8 grid gap-4 lg:grid-cols-3">
+              {/* One decision traced end to end, then the other challenges. */}
+              <Reveal className="mt-8">
+                <article aria-labelledby="worked-title" className="rounded-[24px] border border-hair bg-white p-6 sm:p-8">
+                  <p className="font-mono text-[12px] tracking-[0.08em] text-fg-2 uppercase">{L.worked}</p>
+                  <h3 id="worked-title" className="mt-2 text-[clamp(1.3rem,2vw,1.6rem)] leading-snug font-bold tracking-[-0.02em]">
+                    {study.worked.title}
+                  </h3>
+                  <ol className="mt-6 grid gap-x-6 gap-y-5 md:grid-cols-2 xl:grid-cols-4">
+                    {study.worked.steps.map((s, i) => (
+                      <li key={s.label} className="border-t-2 border-accent pt-3">
+                        <p className="font-mono text-[12px] font-semibold tracking-[0.06em] text-accent-deep uppercase">
+                          {i + 1}. {s.label}
+                        </p>
+                        <p className="mt-1.5 text-[15px] leading-relaxed text-[#4a4552]">{s.text}</p>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="mt-6 rounded-[16px] bg-paper px-5 py-4">
+                    <p className="font-mono text-[12px] tracking-[0.08em] text-fg-2 uppercase">{L.tested}</p>
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-[#4a4552]">{study.worked.tests}</p>
+                  </div>
+                </article>
+              </Reveal>
+
+              <ul aria-labelledby="challenges-title" className={`mt-4 grid gap-4 ${study.challenges.length === 2 ? "md:grid-cols-2" : "lg:grid-cols-3"}`}>
                 {study.challenges.map((c, i) => (
                   <Reveal as="li" key={c.title} delay={(i % 2) * 60}>
                     <div className="h-full rounded-[24px] bg-paper p-6 sm:p-7">

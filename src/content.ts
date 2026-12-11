@@ -675,6 +675,8 @@ export type CaseStudy = {
   /** Optional muted line under the stack bar. */
   stackNote?: string;
   challenges: { title: string; text: string }[];
+  /** One decision traced end to end: input → rule → result → the alternative I rejected, and how it's tested. */
+  worked: { title: string; steps: { label: string; text: string }[]; tests: string };
   /** Small mono chips under "How it works". */
   alsoBuilt?: string[];
   next: { label: string; href: string };
@@ -714,6 +716,8 @@ export const caseStudyLabels = {
   nextStep: "Next step",
   underTheHood: "Under the hood",
   challenges: "Key challenges",
+  worked: "Worked example",
+  tested: "How it's tested",
   outcome: "Outcome",
   whatsNext: "What's next",
   notLive: "Shopify app: ready to launch",
@@ -765,12 +769,6 @@ export const fiddlieCase: CaseStudy & {
       demo: "reorder",
     },
     {
-      title: "Share it with the client.",
-      lead: "Clients get a calm dashboard: current work, updates, files and feedback requests.",
-      built: "The team chooses what's shared, and clients only ever see their own company.",
-      image: images.fiddlieStepShare,
-    },
-    {
       title: "Feedback in rounds.",
       lead: "Clients pin comments on images and PDFs and pick between concepts. Round 2 builds on round 1.",
       built: "Comments are tied to an exact file version, so they never land on the wrong draft.",
@@ -797,11 +795,20 @@ export const fiddlieCase: CaseStudy & {
   ],
   stack:
     "Next.js 16 · TypeScript · Tailwind CSS · Supabase (Postgres, Auth, Storage, Realtime) · PDF.js · Vitest · pgTAP · Vercel",
+  // REVIEW(Tuleen): from supabase/migrations/0001_init.sql (the projects policy) and
+  // docs/DESTRUCTIVE_ACTIONS_HISTORY_QA.md (RLS-blocked deletes returned 204 with 0 rows changed).
+  worked: {
+    title: "Clients must never see each other's work.",
+    steps: [
+      { label: "Input", text: "A signed-in client asks for a project, from a page, a URL or the database API directly." },
+      { label: "Rule", text: "Postgres row-level security: a client reads a project only if it belongs to their company; the studio team reads all." },
+      { label: "Result", text: "Another company's project simply isn't there, even if a page or server action has a bug." },
+      { label: "Rejected", text: "Checking access only in the app's code. Every new page and query would have to remember the check, and one miss leaks a client's work." },
+    ],
+    tests:
+      "pgTAP tests sign in as one client and check they can't see another's projects or add feedback to them. Testing deletes as the wrong user showed RLS blocked them but the API still answered 204, so every delete now checks how many rows changed.",
+  },
   challenges: [
-    {
-      title: "Clients must never see each other's work.",
-      text: "Access between client companies is enforced by Postgres row-level security, not just the UI. pgTAP tests check that one client can't see another's projects or add feedback to them, and I checked direct database reads and URLs by hand.",
-    },
     {
       title: "Dragging without breaking the timeline.",
       text: "Every move is revision-checked in the database, so two edits can't collide and stages never leave a gap. Each move saves as it lands, and undo goes through the same check.",
@@ -861,12 +868,6 @@ export const kbtCase: CaseStudy & {
       image: images.kbtOutsideRange,
     },
     {
-      title: "See where it fits.",
-      lead: "A labelled 3D figure next to the garment's real measurements.",
-      built: "It only colours areas that really exist on the model. It's a reference figure, not your body.",
-      image: images.kbtFitDetails,
-    },
-    {
       title: "Back to the brand.",
       lead: "One tap to the brand's store with your size.",
       built: "17 Hajruss products and 90 variant SKUs matched to their fit rules.",
@@ -884,11 +885,20 @@ export const kbtCase: CaseStudy & {
   stack:
     "Next.js · TypeScript · PostgreSQL · Prisma · Bodygram · Shopify · WebAuthn · AWS",
   stackNote: "In the Hajruss launch, KBT keeps no scan images or body measurements, only anonymous scan events.",
+  // REVIEW(Tuleen): from lib/recommender-v2/chart-data.ts (V6, V12) and chart-units-v6.test.ts. The
+  // 50 → 100 cm values are the test fixture's, shown as an example.
+  worked: {
+    title: "Half a chest isn't a chest.",
+    steps: [
+      { label: "Input", text: "A brand's chart row reads \u201c½ chest\u201d: the garment measured flat, e.g. 50\u00a0cm." },
+      { label: "Rule", text: "Double it only if the row is a flat width and the brand has declared the garment woven, non-stretch and how it was measured." },
+      { label: "Result", text: "A woven shirt becomes a 100\u00a0cm chest to compare with the scan. Stretch, a wrap front or an unknown fabric: the chart is refused." },
+      { label: "Rejected", text: "Doubling every \u201c½\u201d row. On a knit or wrap top the flat width isn't the real size, so the answer would be wrong with no warning." },
+    ],
+    tests:
+      "The invariant: ×2 never runs on a garment that isn't established as safe. A table-driven test tries each case (low and high stretch, compression, unknown stretch, a wrap front, asymmetry, an elastic waist) and expects the chart to fail to load; another checks that marking the fabric \u201cunknown\u201d in review can't unlock it.",
+  },
   challenges: [
-    {
-      title: "Half a chest isn't a chest.",
-      text: "Brands measure garments flat, at half width. The fit engine doubles them into full circumferences so they can actually be compared with a body.",
-    },
     {
       title: "A swim short isn't a jacket.",
       text: "So fit bands and rules are set per garment type, instead of one tolerance for everything.",
