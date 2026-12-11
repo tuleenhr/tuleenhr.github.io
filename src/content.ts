@@ -472,10 +472,10 @@ export const work = {
     screen: { label: "Fiddlie · client view of a project's progress", image: images.fiddlieProgress },
     /** The same real screen, cut around its stage timeline so the live demo can sit where the timeline is. */
     screenHead: {
-      src: "/fiddlie/fiddlie-progress-head.jpg",
-      alt: "Fiddlie client view: the project's progress page, with the Product design workstream in progress",
+      src: "/fiddlie/fiddlie-progress-lane.jpg",
+      alt: "Fiddlie client view: the Product design workstream, in progress",
       width: 1100,
-      height: 118,
+      height: 54,
     },
     screenDetail: {
       src: "/fiddlie/fiddlie-progress-detail.jpg",
@@ -503,7 +503,7 @@ export const work = {
   },
   codeLabel: "View code",
   more: {
-    number: "03",
+    number: "02",
     heading: "More things I've built",
     subheading: "Smaller and team projects",
     illustration: "Illustration, not a screenshot",
@@ -560,7 +560,7 @@ export const work = {
 
 /** Home About card (redesign). Facts only from the confirmed list. */
 export const personal = {
-  number: "02",
+  number: "03",
   heading: "About me",
   hello: "Hi, I'm Tuleen.",
   body: "My favourite part of building is the bit before the code: working out what someone actually needs. Most of what I build starts as a small annoyance in my own life. Off the clock I'm baking, planning a trip, or halfway through a film.",

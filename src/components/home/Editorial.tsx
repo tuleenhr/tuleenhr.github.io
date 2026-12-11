@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
-import { fiddlieWindows, path, personal, projects, work, type Project } from "@/content";
+import { path, personal, projects, work, type Project } from "@/content";
 import { ButtonLink } from "../ButtonLink";
 import { ReorderDemo } from "../case/FiddlieDemos";
 import { CodeLink } from "../CodeLink";
@@ -12,9 +12,8 @@ import { PhotoGallery } from "./PhotoGallery";
 import { RespawnDemo, SidekickBrief } from "./ProjectDemos";
 
 /**
- * The work under KBT: Fiddlie full width, then the personal projects (Respawn and Sidekick) with
- * About beside them from 1280px (stacked cards on the left, About in the narrower right column).
- * From 768px to 1280px the two cards share a row and About follows full width.
+ * The work under KBT: Fiddlie full width, then the personal projects (Respawn and Sidekick), side by
+ * side from 768px. About comes after all the projects, as its own section.
  */
 export function Editorial() {
   const grid: Project[] = projects.grid;
@@ -27,17 +26,12 @@ export function Editorial() {
         <Reveal>
           <Fiddlie />
         </Reveal>
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <div className="grid gap-5 md:grid-cols-2 xl:auto-rows-fr xl:grid-cols-1">
-            <Reveal className="h-full">
-              <Respawn project={respawn} />
-            </Reveal>
-            <Reveal delay={60} className="h-full">
-              <Sidekick project={sidekick} />
-            </Reveal>
-          </div>
+        <div className="grid gap-5 md:grid-cols-2">
+          <Reveal className="h-full">
+            <Respawn project={respawn} />
+          </Reveal>
           <Reveal delay={60} className="h-full">
-            <About />
+            <Sidekick project={sidekick} />
           </Reveal>
         </div>
       </div>
@@ -66,14 +60,12 @@ function BrowserWindow({ label, className = "", children }: { label: string; cla
 
 /**
  * Fiddlie: a desktop web app, so desktop windows on dusty pink (KBT is phones on lilac).
- * From 1024px: the name, promise and summary on the left with the case-study link; on the right the
- * client's view of a project, with the live milestone-reorder demo, in front of the studio's real
- * project list (the one overlap), with the handwritten note above. Below 1024px: the intro, then the
- * client window with the demo.
+ * From 1024px: the name, promise and summary on the left with the case-study link; on the right one
+ * window: the client's view of a project, cropped to its stage timeline, which is the live
+ * milestone-reorder demo, with the handwritten note above. Below 1024px: the intro, then the window.
  */
 function Fiddlie() {
   const f = work.fiddlie;
-  const studio = fiddlieWindows.studio;
   return (
     <article
       id={f.id}
@@ -105,15 +97,9 @@ function Fiddlie() {
         </div>
       </div>
 
-      <div className="relative lg:col-span-7 lg:pt-14">
-        {/* The studio's project list, behind and to the right (from 1024px), with the note above it. */}
-        <div className="absolute top-0 right-0 hidden w-[52%] lg:block">
-          <p className="mb-2 -rotate-3 font-hand text-[1.4rem] leading-none font-semibold text-[#7d2a4b]">{f.note}</p>
-          <BrowserWindow label={studio.label}>
-            <Image src={studio.image.src} alt={studio.image.alt} width={studio.image.width} height={studio.image.height} sizes="300px" className="h-auto w-full" />
-          </BrowserWindow>
-        </div>
-        <BrowserWindow label={f.screen.label} className="relative z-10 lg:mt-6 lg:w-[78%]">
+      <div className="lg:col-span-7">
+        <p className="mb-2 -rotate-2 text-right font-hand text-[1.4rem] leading-none font-semibold text-[#7d2a4b] lg:mr-6">{f.note}</p>
+        <BrowserWindow label={f.screen.label}>
           <Image src={f.screenHead.src} alt={f.screenHead.alt} width={f.screenHead.width} height={f.screenHead.height} sizes="(min-width: 1024px) 520px, 92vw" className="h-auto w-full" />
           <ReorderDemo tone="embedded" />
         </BrowserWindow>
@@ -200,15 +186,17 @@ function SectionTitle({ id, number, children }: { id: string; number: string; ch
 
 const FAN = personal.gallery.photos.filter((p) => p.src.endsWith("sunset.jpg") || p.src.endsWith("safari.jpg"));
 
-function About() {
+export function About() {
   const a = personal;
   return (
-    <section id="about" aria-labelledby="about-title" className="flex h-full flex-col rounded-[24px] bg-[#f3eee8] p-5 sm:p-6">
+    <section id="about" aria-labelledby="about-title" className="theme-light px-5 sm:px-8 xl:px-12">
+      <div className="mx-auto mt-16 max-w-[1344px] sm:mt-20">
       <SectionTitle id="about-title" number={a.number}>
         {a.heading}
       </SectionTitle>
 
-      <div className="mt-5 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:items-center xl:grid-cols-1">
+      <Reveal className="mt-5 sm:mt-7">
+      <div className="grid gap-6 rounded-[24px] bg-[#f3eee8] p-5 sm:p-7 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:items-center lg:gap-10 lg:p-9">
         {/* The portrait, big; the photobooth strip (which opens the gallery) over its lower right corner
             like a print, tilted 3° (the one overlap). */}
         <div className="relative pr-4 pb-4">
@@ -217,7 +205,7 @@ function About() {
             alt={a.portrait.alt}
             width={a.portrait.width}
             height={a.portrait.height}
-            sizes="(min-width: 1280px) 380px, (min-width: 768px) 45vw, 90vw"
+            sizes="(min-width: 1344px) 600px, (min-width: 768px) 45vw, 90vw"
             className="aspect-[3/2] h-auto w-full rounded-[18px] object-cover object-[45%_20%]"
           />
           <div className="strip absolute right-0 bottom-0 w-[36%] max-w-[140px] min-w-[108px]">
@@ -243,25 +231,18 @@ function About() {
             <span className="hidden sm:inline">{a.body}</span>
           </p>
           <p className="mt-2 text-[13px] text-fg-2">{a.languages}</p>
-        </div>
-      </div>
-      {/* Building, then the three things in the paragraph's last line, drawn. Above the route on phones and
-          in the narrow column from 1280px; beside it (left) when the card is full width, 768–1279px. */}
-      <div className="mt-3 md:hidden xl:block">
-        <Doodles />
-      </div>
-
-      <div className="mt-auto pt-3">
-        <div className="border-t border-[#e4dcd2] pt-3 md:flex md:items-center md:justify-between md:gap-8 xl:block">
-          <div className="hidden max-w-[360px] min-w-0 flex-1 md:block xl:hidden">
+          {/* Building, then the three things in the paragraph's last line, drawn. */}
+          <div className="mt-4 max-w-[360px]">
             <Doodles />
           </div>
-          <div className="md:w-[min(400px,50%)] md:shrink-0 xl:w-auto">
+          <div className="mt-4 max-w-[440px] border-t border-[#e4dcd2] pt-3">
             <CityRoute />
-            {/* The handwritten note, signed off in the card's bottom right corner. */}
+            {/* The handwritten note, signed off at the route's bottom right. */}
             <p className="mt-1 -rotate-2 text-right font-hand text-[1.3rem] leading-none font-semibold text-accent-deep">{a.note}</p>
           </div>
         </div>
+      </div>
+      </Reveal>
       </div>
     </section>
   );
