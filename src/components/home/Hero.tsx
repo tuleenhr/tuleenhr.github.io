@@ -59,7 +59,7 @@ export function Hero() {
 
           <div className="mt-2 lg:col-span-6 lg:mt-0">
             {/* What I built comes first, in full-contrast text. */}
-            <ul className="space-y-2 text-[1.1rem] leading-[1.4] text-pretty text-fg sm:text-[1.25rem]">
+            <ul className="space-y-2 text-[1.1rem] leading-[1.4] text-balance text-fg sm:text-[1.25rem]">
               {intro.proof.map((p, i) => (
                 <li key={p.lead}>
                   <strong className="font-bold">{p.lead}</strong>, {p.text}

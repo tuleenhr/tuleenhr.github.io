@@ -17,7 +17,7 @@ export const site = {
   // Browser tab and og:title: just the name. The intro lives in the description (link previews, search results).
   title: "Tuleen Rowaihy",
   description:
-    "Software engineer looking for a summer 2027 internship. Co-founder of KBT, launched with Hajruss; sole developer of Fiddlie's client portal. Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
+    "Software engineer looking for a summer 2027 internship. Co-founder & CTO of KBT, launched with Hajruss, a Saudi menswear brand; sole developer of Fiddlie's client portal, built in six weeks for a London product studio. Computer Science with Management at King's College London, on exchange at UC\u00a0San\u00a0Diego.",
   email: "tuleenhr@gmail.com",
   resume: "/docs/resume.pdf",
   /** Secondary: a plain link in the Contact section only. Résumé buttons everywhere go to `resume`. */
@@ -197,10 +197,10 @@ export const intro = {
   line: "CS with Management, King's College London \u201928 \u00b7 exchange at UC\u00a0San\u00a0Diego",
   /** The share image's line. */
   lineShort: "Computer Science with Management at King's College London, on exchange at UC San Diego.",
+  // The last two words of each line are joined by a no-break space, so a wrap never leaves one alone.
   proof: [
-    // TODO(Tuleen): describe Hajruss in 3–5 words (the site only says it's a fashion brand).
-    { lead: "Co-founder & CTO of KBT", text: "launched with the fashion brand Hajruss" },
-    { lead: "Sole developer at Fiddlie", text: "a client portal for a London product studio, in six weeks" },
+    { lead: "Co-founder & CTO of KBT", text: "launched with Hajruss, a Saudi menswear\u00a0brand" },
+    { lead: "Sole developer of Fiddlie's client portal", text: "built in six weeks for a London product\u00a0studio" },
   ],
   primary: { label: "See my work", href: "#work" },
   resume: "Résumé",
@@ -424,11 +424,11 @@ export const work = {
     dates: "Mar 2026 – now",
     tagline: "Your size for every piece, from one scan.",
     // TODO(Tuleen): pick one button name, “Check My Fit” or “Find my size”, and use it everywhere.
-    body: "Fashion brands add a “Find my size” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. We launched with our first brand, Hajruss, and our Shopify app for more brands is built and ready to launch.",
+    body: "Fashion brands add a “Find my size” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. We launched with Hajruss, a Saudi menswear brand, and our Shopify app for more brands is built and ready to launch.",
     myPart:
       "I lead product and engineering. Bodygram's scanner supplies the body measurements; I built what turns them into a size: the fit engine, which compares them with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow and the AWS deployment. The Shopify app is built and ready to launch.",
     /** body, shortened for phones. */
-    bodyShort: "Shoppers scan once with their phone and get their size for each piece. Launched with Hajruss; the Shopify app is ready to launch.",
+    bodyShort: "Shoppers scan once with their phone and get their size for each piece. Launched with Hajruss, a Saudi menswear brand; the Shopify app is ready to launch.",
     /** The home card's version of myPart (the full one is on /kbt). */
     myPartShort: "I lead product and engineering, and built the fit engine, the platform API and the Shopify widget.",
     /** One number from the repo: the platform suite's last full run was 5,336 passed, 0 failed (KBT-WIDGET-099). */
@@ -829,7 +829,7 @@ export const kbtCase: CaseStudy & {
   eyebrow: "CASE STUDY · CO-FOUNDER & CTO · 2026 – NOW",
   heading: { before: "Find ", highlight: "your size", after: " before you buy." },
   intro:
-    "KBT gives fashion brands a “Find my size” button. Scan once with your phone and get your size, area by area, for every piece. We launched with our first brand partner, Hajruss, and our Shopify app for more brands is built and ready to launch.",
+    "KBT gives fashion brands a “Find my size” button. Scan once with your phone and get your size, area by area, for every piece. We launched with Hajruss, a Saudi menswear brand, and our Shopify app for more brands is built and ready to launch.",
   pills: ["Co-founder & CTO", "Launched with Hajruss", "2026 – now"],
   facts: [
     {
