@@ -865,8 +865,8 @@ export const kbtCase: CaseStudy & {
   // Dropped in round 3 (swap back if wanted): Passkey Fit profile with encrypted, erasable fit data
   // (in our demo, not yet launched).
   alsoBuilt: [
-    "A Shopify app with a fit panel on the product page (shown on our demo store)",
-    "Fit rules stored as data, drafted for every garment style",
+    "A Shopify app with a fit panel (on our demo store)",
+    "Fit rules stored as data, per garment style",
     "Strict CSP and short-lived scan tokens",
     "k6 load tests of the shopper journey",
   ],

@@ -86,7 +86,7 @@ export function CaseStudyLayout({
               <h2 id="facts-title" className="sr-only">
                 {L.overview}
               </h2>
-              <dl className="grid gap-x-10 gap-y-7 md:grid-cols-3">
+              <dl className="grid gap-x-10 gap-y-5 md:grid-cols-3">
                 {study.facts.map((f) => (
                   <div key={f.title} className="border-t-2 border-fg pt-4">
                     <dt className={`text-[15px] font-bold ${tone.ink}`}>{f.title}</dt>
@@ -97,7 +97,7 @@ export function CaseStudyLayout({
             </section>
 
             {/* How it works */}
-            <section id="how-it-works" aria-labelledby="how-title" className="mt-20 px-1 sm:px-2 md:mt-28">
+            <section id="how-it-works" aria-labelledby="how-title" className="mt-14 px-1 sm:px-2 md:mt-20">
               <Reveal>
                 <CaseHeading id="how-title" number="01">
                   {L.howItWorks}
@@ -105,7 +105,7 @@ export function CaseStudyLayout({
               </Reveal>
               <HowItWorks steps={study.blocks} aspect={study.stepAspect} />
               {study.alsoBuilt && (
-                <div className="mt-12 md:mt-14">
+                <div className="mt-10 md:mt-12">
                   <h3 className="text-[15px] font-bold">{L.alsoBuilt}</h3>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {study.alsoBuilt.map((item) => (
@@ -119,7 +119,7 @@ export function CaseStudyLayout({
             </section>
 
             {/* One hard problem: one decision traced end to end, then the others in a line each. */}
-            <section aria-labelledby="hard-title" className="mt-20 px-1 sm:px-2 md:mt-28">
+            <section aria-labelledby="hard-title" className="mt-14 px-1 sm:px-2 md:mt-20">
               <Reveal>
                 <CaseHeading id="hard-title" number="02">
                   {L.hardProblem}
@@ -151,7 +151,7 @@ export function CaseStudyLayout({
             </section>
 
             {/* Outcome + what's next */}
-            <Reveal className="mt-20 md:mt-28">
+            <Reveal className="mt-14 md:mt-20">
               <div className={`rounded-[32px] px-6 py-10 sm:rounded-[44px] sm:px-12 sm:py-14 lg:px-14 ${tone.panel}`}>{closing}</div>
             </Reveal>
 

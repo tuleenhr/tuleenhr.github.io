@@ -25,7 +25,7 @@ export default function KbtPage() {
         // phone's fit ratings (the old fit figure rated a shirt on thigh). The QR sits in the top-right corner.
         <div className="relative">
           <QrCode url={startup.qr.url} caption={startup.qr.caption} captionClassName="text-stage-ink" className="mx-auto mb-6 lg:absolute lg:top-0 lg:right-0 lg:m-0" />
-          <PhoneVideo className="mx-auto lg:mr-auto lg:ml-6" />
+          <PhoneVideo className="mx-auto lg:mr-auto lg:ml-6 lg:w-[230px]" />
         </div>
       }
       heroAction={
@@ -60,12 +60,12 @@ export default function KbtPage() {
               tone={tone.ink}
               gridClassName="pt-1 md:grid-cols-3 md:gap-5 lg:gap-4"
               bleedClassName="-mx-6 px-6 scroll-px-6 sm:-mx-12 sm:px-12 sm:scroll-px-12"
-              itemClassName="w-[min(62vw,220px)]"
+              itemClassName="w-[min(52vw,190px)]"
               items={study.widget.shots.map((s) => ({
                 key: s.src,
                 node: (
                   <PhoneFrame screenStyle={{ aspectRatio: "364 / 630" }}>
-                    <Image src={s.src} alt={s.alt} fill sizes="(min-width: 1024px) 180px, (min-width: 768px) 240px, 62vw" className="object-cover object-top" />
+                    <Image src={s.src} alt={s.alt} fill sizes="(min-width: 1024px) 180px, (min-width: 768px) 240px, 52vw" className="object-cover object-top" />
                   </PhoneFrame>
                 ),
               }))}
