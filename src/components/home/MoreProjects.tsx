@@ -13,11 +13,11 @@ const tones = {
 
 
 /**
- * Three smaller projects as equal coloured tiles, each with its own miniature: polling is a labelled
- * illustration (no screenshots exist); the explorer and the opioid study show real data and results
- * from the projects. Below 768px each project is a compact row instead (title, description, stack and
- * code link; the pictures are display:none, and the one real image is lazy, so it isn't fetched).
- * One column of tiles from 768px, three from 1024px.
+ * Four smaller projects as equal coloured tiles, each with its own miniature: Tidy Up and polling are
+ * labelled illustrations (no screenshots exist); the explorer and the opioid study show real data and
+ * results from the projects. Below 768px each project is a compact row instead (title, description,
+ * stack and code link; the pictures are display:none, and the one real image is lazy, so it isn't
+ * fetched). One column of tiles from 768px, two from 1024px, four from 1280px.
  */
 export function MoreProjects() {
   const grid: Project[] = projects.grid;
@@ -33,7 +33,7 @@ export function MoreProjects() {
           </h2>
           <p className="hidden text-sm text-fg-2 sm:block">{m.subheading}</p>
         </div>
-        <ul className="mt-4 grid gap-3 sm:gap-5 lg:grid-cols-3">
+        <ul className="mt-4 grid gap-3 sm:gap-5 lg:grid-cols-2 xl:grid-cols-4">
           {m.tiles.map((t, i) => {
             const p = grid.find((g) => g.title === t.title);
             if (!p) return null;
@@ -51,17 +51,18 @@ export function MoreProjects() {
                 <div
                   aria-hidden="true"
                   className={`relative hidden h-32 overflow-hidden rounded-[14px] bg-white md:block ${t.art === "heatmap" ? "" : "p-4"} ${
-                    t.art === "polling" ? "border-2 border-dashed border-current/15 bg-white/70" : ""
+                    t.art === "polling" || t.art === "tidy" ? "border-2 border-dashed border-current/15 bg-white/70" : ""
                   }`}
                 >
                   {t.art === "polling" && <Polling />}
+                  {t.art === "tidy" && <Tidy />}
                   {t.art === "heatmap" && <Heatmap />}
                   {t.art === "eventStudy" && <EventStudy />}
                   {t.art === "eventStudy" && <span className={`absolute right-3 bottom-2 text-xs ${c.tag}`}>{m.eventStudy.label}</span>}
                 </div>
                 {/* Under the picture: what it is (illustration), or how to read it (the two real ones). */}
                 <div className={`mt-2 hidden text-[12.5px] leading-snug md:block ${c.ink}`}>
-                  {t.art === "polling" && <p className="italic">{m.illustration}</p>}
+                  {(t.art === "polling" || t.art === "tidy") && <p className="italic">{m.illustration}</p>}
                   {t.art === "eventStudy" && <p>{m.eventStudy.caption}</p>}
                   {t.art === "heatmap" && (
                     <p className="flex items-center gap-2">
@@ -90,6 +91,34 @@ export function MoreProjects() {
         </ul>
       </div>
     </section>
+  );
+}
+
+/** One messy date column, and the tidy preview beside it. */
+function Tidy() {
+  const T = work.more.tidy;
+  return (
+    <div className="flex h-full items-center gap-3 text-[11.5px]">
+      <div className="flex-1 overflow-hidden rounded-[8px] border border-[#5a3e2e]/20 bg-white">
+        <p className="border-b border-[#5a3e2e]/15 bg-[#f8e4d8] px-2 py-1 font-mono font-semibold">{T.column}</p>
+        {T.before.map((v) => (
+          <p key={v} className="truncate border-b border-[#5a3e2e]/10 px-2 py-0.5 font-mono last:border-0">
+            {v}
+          </p>
+        ))}
+      </div>
+      <span aria-hidden="true" className="text-base text-[#7a4e35]">
+        →
+      </span>
+      <div className="flex-1 overflow-hidden rounded-[8px] border border-[#5a3e2e]/20 bg-white">
+        <p className="border-b border-[#5a3e2e]/15 bg-[#f8e4d8] px-2 py-1 font-semibold">{T.preview}</p>
+        {T.before.map((v) => (
+          <p key={v} className="border-b border-[#5a3e2e]/10 px-2 py-0.5 font-mono font-semibold last:border-0">
+            {T.after}
+          </p>
+        ))}
+      </div>
+    </div>
   );
 }
 

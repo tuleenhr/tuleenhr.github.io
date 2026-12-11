@@ -354,6 +354,22 @@ export const projects = {
       demo: "sidekick",
     },
     {
+      // REVIEW(Tuleen), every fact here, checked against the course repo (cse190largecodebasesfall2026/
+      // openRefine-group-sathwika-1, branch "project", private): the tidyup package in main/src (column
+      // menu > Edit column > Tidy Up), 4 commit authors, Duckling via the documented docker run (no
+      // Dockerfile in the repo) called by HttpDucklingClient, a preview before Apply, TidyUpOperation
+      // writes a HistoryEntry (undo), 18 merged pull requests (only 4 with a formal review, so "code
+      // review" is left out). Final types at HEAD: dates, prices (with currency conversion) and
+      // temperatures; phone numbers were never built. Not merged upstream (not even to the repo's own
+      // master: PR #46 is open). TODO(Tuleen): add your part in one line; it's left out until you do.
+      title: "Tidy Up for OpenRefine",
+      description:
+        "A team of four added a per-column cleanup to OpenRefine's Java codebase, through pull requests. Duckling, run locally in Docker, spots dates, prices or temperatures; you pick a format, preview it, and it goes into the undo history. Course project, not merged upstream.",
+      stack: ["Java", "Duckling", "Docker"],
+      label: "Team project · UCSD · 2026",
+      href: null,
+    },
+    {
       // COGS 108 (UCSD, Fall 2026), Group 71. Repo is private to the course, so no link. My part, from
       // the report's CRediT list and git blame: 546 of 827 lines of modules/analysis.py, Analysis 1A
       // (the main estimate and the pre-trend check), datasets #4–#6.
@@ -495,6 +511,7 @@ export const work = {
     noCode: "Code not public",
     // Titles from projects.grid, in display order, each with its illustration and colour.
     tiles: [
+      { title: "Tidy Up for OpenRefine", art: "tidy", tone: "peach" },
       { title: "Did legal cannabis stores cut opioid deaths?", art: "eventStudy", tone: "sage" },
       { title: "Live classroom polling", art: "polling", tone: "butter" },
       { title: "London air-pollution explorer", art: "heatmap", tone: "sky" },
@@ -535,6 +552,13 @@ export const work = {
         { t: 2, pct: -17.4, lo: -29.2, hi: 0.4 },
         { t: 3, pct: -19.0, lo: -33.5, hi: 2.3 },
       ],
+    },
+    /** Words on the Tidy Up illustration: one messy date column and its preview (made-up values). */
+    tidy: {
+      column: "date",
+      before: ["3/12/26", "12 Mar 2026", "2026-3-12"],
+      after: "2026-03-12",
+      preview: "Preview",
     },
     /** Words on the polling illustration (no real session data). */
     polling: { live: "Live session", code: "join by room code", options: ["A", "B", "C"] },
