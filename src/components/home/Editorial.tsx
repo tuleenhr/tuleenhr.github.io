@@ -22,7 +22,7 @@ export function Editorial() {
 
   return (
     <div className="theme-light px-5 sm:px-8 xl:px-12">
-      <div className="mx-auto mt-5 grid max-w-[1344px] gap-5">
+      <div className="mx-auto mt-5 grid max-w-[1344px] grid-cols-[minmax(0,1fr)] gap-5">
         <Reveal>
           <Fiddlie />
         </Reveal>
@@ -51,7 +51,7 @@ function BrowserWindow({ label, className = "", children }: { label: string; cla
           <span className="size-2.5 rounded-full bg-fg/15" />
           <span className="size-2.5 rounded-full bg-fg/15" />
         </span>
-        <span className="ml-3 truncate">{label}</span>
+        <span className="ml-3 min-w-0 truncate">{label}</span>
       </figcaption>
       {children}
     </figure>
@@ -70,7 +70,7 @@ function Fiddlie() {
     <article
       id={f.id}
       aria-labelledby="fiddlie-title"
-      className="grid gap-6 rounded-[28px] bg-[#f0cbd7] p-5 sm:rounded-[32px] sm:p-7 lg:grid-cols-12 lg:items-center lg:gap-x-8 lg:px-10 lg:py-7"
+      className="grid grid-cols-[minmax(0,1fr)] gap-6 rounded-[28px] bg-[#f0cbd7] p-5 sm:rounded-[32px] sm:p-7 lg:grid-cols-12 lg:items-center lg:gap-x-8 lg:px-10 lg:py-7"
     >
       <div className="lg:col-span-5">
         <h3 id="fiddlie-title" className="text-[clamp(2.3rem,3.4vw,2.9rem)] leading-none font-bold tracking-[-0.055em]">
