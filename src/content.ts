@@ -423,15 +423,15 @@ export const work = {
     /** Handwritten, by the fit figure's S / M / L control. */
     figureNote: "pick a size",
     title: "KBT",
-    status: "Launched",
+    status: "Launched with Hajruss",
     role: "Co-founder & CTO",
     dates: "Mar 2026 – now",
     tagline: "Your size for every piece, from one scan.",
-    body: "Fashion brands add a “Find my size” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. We launched with our first brand, Hajruss, and I'm now turning it into a Shopify app for more brands.",
+    body: "Fashion brands add a “Find my size” button to their product pages. Shoppers scan once with their phone and get their size, plus an area-by-area fit, for each piece. We launched with our first brand, Hajruss, and our Shopify app for more brands is built and ready to launch.",
     myPart:
-      "I lead product and engineering. Bodygram's scanner supplies the body measurements; I built what turns them into a size: the fit engine, which compares them with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow and the AWS deployment. Now I'm getting the Shopify app ready for production, with a Fit profile shoppers can reuse at other stores.",
+      "I lead product and engineering. Bodygram's scanner supplies the body measurements; I built what turns them into a size: the fit engine, which compares them with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow and the AWS deployment. The Shopify app is built and ready to launch.",
     /** body, shortened for phones. */
-    bodyShort: "Shoppers scan once with their phone and get their size for each piece. Launched with Hajruss, now becoming a Shopify app.",
+    bodyShort: "Shoppers scan once with their phone and get their size for each piece. Launched with Hajruss; the Shopify app is ready to launch.",
     /** The home card's version of myPart (the full one is on /kbt). */
     myPartShort: "I lead product and engineering, and built the fit engine, the platform API and the Shopify widget.",
     stack: ["Next.js", "PostgreSQL", "AWS"],
@@ -712,7 +712,7 @@ export const caseStudyLabels = {
   challenges: "Key challenges",
   outcome: "Outcome",
   whatsNext: "What's next",
-  notLive: "Not live yet",
+  notLive: "Shopify app: ready to launch",
   next: "Next case study",
 };
 
@@ -823,7 +823,7 @@ export const kbtCase: CaseStudy & {
   eyebrow: "CASE STUDY · CO-FOUNDER & CTO · 2026 – NOW",
   heading: { before: "Find ", highlight: "your size", after: " before you buy." },
   intro:
-    "KBT gives fashion brands a “Find my size” button. Scan once with your phone and get your size, area by area, for every piece. We launched with our first brand partner, Hajruss, and I'm now turning it into a Shopify app for more brands.",
+    "KBT gives fashion brands a “Find my size” button. Scan once with your phone and get your size, area by area, for every piece. We launched with our first brand partner, Hajruss, and our Shopify app for more brands is built and ready to launch.",
   pills: ["Co-founder & CTO", "Launched with Hajruss", "2026 – now"],
   facts: [
     {
@@ -869,7 +869,7 @@ export const kbtCase: CaseStudy & {
     },
   ],
   alsoBuilt: [
-    "A Shopify app with a fit panel on the product page (on our demo store)",
+    "A Shopify app with a fit panel on the product page, ready to launch (shown on our demo store)",
     "Fit rules stored as data, drafted for every garment style",
     "Passkey Fit profile with encrypted, erasable fit data (in our demo, not yet launched)",
     "Strict CSP and short-lived scan tokens",
@@ -894,8 +894,9 @@ export const kbtCase: CaseStudy & {
     },
   ],
   next: { label: "Fiddlie", href: "/fiddlie" },
+  // What's next is about the Shopify app only: KBT itself is launched with Hajruss.
   whatsNext:
-    "Taking the Shopify app from our demo store to production for any Shopify brand, then a public App Store listing and other platforms such as Zid.",
+    "The Shopify app is built and ready to launch. Next, we take it from our demo store to production for any Shopify brand, then a public App Store listing and other platforms such as Zid.",
   live: { label: "Try the Hajruss launch", href: liveKbtUrl },
   // The Shopify app on KBT's own demo store (a fictional label, nothing for sale). The first two screens
   // are frames from the 18 Nov demo recording (before the scan, so nobody is in them); the result is the
