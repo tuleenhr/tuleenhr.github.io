@@ -390,14 +390,6 @@ export const projects = {
       href: "https://github.com/tuleenhr/classroom-polling",
     },
     {
-      title: "Recipe discovery",
-      description:
-        "A recipe platform with search, filters, favourites and a featured-recipes carousel.",
-      stack: ["Python", "Django"],
-      label: "Team project · 2025",
-      href: "https://github.com/tuleenhr/recipe-discovery",
-    },
-    {
       title: "London air-pollution explorer",
       description:
         "Air pollution across 30+ London boroughs, shown as heat maps and charts over time.",
@@ -512,12 +504,11 @@ export const work = {
     illustration: "Illustration, not a screenshot",
     /** Shown on a tile with no public repository, so it doesn't read as a missing link. */
     noCode: "Code not public",
-    // Titles from projects.grid, in display order (recipes last), each with its illustration and colour.
+    // Titles from projects.grid, in display order, each with its illustration and colour.
     tiles: [
       { title: "Did legal cannabis stores cut opioid deaths?", art: "eventStudy", tone: "sage" },
       { title: "Live classroom polling", art: "polling", tone: "butter" },
       { title: "London air-pollution explorer", art: "heatmap", tone: "sky" },
-      { title: "Recipe discovery", art: "recipes", tone: "peach" },
     ] as const,
     /** The explorer's tile shows real data, so it's labelled as such instead of "Illustration". */
     /** The map's colour scale (from mapno22023.csv: annual mean, µg/m³; 2nd–98th percentile). */

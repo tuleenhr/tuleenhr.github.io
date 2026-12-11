@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Search } from "lucide-react";
 import { projects, work, type Project } from "@/content";
 import { CodeLink } from "../CodeLink";
 import { Reveal } from "../ui";
@@ -14,9 +13,9 @@ const tones = {
 
 
 /**
- * Four smaller projects as equal coloured tiles, each with its own miniature: polling and recipes
- * are labelled illustrations (no screenshots exist); the explorer and the opioid study show real data
- * and results from the projects.
+ * Three smaller projects as equal coloured tiles, each with its own miniature: polling is a labelled
+ * illustration (no screenshots exist); the explorer and the opioid study show real data and results
+ * from the projects. One column below 1024px, three from there.
  */
 export function MoreProjects() {
   const grid: Project[] = projects.grid;
@@ -32,7 +31,7 @@ export function MoreProjects() {
           </h2>
           <p className="hidden text-sm text-fg-2 sm:block">{m.subheading}</p>
         </div>
-        <ul className="mt-4 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <ul className="mt-4 grid gap-3 sm:gap-5 lg:grid-cols-3">
           {m.tiles.map((t, i) => {
             const p = grid.find((g) => g.title === t.title);
             if (!p) return null;
@@ -44,24 +43,23 @@ export function MoreProjects() {
                 as="li"
                 key={t.title}
                 delay={i * 60}
-                className={`tile row-span-5 grid grid-rows-subgrid gap-y-0 rounded-[22px] p-4 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] ${c.bg}`}
+                className={`tile row-span-5 grid grid-rows-subgrid gap-y-0 rounded-[20px] p-3.5 sm:rounded-[22px] sm:p-4 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] ${c.bg}`}
               >
                 {/* Drawn illustrations get a dashed edge, so they never read as a screenshot or a live demo. */}
                 <div
                   aria-hidden="true"
                   className={`relative h-32 overflow-hidden rounded-[14px] bg-white ${t.art === "heatmap" ? "" : "p-4"} ${
-                    t.art === "polling" || t.art === "recipes" ? "border-2 border-dashed border-current/15 bg-white/70" : ""
+                    t.art === "polling" ? "border-2 border-dashed border-current/15 bg-white/70" : ""
                   }`}
                 >
                   {t.art === "polling" && <Polling />}
                   {t.art === "heatmap" && <Heatmap />}
-                  {t.art === "recipes" && <Recipes />}
                   {t.art === "eventStudy" && <EventStudy />}
                   {t.art === "eventStudy" && <span className={`absolute right-3 bottom-2 text-xs ${c.tag}`}>{m.eventStudy.label}</span>}
                 </div>
                 {/* Under the picture: what it is (illustration), or how to read it (the two real ones). */}
                 <div className={`mt-2 text-[12.5px] leading-snug ${c.ink}`}>
-                  {(t.art === "polling" || t.art === "recipes") && <p className="italic">{m.illustration}</p>}
+                  {t.art === "polling" && <p className="italic">{m.illustration}</p>}
                   {t.art === "eventStudy" && <p>{m.eventStudy.caption}</p>}
                   {t.art === "heatmap" && (
                     <p className="flex items-center gap-2">
@@ -179,65 +177,6 @@ function Heatmap() {
           {l.text}
         </span>
       ))}
-    </>
-  );
-}
-
-// Three dishes drawn in brown ink over a peach wash: a cookie, a bowl of pasta, a salad.
-const DISHES = [
-  <>
-    <circle cx="31" cy="24" r="15" fill="#f6d6c2" transform="translate(1.5 1.5)" stroke="none" />
-    <path d="M30 9.5c8.7-.3 15.6 6.4 15.5 14.6-.1 8.6-7.2 15-15.7 14.7C21.6 38.5 15 31.9 15.4 23.6 15.8 15.8 22 9.8 30 9.5Z" />
-    <circle cx="24.5" cy="19.5" r="1.7" fill="#7a4e35" />
-    <circle cx="34.5" cy="17" r="1.7" fill="#7a4e35" />
-    <circle cx="33" cy="28.5" r="1.7" fill="#7a4e35" />
-    <circle cx="23.5" cy="29" r="1.7" fill="#7a4e35" />
-    <path d="M39 23.5l1.6 1" />
-  </>,
-  <>
-    <path d="M10 26c1 9.4 9.6 15 21 15s20-5.6 21-15Z" fill="#f6d6c2" transform="translate(1.5 1.5)" stroke="none" />
-    <path d="M9.5 25.5c.8 9.4 9.4 15.6 21.4 15.6S51.5 35 52.3 25.4" />
-    <path d="M7.6 25.2c11.9-1 34.6-1.1 46.6.2" />
-    <path d="M17 24.6c2-6 6-8 9-4s6 1 8-3 7-3 9 7" />
-    <path d="M34 12.5c1.8-2.6 1-4.6-1-5.6M27.5 13.4c1.3-2 .6-3.6-.9-4.4" />
-  </>,
-  <>
-    <path d="M10 27c.8 8.6 9.6 14 21 14s20-5.4 21-14Z" fill="#f6d6c2" transform="translate(1.5 1.5)" stroke="none" />
-    <path d="M9.4 26.6c.8 8.6 9.6 14.6 21.2 14.6s20.4-6 21.2-14.6" />
-    <path d="M7.8 26.4c11.8-1 34.4-1.1 46.4.2" />
-    <path d="M15 25.4c-.2-6.2 5-9.4 9.4-6.2M23.8 24.6c.6-7 8-9.4 11.4-4M34 25.2c1.6-6.2 9.2-7.2 11.2-1" />
-    <circle cx="29.6" cy="20.6" r="2.4" />
-  </>,
-];
-
-/** The featured-recipes carousel, fanned: three drawn dishes, the middle one favourited. */
-function Recipes() {
-  return (
-    <>
-      <div className="flex w-fit items-center gap-1.5 rounded-full border border-[#e7c9b6] px-2.5 py-1 text-[11.5px] text-[#7a4e35]">
-        <Search className="size-3" />
-        Search recipes
-      </div>
-      <div className="relative mt-2 flex justify-center">
-        {DISHES.map((d, i) => (
-          <div
-            key={i}
-            className={`relative -mx-1.5 rounded-[12px] border border-[#efd3c2] bg-[#fdf4ee] px-1.5 pt-1.5 pb-1 shadow-[var(--shadow-rest)] ${
-              ["-rotate-6 translate-y-1.5", "z-10 scale-110", "rotate-6 translate-y-1.5"][i]
-            }`}
-          >
-            <svg viewBox="0 0 62 48" className="w-[62px]" fill="none" stroke="#7a4e35" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              {d}
-            </svg>
-            {i === 1 && <span className="absolute top-1 right-1.5 text-[12px] text-[#b5472e]">♥</span>}
-          </div>
-        ))}
-      </div>
-      <div className="mt-2.5 flex justify-center gap-1">
-        {[12, 5, 5].map((w, i) => (
-          <span key={i} className="h-[5px] rounded-full" style={{ width: w, background: i ? "#efd3c2" : "#c9805a" }} />
-        ))}
-      </div>
     </>
   );
 }
