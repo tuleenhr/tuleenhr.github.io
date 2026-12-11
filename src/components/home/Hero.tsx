@@ -66,8 +66,10 @@ export function Hero() {
                 </li>
               ))}
             </ul>
-            {/* One compact education line (#55525c on the page: 7.3:1, AA and AAA). */}
-            <p className="mt-3 text-[15px] leading-[1.5] text-pretty text-[#55525c] sm:text-base">{intro.line}</p>
+            {/* School, at the proof lines' size and ink, with the schools in bold. */}
+            <p className="mt-2 text-[1.1rem] leading-[1.4] text-balance text-fg sm:text-[1.25rem]">
+              {intro.school.map((s) => (s.strong ? <strong key={s.text} className="font-bold">{s.text}</strong> : s.text))}
+            </p>
             {/* Where and when I can work. */}
             <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13.5px] font-semibold text-[#2f6b4c] shadow-[var(--shadow-rest)] sm:text-sm">
               <span aria-hidden="true" className="live-dot relative size-2 shrink-0 rounded-full bg-go shadow-[0_0_0_3px_rgb(52_199_123/0.18)]" />

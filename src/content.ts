@@ -164,8 +164,16 @@ export const intro = {
   label: "Software engineer \u00b7 Class of 2028",
   status: "Open to London, the US and Riyadh for summer 2027 internships",
   name: ["Tuleen", "Rowaihy"],
-  /** One compact education line (the class year is in the eyebrow above the name). BSc 2024–2028. */
-  line: "CS with Management, King's College London \u00b7 exchange at UC\u00a0San\u00a0Diego",
+  /**
+   * The education line, as big as the proof lines, with the two schools in bold (the class year is in
+   * the eyebrow above the name). BSc 2024–2028. Segments marked `strong` are bold.
+   */
+  school: [
+    { text: "CS with Management, " },
+    { text: "King's\u00a0College\u00a0London", strong: true },
+    { text: "\u00a0\u00b7 exchange at " },
+    { text: "UC\u00a0San\u00a0Diego", strong: true },
+  ],
   /** The share image's line (its eyebrow is `label`, which already says Class of 2028). */
   lineShort: "Computer Science with Management at King's College London, on exchange at UC San Diego.",
   // The last two words of each line are joined by a no-break space, so a wrap never leaves one alone.
