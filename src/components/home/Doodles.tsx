@@ -78,11 +78,11 @@ const SCENES = [
   },
 ];
 
-export function Doodles({ className = "", size = "regular" }: { className?: string; size?: "regular" | "small" }) {
+export function Doodles({ className = "" }: { className?: string }) {
   return (
     <div aria-hidden="true" className={`flex items-end justify-between gap-3 pr-1 ${className}`}>
       {SCENES.map((s) => (
-        <svg key={s.key} viewBox="0 0 72 64" className={`${size === "small" ? "w-[46px]" : "w-[64px]"} overflow-visible ${s.tilt}`} fill="none">
+        <svg key={s.key} viewBox="0 0 72 64" className={`w-[64px] overflow-visible ${s.tilt}`} fill="none">
           <g fill={WASH} transform="translate(2.5 2)">
             {s.wash}
           </g>

@@ -1,182 +1,238 @@
 import Image from "next/image";
-import { ChevronDown } from "lucide-react";
-import type { ReactNode } from "react";
+import { Search } from "lucide-react";
 import { projects, work, type Project } from "@/content";
 import { CodeLink } from "../CodeLink";
-import { SectionTitle } from "../ui";
+import { Reveal } from "../ui";
+
+const tones = {
+  butter: { bg: "bg-[#f6edcf]", ink: "text-[#4f4630]", tag: "text-[#6e5a1f]" },
+  sky: { bg: "bg-[#e1ecf6]", ink: "text-[#2f4257]", tag: "text-[#2d4c6e]" },
+  peach: { bg: "bg-[#f8e4d8]", ink: "text-[#5a3e2e]", tag: "text-[#7a4e35]" },
+  sage: { bg: "bg-[#e6eddf]", ink: "text-[#39472f]", tag: "text-[#46603a]" },
+} as const;
+
 
 /**
- * Smaller and team projects as a compact list: the two most relevant first, the rest behind "show
- * more". The two with real data open a detail view (the full event-study chart with its axes, and the
- * NO2 map with its colour scale); the homepage entry itself stays one or two lines.
+ * Four smaller projects as equal coloured tiles, each with its own miniature: polling and recipes
+ * are labelled illustrations (no screenshots exist); the explorer and the opioid study show real data
+ * and results from the projects.
  */
 export function MoreProjects() {
+  const grid: Project[] = projects.grid;
   const m = work.more;
-  const grid: Project[] = projects.grid.filter((p) => p.label !== "Personal project");
-  const first = m.first.map((t) => grid.find((p) => p.title === t)!);
-  const rest = grid.filter((p) => !m.first.includes(p.title));
-
   return (
     <section aria-labelledby="more-title" className="theme-light px-5 sm:px-8 xl:px-12">
       <div className="mx-auto mt-14 max-w-[1344px] lg:mt-16">
         <div className="flex items-baseline justify-between gap-4">
-          <SectionTitle id="more-title" number={m.number}>
+          {/* Numbered like Featured work, About and Journey. */}
+          <h2 id="more-title" className="flex items-baseline gap-3 text-[1.85rem] leading-none font-bold tracking-[-0.035em] sm:text-[2rem]">
+            <span className="font-mono text-[13px] font-normal tracking-normal text-fg-2">{m.number}</span>
             {m.heading}
-          </SectionTitle>
+          </h2>
           <p className="hidden text-sm text-fg-2 sm:block">{m.subheading}</p>
         </div>
-        <ul className="mt-5 divide-y divide-hair border-y border-hair">
-          {first.map((p) => (
-            <Row key={p.title} p={p} />
-          ))}
+        <ul className="mt-5 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {m.tiles.map((t, i) => {
+            const p = grid.find((g) => g.title === t.title);
+            if (!p) return null;
+            const c = tones[t.tone];
+            return (
+              <Reveal as="li" key={t.title} delay={i * 60} className={`rounded-[26px] p-5 ${c.bg}`}>
+                {/* Drawn illustrations get a dashed edge, so they never read as a screenshot or a live demo. */}
+                <div
+                  aria-hidden="true"
+                  className={`relative h-40 overflow-hidden rounded-[16px] bg-white ${t.art === "heatmap" ? "" : "p-4"} ${
+                    t.art === "polling" || t.art === "recipes" ? "border-2 border-dashed border-current/15 bg-white/70" : ""
+                  }`}
+                >
+                  {t.art === "polling" && <Polling />}
+                  {t.art === "heatmap" && <Heatmap />}
+                  {t.art === "recipes" && <Recipes />}
+                  {t.art === "eventStudy" && <EventStudy />}
+                  <span
+                    className={`absolute bottom-2 text-xs ${c.tag} ${
+                      t.art === "heatmap" ? "left-2.5 rounded-full bg-white/92 px-2 py-0.5 font-semibold" : "right-3"
+                    }`}
+                  >
+                    {t.art === "heatmap" ? m.realData : t.art === "eventStudy" ? m.eventStudy.label : m.illustration}
+                  </span>
+                </div>
+                {/* How to read the two real-data visuals. */}
+                {t.art === "eventStudy" && <p className={`mt-2 text-[12.5px] leading-snug ${c.ink}`}>{m.eventStudy.caption}</p>}
+                {t.art === "heatmap" && (
+                  <div className={`mt-2 flex items-center gap-2 text-[12.5px] ${c.ink}`}>
+                    <span>{m.no2Scale.label}</span>
+                    <span className="ml-auto font-mono text-[11.5px]">{m.no2Scale.low}</span>
+                    <span aria-hidden="true" className="h-2 w-16 rounded-full bg-[linear-gradient(90deg,#faeed6,#f3b485,#b8473f,#962634)]" />
+                    <span className="font-mono text-[11.5px]">{m.no2Scale.high}</span>
+                  </div>
+                )}
+                <h3 className="mt-4 text-lg font-bold tracking-[-0.015em]">{p.title}</h3>
+                <p className={`mt-1.5 text-[15px] leading-relaxed ${c.ink}`}>{p.description}</p>
+                <p className={`mt-3 font-mono text-xs ${c.ink}`}>
+                  {p.stack.join(" · ")} · {p.label.replace(/^Team project · /, "")}
+                </p>
+                <div className="mt-3">
+                  {p.href ? (
+                    <CodeLink href={p.href} title={p.title} className={c.tag} />
+                  ) : (
+                    <p className={`text-[12.5px] ${c.ink} opacity-80`}>{m.noCode}</p>
+                  )}
+                </div>
+              </Reveal>
+            );
+          })}
         </ul>
-        {rest.length > 0 && (
-          <details className="group/more">
-            <summary className="flex cursor-pointer list-none items-center gap-1.5 py-3 text-[15px] font-semibold text-accent-deep [&::-webkit-details-marker]:hidden">
-              {m.showMore(rest.length)}
-              <ChevronDown className="size-4 transition-transform group-open/more:rotate-180" aria-hidden="true" />
-            </summary>
-            <ul className="divide-y divide-hair border-b border-hair">
-              {rest.map((p) => (
-                <Row key={p.title} p={p} />
-              ))}
-            </ul>
-          </details>
-        )}
       </div>
     </section>
   );
 }
 
-function Row({ p }: { p: Project }) {
-  const m = work.more;
-  const detail =
-    p.title === "Did legal cannabis stores cut opioid deaths?" ? (
-      <Detail label={m.resultLabel}>
-        <EventStudyChart />
-      </Detail>
-    ) : p.title === "London air-pollution explorer" ? (
-      <Detail label={m.mapLabel}>
-        <No2Map />
-      </Detail>
-    ) : null;
+/** A live vote filling in, beside the points podium. */
+function Polling() {
+  const P = work.more.polling;
   return (
-    <li className="grid gap-x-8 gap-y-2 py-4 md:grid-cols-[minmax(0,1fr)_auto]">
-      <div className="min-w-0">
-        <h3 className="text-[17px] font-bold tracking-[-0.01em]">{p.title}</h3>
-        <p className="mt-1 max-w-[75ch] text-[15px] leading-relaxed text-fg-2">{p.description}</p>
-        <p className="mt-1.5 font-mono text-[12.5px] text-fg-2">
-          {p.stack.join(" · ")} · {p.label}
-        </p>
-        {detail}
+    <>
+      <div className="flex items-center justify-between text-[12.5px] font-semibold">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-2 rounded-full bg-[#e0533d]" />
+          {P.live}
+        </span>
+        <span className="rounded-full bg-[#f6edcf] px-2 py-0.5 font-mono text-[11px] font-normal">{P.code}</span>
       </div>
-      <div className="md:pt-0.5 md:text-right">
-        {p.href ? <CodeLink href={p.href} title={p.title} className="text-accent-deep" /> : <p className="text-[13px] text-fg-2">{m.noCode}</p>}
+      <div className="mt-3 flex items-end gap-4">
+        <div className="grid flex-1 gap-2 self-center">
+          {P.options.map((o, i) => (
+            <div key={o} className="flex items-center gap-2 text-[11.5px] font-semibold">
+              <span className="w-2.5">{o}</span>
+              <span className="h-3 rounded-full" style={{ width: `${[64, 26, 14][i]}%`, background: ["#e3b93c", "#ebcb6a", "#f1da97"][i] }} />
+            </div>
+          ))}
+        </div>
+        <div className="flex items-end gap-1">
+          {[
+            [2, 40, "#ebcb6a"],
+            [1, 56, "#e3b93c"],
+            [3, 28, "#f1da97"],
+          ].map(([n, h, bg]) => (
+            <div key={n} className="flex flex-col items-center gap-1">
+              <span className="size-4 rounded-full border-2 border-[#4f4630] bg-white" />
+              <span className="flex w-7 justify-center rounded-t-[6px] pt-1 text-[11px] font-extrabold text-[#4f4630]" style={{ height: h as number, background: bg as string }}>
+                {n}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
-    </li>
-  );
-}
-
-/** A disclosure under a project: its real result, full size and readable. */
-function Detail({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <details className="group/d mt-2">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-[14px] font-semibold text-accent-deep [&::-webkit-details-marker]:hidden">
-        {label}
-        <ChevronDown className="size-4 transition-transform group-open/d:rotate-180" aria-hidden="true" />
-      </summary>
-      <div className="mt-3 max-w-[640px] rounded-[16px] bg-white p-4 shadow-[var(--shadow-rest)] sm:p-5">{children}</div>
-    </details>
+    </>
   );
 }
 
 /**
- * The study's event-study plot from its real estimates (results/event_study_opioid.csv, all cohorts):
- * % change vs the year before sales (−1), with 95% bootstrap intervals, and labelled axes.
+ * The study's event-study plot, drawn from its real estimates: each year's change against the year
+ * before sales, with 95% intervals. The slope starts before the stores open, which is the finding.
  */
-function EventStudyChart() {
+function EventStudy() {
   const E = work.more.eventStudy;
-  const W = 470;
-  const H = 270;
-  const pad = { l: 70, r: 10, t: 14, b: 48 };
-  const ts = E.points.map((p) => p.t);
-  const tMin = Math.min(...ts);
-  const tMax = Math.max(...ts);
-  const x = (t: number) => pad.l + ((t - tMin + 0.5) / (tMax - tMin + 1)) * (W - pad.l - pad.r);
-  const yMin = -40;
-  const yMax = 40;
-  const y = (v: number) => pad.t + ((yMax - v) / (yMax - yMin)) * (H - pad.t - pad.b);
-  const yTicks = [-40, -20, 0, 20, 40];
-  const signed = (v: number, unit = "") => (v > 0 ? `+${v}${unit}` : v < 0 ? `−${-v}${unit}` : `0${unit}`);
+  // -36% to +34% covers every interval; top is +34.
+  const y = (p: number) => `${((34 - p) / 70) * 100}%`;
+  const opensAt = (E.points.findIndex((p) => p.t === 0) / E.points.length) * 100;
   return (
-    <figure>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={E.caption} className="h-auto w-full text-fg-2">
-        {yTicks.map((v) => (
-          <g key={v}>
-            <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#9a96a3" : "#ebe8ef"} strokeDasharray={v === 0 ? "4 4" : undefined} />
-            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="14" fill="currentColor">
-              {signed(v, "%")}
-            </text>
-          </g>
-        ))}
-        {/* Sales begin between year −1 and year 0. */}
-        <line x1={x(-0.5)} x2={x(-0.5)} y1={pad.t} y2={H - pad.b} stroke="#46603a" strokeDasharray="3 4" />
-        <text x={x(-0.5) + 6} y={pad.t + 13} fontSize="14" fontWeight="600" fill="#46603a">
-          {E.opens}
-        </text>
+    <div className="relative h-[calc(100%-14px)]">
+      <span className="absolute inset-x-0 border-t border-dashed border-[#c9d3c2]" style={{ top: y(0) }} />
+      <span className="absolute inset-y-0 border-l border-dashed border-[#46603a]" style={{ left: `${opensAt}%` }} />
+      <span className="absolute top-0 ml-1.5 text-[11px] font-semibold text-[#46603a]" style={{ left: `${opensAt}%` }}>
+        {E.opens}
+      </span>
+      <div className="grid h-full grid-cols-9">
         {E.points.map((p) => (
-          <g key={p.t}>
-            <line x1={x(p.t)} x2={x(p.t)} y1={y(p.hi)} y2={y(p.lo)} stroke="#b7c4ae" strokeWidth="2" />
-            <circle cx={x(p.t)} cy={y(p.pct)} r="5" fill={p.t === -1 ? "#fff" : "#46603a"} stroke="#46603a" strokeWidth="2" />
-            <text x={x(p.t)} y={H - pad.b + 20} textAnchor="middle" fontSize="14" fill="currentColor">
-              {signed(p.t)}
-            </text>
-          </g>
+          <div key={p.t} className="relative">
+            <span className="absolute left-1/2 w-px -translate-x-1/2 bg-[#b7c4ae]" style={{ top: y(p.hi), bottom: `calc(100% - ${y(p.lo)})` }} />
+            <span
+              className={`absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#46603a] ${p.t === -1 ? "bg-white" : "bg-[#46603a]"}`}
+              style={{ top: y(p.pct) }}
+            />
+          </div>
         ))}
-        <text x={(pad.l + W - pad.r) / 2} y={H - 4} textAnchor="middle" fontSize="14" fill="currentColor">
-          {E.xLabel}
-        </text>
-        <text transform={`translate(14 ${(pad.t + H - pad.b) / 2}) rotate(-90)`} textAnchor="middle" fontSize="14" fill="currentColor">
-          {E.yLabel}
-        </text>
-      </svg>
-      <figcaption className="mt-2 text-[13px] leading-snug text-fg-2">{E.caption}</figcaption>
-    </figure>
+      </div>
+    </div>
   );
 }
 
-/** The real 2023 NO2 map of London with its two hotspots named and its colour scale. */
-function No2Map() {
-  const m = work.more;
-  const n = m.no2;
+/** The real 2023 NO2 map of London, full bleed, with its two hotspots named. */
+function Heatmap() {
+  const n = work.more.no2;
   return (
-    <figure>
-      <div className="relative overflow-hidden rounded-[10px]">
-        <Image
-          src={n.src}
-          alt="Map of annual mean NO₂ across Greater London in 2023: highest in central London and around Heathrow, lowest at the edges."
-          width={59}
-          height={46}
-          unoptimized
-          className="h-auto w-full [image-rendering:pixelated]"
-        />
-        {n.labels.map((l) => (
-          <span
-            key={l.text}
-            aria-hidden="true"
-            className="absolute rounded-full bg-white/90 px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap text-fg"
-            style={{ left: `${l.x * 100}%`, top: `${l.y * 100}%` }}
+    <>
+      <Image src={n.src} alt="" width={59} height={46} unoptimized className="h-full w-full object-cover [image-rendering:pixelated]" />
+      {n.labels.map((l) => (
+        <span
+          key={l.text}
+          className="absolute rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap text-fg"
+          style={{ left: `${l.x * 100}%`, top: `${l.y * 100}%` }}
+        >
+          {l.text}
+        </span>
+      ))}
+    </>
+  );
+}
+
+// Three dishes drawn in brown ink over a peach wash: a cookie, a bowl of pasta, a salad.
+const DISHES = [
+  <>
+    <circle cx="31" cy="24" r="15" fill="#f6d6c2" transform="translate(1.5 1.5)" stroke="none" />
+    <path d="M30 9.5c8.7-.3 15.6 6.4 15.5 14.6-.1 8.6-7.2 15-15.7 14.7C21.6 38.5 15 31.9 15.4 23.6 15.8 15.8 22 9.8 30 9.5Z" />
+    <circle cx="24.5" cy="19.5" r="1.7" fill="#7a4e35" />
+    <circle cx="34.5" cy="17" r="1.7" fill="#7a4e35" />
+    <circle cx="33" cy="28.5" r="1.7" fill="#7a4e35" />
+    <circle cx="23.5" cy="29" r="1.7" fill="#7a4e35" />
+    <path d="M39 23.5l1.6 1" />
+  </>,
+  <>
+    <path d="M10 26c1 9.4 9.6 15 21 15s20-5.6 21-15Z" fill="#f6d6c2" transform="translate(1.5 1.5)" stroke="none" />
+    <path d="M9.5 25.5c.8 9.4 9.4 15.6 21.4 15.6S51.5 35 52.3 25.4" />
+    <path d="M7.6 25.2c11.9-1 34.6-1.1 46.6.2" />
+    <path d="M17 24.6c2-6 6-8 9-4s6 1 8-3 7-3 9 7" />
+    <path d="M34 12.5c1.8-2.6 1-4.6-1-5.6M27.5 13.4c1.3-2 .6-3.6-.9-4.4" />
+  </>,
+  <>
+    <path d="M10 27c.8 8.6 9.6 14 21 14s20-5.4 21-14Z" fill="#f6d6c2" transform="translate(1.5 1.5)" stroke="none" />
+    <path d="M9.4 26.6c.8 8.6 9.6 14.6 21.2 14.6s20.4-6 21.2-14.6" />
+    <path d="M7.8 26.4c11.8-1 34.4-1.1 46.4.2" />
+    <path d="M15 25.4c-.2-6.2 5-9.4 9.4-6.2M23.8 24.6c.6-7 8-9.4 11.4-4M34 25.2c1.6-6.2 9.2-7.2 11.2-1" />
+    <circle cx="29.6" cy="20.6" r="2.4" />
+  </>,
+];
+
+/** The featured-recipes carousel, fanned: three drawn dishes, the middle one favourited. */
+function Recipes() {
+  return (
+    <>
+      <div className="flex w-fit items-center gap-1.5 rounded-full border border-[#e7c9b6] px-2.5 py-1 text-[11.5px] text-[#7a4e35]">
+        <Search className="size-3" />
+        Search recipes
+      </div>
+      <div className="relative mt-2 flex justify-center">
+        {DISHES.map((d, i) => (
+          <div
+            key={i}
+            className={`relative -mx-1.5 rounded-[12px] border border-[#efd3c2] bg-[#fdf4ee] px-1.5 pt-1.5 pb-1 shadow-[var(--shadow-rest)] ${
+              ["-rotate-6 translate-y-1.5", "z-10 scale-110", "rotate-6 translate-y-1.5"][i]
+            }`}
           >
-            {l.text}
-          </span>
+            <svg viewBox="0 0 62 48" className="w-[62px]" fill="none" stroke="#7a4e35" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              {d}
+            </svg>
+            {i === 1 && <span className="absolute top-1 right-1.5 text-[12px] text-[#b5472e]">♥</span>}
+          </div>
         ))}
       </div>
-      <figcaption className="mt-3 flex flex-wrap items-center gap-2 text-[13px] text-fg-2">
-        <span>{m.no2Scale.label}</span>
-        <span className="ml-auto font-mono text-[12px]">{m.no2Scale.low}</span>
-        <span aria-hidden="true" className="h-2 w-24 rounded-full bg-[linear-gradient(90deg,#faeed6,#f3b485,#b8473f,#962634)]" />
-        <span className="font-mono text-[12px]">{m.no2Scale.high}</span>
-      </figcaption>
-    </figure>
+      <div className="mt-2.5 flex justify-center gap-1">
+        {[12, 5, 5].map((w, i) => (
+          <span key={i} className="h-[5px] rounded-full" style={{ width: w, background: i ? "#efd3c2" : "#c9805a" }} />
+        ))}
+      </div>
+    </>
   );
 }
