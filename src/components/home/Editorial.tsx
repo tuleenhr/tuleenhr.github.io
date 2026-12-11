@@ -275,7 +275,6 @@ function Connector({ flip }: { flip: boolean }) {
  * the next dot, so the line can wrap with the rows; the stretches draw in and the dots pop in turn when
  * it scrolls into view. Below 1024px, the same dots in a column joined by gently bending dashes.
  */
-const ROW_LG = 4;
 
 export function Journey() {
   const rows = path.rows;
@@ -286,12 +285,11 @@ export function Journey() {
           {path.heading}
         </SectionTitle>
         <Reveal className="journey mt-4 rounded-[24px] bg-[#f1eff5] p-5 sm:p-6 lg:px-8 lg:pt-12 lg:pb-10">
-          <ol className="relative grid lg:grid-cols-4 lg:gap-x-4 lg:gap-y-14 xl:grid-cols-7">
+          <ol className="relative grid lg:grid-cols-4 lg:gap-x-4">
             {rows.map((r, i) => {
               const current = "current" in r && r.current;
               const last = i === rows.length - 1;
-              // The last dot of a 1024px row has no stretch until the rows join up at 1280px.
-              const rowEnd = (i + 1) % ROW_LG === 0;
+              const education = "education" in r && r.education;
               return (
                 <li
                   key={r.title + r.dates}
@@ -310,7 +308,7 @@ export function Journey() {
                       aria-hidden="true"
                       viewBox="0 0 100 24"
                       preserveAspectRatio="none"
-                      className={`journey-seg absolute top-[-2.5px] left-1/2 hidden h-6 w-[calc(100%+1rem)] overflow-visible ${rowEnd ? "xl:block" : "lg:block"}`}
+                      className="journey-seg absolute top-[-2.5px] left-1/2 hidden h-6 w-[calc(100%+1rem)] overflow-visible lg:block"
                     >
                       <path
                         d={i % 2 ? "M0 24 C50 24 50 0 100 0" : "M0 0 C50 0 50 24 100 24"}
@@ -329,13 +327,19 @@ export function Journey() {
                   >
                     <span
                       className={`journey-dot relative size-3.5 rounded-full border-2 border-accent-deep transition-transform duration-200 group-hover:scale-125 ${
-                        current ? "journey-now bg-accent-deep" : "bg-[#f1eff5]"
+                        current ? "journey-now bg-accent-deep" : education ? "border-accent bg-[#f1eff5]" : "bg-[#f1eff5]"
                       }`}
                     />
                   </span>
                   <div className="min-w-0 lg:mt-8 lg:text-center">
                     <p className="font-mono text-[12.5px] leading-[19px] text-fg-2">{r.dates}</p>
-                    <p className="mt-0.5 text-[15px] leading-snug font-semibold transition-colors group-hover:text-accent-deep">{r.title}</p>
+                    <p
+                      className={`mt-0.5 text-[15px] leading-snug transition-colors group-hover:text-accent-deep ${
+                        education ? "font-medium text-[#55525c]" : "font-semibold"
+                      }`}
+                    >
+                      {r.title}
+                    </p>
                     <p className="mt-0.5 text-[13.5px] leading-snug text-fg-2">{r.place}</p>
                   </div>
                 </li>

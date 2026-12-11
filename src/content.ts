@@ -596,14 +596,12 @@ export const personal = {
 export const path = {
   number: "04",
   heading: "My journey",
+  // Newest first. Education rows are drawn lighter than the work.
   rows: [
-    { dates: "Aug 2023", title: "Consulting Intern", place: "Pure Group Consulting, Riyadh" },
-    { dates: "2023 – 2024", title: "International Foundation Programme", place: "King's College London" },
-    { dates: "Oct 2023 – now", title: "Computer Science Student Representative", place: "King's College London" },
-    { dates: "2024 – 2028", title: "BSc Computer Science with Management", place: "King's College London" },
-    { dates: "Mar 2026 – now", title: "Co-founder & CTO", place: "KBT", current: true },
+    { dates: "2026 – 2027", title: "Exchange year", place: "UC San Diego", education: true },
     { dates: "Jul – Aug 2026", title: "Software Engineering Intern", place: "Fiddlie, London" },
-    { dates: "2026 – 2027", title: "Exchange year", place: "UC San Diego" },
+    { dates: "Mar 2026 – now", title: "Co-founder & CTO", place: "KBT", current: true },
+    { dates: "2024 – 2028", title: "BSc Computer Science with Management", place: "King's College London", education: true },
   ],
 } as const;
 
