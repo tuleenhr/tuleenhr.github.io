@@ -69,11 +69,13 @@ export const images = {
     width: 600,
     height: 1298,
   },
+  // Cropped (top 640px only, nothing edited) from kbt-closest-size.jpg, which is kept: the older Hajruss
+  // version also suggested a second size here, which contradicts "outside the range".
   kbtOutsideRange: {
-    src: "/kbt/kbt-closest-size.jpg",
-    alt: "KBT result when a shopper is outside the size range, for a white short sleeve shirt: a “Closest size” badge over “Size XXL”, a note that it's outside the recommended fit range so expect a looser or snugger fit, “Prefer it more fitted? Size XL also fits.”, chest and bicep rated Fitted, and a “Get size XXL on Hajruss” button.",
+    src: "/kbt/kbt-closest-size-crop.jpg",
+    alt: "KBT result when a shopper is outside the size range, for a white short sleeve shirt: a “Closest size” badge over “Size XXL”, and a note that it's outside the recommended fit range, so expect a looser or snugger fit than intended.",
     width: 600,
-    height: 1298,
+    height: 640,
   },
   // Cropped from kbt-size-result.jpg: the real "Fit by body area" card.
   kbtFitByArea: {
@@ -645,8 +647,10 @@ export type CaseBlock = {
   built: string;
   /** Leave out for a step whose screenshot isn't ready yet: the device shows an empty screen. */
   image?: Img;
-  /** Portrait screenshot in the browser frame: letterbox it instead of cropping. */
+  /** Show the whole screenshot instead of cropping it: letterboxed in a browser frame, top-aligned in a phone. */
   contain?: boolean;
+  /** The screen colour around a contained screenshot (the app's own background). */
+  screenBg?: string;
   /** Small interactive demo under the step text (the "pins" demo becomes the screen if the step has no image). */
   demo?: "reorder" | "pins";
 };
@@ -856,6 +860,9 @@ export const kbtCase: CaseStudy & {
       lead: "If a scan is unreadable or misses an area the garment needs, it says so and asks you to scan again. Outside the size range, it shows the closest size and says how it will fit.",
       built: "The engine stops rather than guessing when a measurement is missing.",
       image: images.kbtOutsideRange,
+      // The crop is shorter than a phone screen: show it at the top, on the app's own background.
+      contain: true,
+      screenBg: "#f6f3ee",
     },
     {
       title: "Back to the brand.",

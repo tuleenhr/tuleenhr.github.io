@@ -151,7 +151,16 @@ function SingleScreen({ step, device }: { step: CaseBlock; device: Device }) {
   if (device === "phone") {
     return (
       <PhoneFrame className="mx-auto w-[min(50vw,210px)]" screenStyle={{ aspectRatio: "600 / 1298" }}>
-        {img && <Image src={img.src} alt={img.alt} fill sizes="210px" className="object-cover object-top" />}
+        {img && (
+          <Image
+            src={img.src}
+            alt={img.alt}
+            fill
+            sizes="210px"
+            className={step.contain ? "object-contain object-top" : "object-cover object-top"}
+            style={step.screenBg ? { backgroundColor: step.screenBg } : undefined}
+          />
+        )}
       </PhoneFrame>
     );
   }
@@ -210,8 +219,9 @@ function DeviceScreens({ steps, device, active }: { steps: CaseBlock[]; device: 
       fill
       sizes={device === "phone" ? "230px" : "520px"}
       className={`transition-opacity duration-[250ms] ${i === active ? "opacity-100" : "opacity-0"} ${
-        s.contain ? "object-contain" : "object-cover object-top"
+        s.contain ? (device === "phone" ? "object-contain object-top" : "object-contain") : "object-cover object-top"
       }`}
+      style={s.screenBg ? { backgroundColor: s.screenBg } : undefined}
     />
     ) : null,
   );
