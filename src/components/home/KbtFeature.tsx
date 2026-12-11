@@ -1,8 +1,7 @@
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { work } from "@/content";
 import { ButtonLink } from "../ButtonLink";
-import { PhoneFrame } from "../PhoneFrame";
+import { FitFigure } from "../FitFigure";
 import { PhoneVideo } from "../PhoneVideo";
 import { QrCode } from "../QrCode";
 import { Reveal } from "../ui";
@@ -52,28 +51,21 @@ export function KbtFeature() {
               </p>
             </div>
 
-            {/* The shopper flow: the product page behind (the one overlap), the video in front. */}
+            {/* The shopper flow: the QR, the video, and the live fit figure in front of its corner. */}
             <div className="flex items-center justify-center lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
-              <div className="relative flex items-start">
-                {/* From 640px only: on a phone there's room for just a sliver of it beside the video. */}
-                <figure className="relative z-0 -mr-12 hidden w-[clamp(130px,10.5vw,155px)] -rotate-[5deg] sm:block lg:-translate-y-8">
-                  <PhoneFrame className="shadow-[var(--shadow-lift)]!" screenStyle={{ aspectRatio: `${k.entry.width} / ${k.entry.height}` }}>
-                    <Image
-                      src={k.entry.src}
-                      alt={k.entry.alt}
-                      width={k.entry.width}
-                      height={k.entry.height}
-                      sizes="(min-width: 1024px) 155px, 130px"
-                      className="absolute inset-0 h-full w-full object-cover"
-                    />
-                  </PhoneFrame>
-                </figure>
-                <PhoneVideo className="relative z-10 mx-0! w-[min(44vw,170px)]! sm:w-[clamp(165px,13vw,190px)]!" />
-                {/* Centred under the part of the back phone the video leaves visible, level with the
-                    video's base (from 768px). */}
-                <div className="absolute bottom-[58px] left-0 flex w-[calc(clamp(130px,10.5vw,155px)-3rem)] justify-center">
+              <div className="relative flex items-end gap-4">
+                {/* From 640px: scan to try it on your phone (on a phone, you're already on one). */}
+                <div className="mb-[58px] hidden sm:block">
                   <QrCode url={k.qr.url} caption={k.qr.caption} captionClassName="text-stage-ink" />
                 </div>
+                <PhoneVideo className="relative z-10 mx-0! w-[min(44vw,170px)]! sm:w-[clamp(165px,13vw,190px)]!" />
+              </div>
+              {/* The live fit figure (from 768px), in front of the video's lower right corner. */}
+              <div className="relative z-20 -ml-6 hidden w-[clamp(190px,16vw,225px)] shrink-0 self-end md:block lg:mb-2">
+                <div className="fit-card rotate-[2deg] rounded-[20px] bg-white p-2.5 shadow-[var(--shadow-lift)]">
+                  <FitFigure demo />
+                </div>
+                <p className="mt-2 -rotate-2 text-right font-hand text-[1.3rem] leading-none font-semibold text-stage-ink">{k.figureNote}</p>
               </div>
             </div>
 

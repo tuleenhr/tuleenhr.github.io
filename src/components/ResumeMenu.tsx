@@ -66,7 +66,13 @@ export function ResumeMenu({
       ? "btn-face inline-flex items-center gap-2 rounded-full border border-fg/25 bg-white/60 px-6 py-3 font-semibold text-fg group-hover:border-fg/60 group-hover:bg-white"
       : "btn-face inline-flex items-center gap-2 rounded-full border border-[#faf8f5]/60 px-4 py-3 text-[15px] font-semibold text-[#faf8f5] group-hover:border-[#faf8f5]";
   const menuPos =
-    variant === "link" ? "right-0 bottom-full mb-2" : variant === "nav" ? "top-full right-0 mt-3" : "top-full left-0 mt-2";
+    variant === "link"
+      ? "right-0 bottom-full mb-2"
+      : variant === "nav"
+        ? "top-full right-0 mt-3"
+        : variant === "button"
+          ? "bottom-full left-0 mb-2"
+          : "top-full left-0 mt-2";
 
   return (
     <div ref={wrap} className="relative inline-flex">

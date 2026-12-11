@@ -134,14 +134,14 @@ function Respawn({ project: p }: { project: Project }) {
       aria-labelledby="respawn-title"
       className="grid h-full gap-y-4 rounded-[24px] bg-rs-bg p-5 text-[#f4f1ff] xl:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] xl:gap-x-5"
     >
-      <div className="flex flex-col">
+      <div className="flex flex-col xl:justify-center xl:py-2">
         <p className="font-mono text-xs tracking-[0.08em] text-rs-violet uppercase">{r.label}</p>
-        <h3 id="respawn-title" className="mt-2 text-[clamp(1.6rem,2vw,1.9rem)] leading-none font-bold tracking-[-0.05em]">
+        <h3 id="respawn-title" className="mt-3 text-[clamp(1.6rem,2vw,1.9rem)] leading-none font-bold tracking-[-0.05em]">
           {r.title}
         </h3>
-        <p className="mt-1.5 text-base font-semibold text-rs-pink">{r.tagline}</p>
-        <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/72">{p.short}</p>
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <p className="mt-2 text-base font-semibold text-rs-pink">{r.tagline}</p>
+        <p className="mt-3 text-[14.5px] leading-[1.65] text-white/72">{p.short}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
           <CodeLink href={r.href} title={r.title} className="text-rs-violet [--focus:#f9a8d4]" />
           <p className="text-[13px] text-white/60">{p.stack.slice(0, 3).join(" · ")}</p>
         </div>
@@ -166,14 +166,14 @@ function Sidekick({ project: p }: { project: Project }) {
       aria-labelledby="sidekick-title"
       className="grid h-full gap-y-4 rounded-[24px] bg-[#cfeadf] p-5 xl:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] xl:gap-x-5"
     >
-      <div className="flex flex-col">
+      <div className="flex flex-col xl:justify-center xl:py-2">
         <p className="font-mono text-xs tracking-[0.08em] text-[#1f5c4a] uppercase">{s.label}</p>
-        <h3 id="sidekick-title" className="mt-2 text-[clamp(1.6rem,2vw,1.9rem)] leading-none font-bold tracking-[-0.05em] text-[#10382c]">
+        <h3 id="sidekick-title" className="mt-3 text-[clamp(1.6rem,2vw,1.9rem)] leading-none font-bold tracking-[-0.05em] text-[#10382c]">
           {s.title}
         </h3>
-        <p className="mt-1.5 text-base font-semibold text-[#1f5c4a]">{s.tagline}</p>
-        <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#36514a]">{p.short}</p>
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <p className="mt-2 text-base font-semibold text-[#1f5c4a]">{s.tagline}</p>
+        <p className="mt-3 text-[14.5px] leading-[1.65] text-[#36514a]">{p.short}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
           <CodeLink href={s.href} title={s.title} className="text-[#1f5c4a]" />
           <p className="text-[13px] text-[#44524d]">
             {s.integrationsLabel} {s.integrations.join(" and ")} · {s.model}
@@ -198,7 +198,7 @@ function SectionTitle({ id, number, children }: { id: string; number: string; ch
   );
 }
 
-const FAN = personal.gallery.photos.filter((p) => p.src.endsWith("hiking.jpg") || p.src.endsWith("sunset.jpg"));
+const FAN = personal.gallery.photos.filter((p) => p.src.endsWith("sunset.jpg") || p.src.endsWith("safari.jpg"));
 
 function About() {
   const a = personal;

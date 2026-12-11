@@ -201,13 +201,6 @@ export const intro = {
     { lead: "Co-founder of KBT", text: "launched with Hajruss" },
     { lead: "Sole developer at Fiddlie", text: "a client portal in six weeks" },
   ],
-  /** The KBT stage beside the name: the app card's header says whose it is and that it launched with Hajruss. */
-  stage: {
-    title: "KBT",
-    status: { label: "Launched with Hajruss", href: liveKbtUrl },
-    /** The one handwritten note, by the S / M / L control. */
-    note: "my startup — pick a size",
-  },
   primary: { label: "See my work", href: "#work" },
   resume: "Résumé",
 };
@@ -384,7 +377,7 @@ export const projects = {
         "A difference-in-differences study of the 50 states and D.C., 2010–2023. The apparent 11.6% drop began before any store opened.",
       stack: ["Python", "pandas", "statsmodels"],
       label: "Team project · 2026",
-      href: null,
+      href: "https://github.com/tuleenhr/cannabis-opioid-study",
     },
     {
       title: "Live classroom polling",
@@ -392,7 +385,7 @@ export const projects = {
         "Teachers run live quiz sessions; students join with a room code or QR, answer in real time and climb a points leaderboard.",
       stack: ["React", "Django Channels", "PostgreSQL"],
       label: "Team project · 2026",
-      href: null,
+      href: "https://github.com/tuleenhr/classroom-polling",
     },
     {
       title: "Recipe discovery",
@@ -400,7 +393,7 @@ export const projects = {
         "A recipe platform with search, filters, favourites and a featured-recipes carousel.",
       stack: ["Python", "Django"],
       label: "Team project · 2025",
-      href: null,
+      href: "https://github.com/tuleenhr/recipe-discovery",
     },
     {
       title: "London air-pollution explorer",
@@ -427,6 +420,8 @@ export const work = {
   myPartLabel: "My part",
   kbt: {
     id: "kbt",
+    /** Handwritten, by the fit figure's S / M / L control. */
+    figureNote: "pick a size",
     title: "KBT",
     status: "Launched",
     role: "Co-founder & CTO",
@@ -586,7 +581,6 @@ export const personal = {
       { src: "/photos/gallery/baking.jpg", alt: "Cookie dough on a baking tray beside a kitchen scale", caption: "Baking cookies", width: 665, height: 1182 },
       { src: "/photos/photobooth.jpg", alt: "A hand holding two black-and-white photobooth strips", caption: "Photobooth with friends", width: 360, height: 638 },
       { src: "/photos/gallery/photobooth-two.jpg", alt: "A hand holding a black-and-white photobooth strip of two people", caption: "Photobooth", width: 768, height: 1024 },
-      { src: "/photos/gallery/hiking.jpg", alt: "Three people walking up a dirt hiking trail under a blue sky", caption: "Hiking", width: 768, height: 1024 },
       { src: "/photos/gallery/sunset.jpg", alt: "A city street under a pink sunset sky", caption: "Sunset", width: 1000, height: 1333 },
       { src: "/photos/gallery/safari.jpg", alt: "A safari vehicle on a dirt road", caption: "Safari", width: 1000, height: 1333 },
       { src: "/photos/gallery/elephant.jpg", alt: "An elephant up close", caption: "Elephant", width: 666, height: 1182 },

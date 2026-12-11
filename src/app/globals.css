@@ -343,19 +343,22 @@ section[id],
 }
 
 /* ---------- Hero ----------
-   The name is static. Only the KBT stage fades in, briefly; pure CSS, so it runs without JS too,
-   and reduced motion turns it off. */
+   The surname's underline draws itself and the "looking" dot breathes (pure CSS, so it runs without
+   JS too); reduced motion turns both off. */
 .name-line {
   display: block;
 }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes media-in {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: none; }
-  }
-  .hero-media {
-    animation: media-in 500ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
-  }
+  /* The surname's handwritten underline draws itself, the longer stroke first. */
+  @keyframes swoosh-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .name-swoosh path { stroke-dasharray: 1; animation: swoosh-draw 0.6s cubic-bezier(0.6, 0, 0.3, 1) 0.45s both; }
+  .name-swoosh path + path { animation-duration: 0.45s; animation-delay: 0.95s; }
+  /* "Looking for…": the green dot breathes. */
+  @keyframes live-pulse { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(2.8); } }
+  .live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: var(--color-go); animation: live-pulse 2s ease-out infinite; }
+  /* The KBT fit card straightens up when you point at it. */
+  .fit-card { transition: rotate 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); }
+  .fit-card:hover { rotate: 0deg; }
 
   /* Respawn: a short glow on the HUD when a level is reached. */
   @keyframes respawn-levelup {

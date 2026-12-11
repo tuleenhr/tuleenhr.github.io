@@ -23,7 +23,7 @@ const pctY = (y: number) => `${(y / IH) * 100}%`;
  * The KBT reference figure with live callouts. The figure image is clean (no labels or tints);
  * each fit area is a mask from the original export, tinted by fit, and the labels are HTML.
  * The S / M / L control is a radio group (arrow keys move between sizes).
- * With `demo`, it steps through S, M and L once shortly after load (then back to the default) to show
+ * With `demo`, it steps through S, M and L once when it scrolls into view (then back to the default) to show
  * that the sizes change the fit; the first click, tap or key press stops it. Off with reduced motion.
  */
 export function FitFigure({
@@ -36,17 +36,31 @@ export function FitFigure({
   const [size, setSize] = useState<Size>(F.defaultSize);
   const radios = useRef<(HTMLButtonElement | null)[]>([]);
   const touched = useRef(false);
+  const root = useRef<HTMLDivElement>(null);
   const fits = F.fits[size];
 
   useEffect(() => {
-    if (!demo || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const steps: Size[] = ["S", "M", "L", F.defaultSize];
-    const timers = steps.map((s, k) =>
-      setTimeout(() => {
-        if (!touched.current) setSize(s);
-      }, 1600 + k * 1000),
+    const el = root.current;
+    if (!demo || !el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timers: ReturnType<typeof setTimeout>[] = [];
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        const steps: Size[] = ["S", "M", "L", F.defaultSize];
+        timers = steps.map((s, k) =>
+          setTimeout(() => {
+            if (!touched.current) setSize(s);
+          }, 700 + k * 1000),
+        );
+      },
+      { threshold: 0.6 },
     );
-    return () => timers.forEach(clearTimeout);
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      timers.forEach(clearTimeout);
+    };
   }, [demo]);
 
   function onKey(e: KeyboardEvent<HTMLButtonElement>, i: number) {
@@ -68,7 +82,7 @@ export function FitFigure({
   };
 
   return (
-    <div onPointerDownCapture={stop} onKeyDownCapture={stop}>
+    <div ref={root} onPointerDownCapture={stop} onKeyDownCapture={stop}>
       <div
         className="relative overflow-hidden rounded-[16px] bg-paper [container-type:inline-size]"
         style={{ aspectRatio: `${IW} / ${IH}` }}
