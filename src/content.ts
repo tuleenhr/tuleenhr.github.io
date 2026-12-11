@@ -327,8 +327,11 @@ export type Project = {
 };
 
 // Shared by the featured project card and the Fiddlie case study.
-// The rollout to clients is planned for early 2027, so nothing here should say clients already use it.
-const fiddlieOutcome = "It's Fiddlie's first client portal. Its rollout to all their clients is planned for early 2027.";
+// What happened, from Tuleen: built with the founder's feedback throughout (and the wider team's),
+// demoed to the whole team, handed over so they can run it without her. They plan to launch it to
+// clients in early 2027, so nothing here should say clients already use it.
+const fiddlieOutcome =
+  "I demoed it to the whole team and handed everything over, so they can run it without me. They plan to launch it to clients in early 2027.";
 
 export const projects = {
   eyebrow: "02 · PROJECTS",
@@ -462,9 +465,9 @@ export const work = {
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase (Postgres)", "Vitest", "Vercel"],
     summary:
-      "My summer internship: a client portal for a London product studio. The studio plans in workstream lanes; clients follow progress, give feedback and only ever see their own company, enforced by Postgres row-level security. Its rollout to their clients is planned for early 2027.",
+      "My summer internship: a client portal for a London product studio. The studio plans in workstream lanes; clients follow progress, give feedback and only ever see their own company, enforced by Postgres row-level security. I built it with the founder's feedback throughout, demoed it to the whole team and handed it over; they plan to launch it to clients in early 2027.",
     /** summary, shortened for phones. */
-    summaryShort: "My summer internship: one client portal for a London product studio, where each client only ever sees their own company. Rollout to clients planned for early 2027.",
+    summaryShort: "My summer internship: one client portal for a London product studio, where each client only ever sees their own company. Demoed to the whole team and handed over; they plan to launch it to clients in early 2027.",
     shortStack: ["Next.js", "Supabase", "TypeScript"],
     /** The one handwritten note on the home card, pointing down at the live timeline. */
     note: "drag, drop, hand over",
@@ -811,7 +814,8 @@ export const fiddlieCase: CaseStudy & {
   next: { label: "KBT", href: "/kbt" },
   outcome: {
     text: fiddlieOutcome,
-    small: "I demoed the finished portal to the whole team, with the technical design and the business case behind it.",
+    small:
+      "I worked directly with Fiddlie's founder and built around her feedback throughout, and asked the wider team for theirs too. At the end I demoed the portal to the whole team, with the technical design and the business case behind it; they were excited to use it.",
   },
 };
 
