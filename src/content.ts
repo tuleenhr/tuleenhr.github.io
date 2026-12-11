@@ -459,7 +459,7 @@ export const work = {
     builtLabel: "What I built",
     built: [
       "Proposal import into workstreams and milestones",
-      "Workstream lanes with draggable milestones, undo and autosave",
+      "Workstream lanes with draggable milestones that save on every move, with undo",
       "A client view scoped by Postgres row-level security",
       "Annotation pins on images and PDFs",
       "Versioned files and one-click handover",
@@ -598,28 +598,64 @@ export const personal = {
   languages: "English and Arabic · learning Mandarin and French",
 };
 
-/** Home Journey card: the confirmed milestones, oldest first. */
+/** Home Journey card: the confirmed milestones (from the résumé), oldest first. */
 export const path = {
   number: "03",
   heading: "My journey",
+  kinds: { work: "Work", study: "Study", lead: "Leadership" },
   rows: [
-    { dates: "2023 – 2024", title: "International Foundation Programme", place: "King's College London" },
+    {
+      dates: "Aug 2023",
+      kind: "work",
+      title: "Consulting Intern",
+      place: "Pure Group Consulting, Riyadh",
+      detail: "Benchmarked tourism companies across Europe and the Gulf for a Saudi Tourism Authority project.",
+    },
+    {
+      dates: "2023 – 2024",
+      kind: "study",
+      title: "International Foundation Programme",
+      place: "King's College London",
+      detail: "Computer Science and Maths, graded A.",
+    },
+    {
+      dates: "Oct 2023 – now",
+      kind: "lead",
+      title: "Computer Science Student Representative",
+      place: "King's College London",
+      detail: "I speak for my cohort to faculty, from course issues to assessment.",
+    },
     {
       dates: "2024 – 2028",
+      kind: "study",
       title: "BSc Computer Science with Management",
       place: "King's College London",
-      photo: { src: "/photos/kings.jpg", alt: "King's College London building on the Strand, with a red bus outside" },
+      detail: "Data structures, databases, operating systems and a software engineering group project.",
     },
-    { dates: "Mar 2026 – now", title: "Co-founder & CTO", place: "KBT", current: true },
-    { dates: "Jul – Aug 2026", title: "Software Engineering Intern", place: "Fiddlie, London" },
+    {
+      dates: "Mar 2026 – now",
+      kind: "work",
+      title: "Co-founder & CTO",
+      place: "KBT",
+      detail: "I built the fit engine and launched with our first brand, Hajruss.",
+      current: true,
+    },
+    {
+      dates: "Jul – Aug 2026",
+      kind: "work",
+      title: "Software Engineering Intern",
+      place: "Fiddlie, London",
+      detail: "The only developer on their client portal, built in six weeks.",
+    },
     {
       dates: "2026 – 2027",
+      kind: "study",
       title: "Exchange year",
       place: "UC San Diego",
-      photo: { src: "/photos/california.jpg", alt: "Painted palm trunks beside a beach at dusk" },
+      detail: "Computer Science, plus data science in COGS 108.",
     },
   ],
-};
+} as const;
 
 export const about = {
   eyebrow: "03 · ABOUT",
@@ -651,48 +687,6 @@ export const about = {
   details: "London & San Diego · English and Arabic · learning Mandarin and French",
 };
 
-export const journey = {
-  eyebrow: "04 · JOURNEY",
-  heading: "My journey",
-  note: "still building…",
-  rows: [
-    {
-      dates: "2026 – now",
-      title: "Co-founder & CTO",
-      place: "KBT",
-    },
-    {
-      dates: "2026 – 2027",
-      title: "Exchange year",
-      place: "UC San Diego",
-    },
-    {
-      dates: "Jul – Aug 2026",
-      title: "Software Engineering Intern",
-      place: "Fiddlie, London",
-    },
-    {
-      dates: "2024 – 2028",
-      title: "BSc Computer Science with Management",
-      place: "King's College London",
-    },
-    {
-      dates: "2023 – now",
-      title: "Computer Science Student Representative",
-      place: "King's College London",
-    },
-    {
-      dates: "2023 – 2024",
-      title: "International Foundation Programme",
-      place: "King's College London",
-    },
-    {
-      dates: "Aug 2023",
-      title: "Consulting Intern",
-      place: "Pure Group Consulting, Riyadh",
-    },
-  ],
-};
 
 export const contact = {
   eyebrow: "05 · CONTACT",
@@ -836,7 +830,7 @@ export const fiddlieCase: CaseStudy & {
     {
       title: "Plan in lanes.",
       lead: "Drag milestones across a stage timeline to reorder or regroup them.",
-      built: "Keyboard moves, undo, autosave, and no gaps allowed.",
+      built: "Keyboard moves, undo, saved on every move, and no gaps allowed.",
       image: images.fiddlieStepTimeline,
       demo: "reorder",
     },
@@ -872,7 +866,7 @@ export const fiddlieCase: CaseStudy & {
     "Shared design tokens",
   ],
   stack:
-    "Next.js 16 · TypeScript · Tailwind CSS · Supabase (Postgres, Auth, Storage, Realtime) · PDF.js · Vitest · GitHub Actions · Vercel",
+    "Next.js 16 · TypeScript · Tailwind CSS · Supabase (Postgres, Auth, Storage, Realtime) · PDF.js · Vitest · pgTAP · Vercel",
   challenges: [
     {
       title: "Clients must never see each other's work.",
@@ -880,7 +874,7 @@ export const fiddlieCase: CaseStudy & {
     },
     {
       title: "Dragging without breaking the timeline.",
-      text: "Every move is checked so stages stay in order, with undo and autosave so nothing gets lost halfway.",
+      text: "Every move is revision-checked in the database, so two edits can't collide and stages never leave a gap. Each move saves as it lands, and undo goes through the same check.",
     },
     {
       title: "Big design files, serverless host.",
@@ -943,7 +937,7 @@ export const kbtCase: CaseStudy & {
     {
       title: "Back to the brand.",
       lead: "One tap to the brand's store with your size.",
-      built: "17 pilot products and 90 variant SKUs matched to their fit rules.",
+      built: "17 Hajruss products and 90 variant SKUs matched to their fit rules.",
       image: images.kbtBackToBrand,
     },
   ],
@@ -963,7 +957,7 @@ export const kbtCase: CaseStudy & {
   challenges: [
     {
       title: "Half a chest isn't a chest.",
-      text: "Brands measure garments flat, at half width. The size-chart import doubles them into full circumferences so they can actually be compared with a body.",
+      text: "Brands measure garments flat, at half width. The fit engine doubles them into full circumferences so they can actually be compared with a body.",
     },
     {
       title: "A swim short isn't a jacket.",

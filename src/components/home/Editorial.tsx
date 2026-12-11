@@ -284,6 +284,13 @@ function Connector({ flip }: { flip: boolean }) {
 
 const PLANE_PATH = "M7 0 2 -1 -1 -6 -3 -6 -1.5 -1 -5 -1 -6.5 -3 -8 -3 -7 0 -8 3 -6.5 3 -5 1 -1.5 1 -3 6 -1 6 2 1Z";
 
+// One quiet tint per kind of milestone, so work, study and leadership read apart at a glance.
+const KIND_TINT = {
+  work: "bg-[#e3dcfb] text-[#4a3d99]",
+  study: "bg-[#dce9f5] text-[#2d4c6e]",
+  lead: "bg-[#f3e8c8] text-[#6e5a1f]",
+} as const;
+
 function Journey() {
   const rows = path.rows;
   return (
@@ -295,9 +302,8 @@ function Journey() {
         {rows.map((r, i) => {
           const current = "current" in r && r.current;
           const last = i === rows.length - 1;
-          const photo = "photo" in r ? r.photo : undefined;
           return (
-            <li key={r.title + r.dates} className={`relative grid grid-cols-[28px_minmax(0,1fr)_auto] gap-x-4 ${last ? "" : "pb-6"}`}>
+            <li key={r.title + r.dates} className={`relative grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 ${last ? "" : "pb-6"}`}>
               {!last && <Connector flip={i % 2 === 1} />}
               {/* Marker: a ring, filled for the role I'm in now; the exchange year ends the path with the route's plane. */}
               <span aria-hidden="true" className="relative z-10 flex h-[19px] w-7 items-center justify-center">
@@ -310,15 +316,14 @@ function Journey() {
                 )}
               </span>
               <div className="min-w-0">
-                <p className="font-mono text-[12.5px] text-fg-2">{r.dates}</p>
-                <p className="mt-1 text-[16px] leading-snug font-semibold">{r.title}</p>
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="font-mono text-[12.5px] text-fg-2">{r.dates}</span>
+                  <span className={`rounded-full px-2 py-px text-[11.5px] font-semibold ${KIND_TINT[r.kind]}`}>{path.kinds[r.kind]}</span>
+                </p>
+                <p className="mt-1.5 text-[16px] leading-snug font-semibold">{r.title}</p>
                 <p className="text-[14.5px] text-fg-2">{r.place}</p>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-[#4a4552]">{r.detail}</p>
               </div>
-              {photo ? (
-                <Image src={photo.src} alt={photo.alt} width={480} height={640} sizes="112px" className="aspect-[4/5] h-auto w-[84px] rounded-[12px] object-cover sm:w-24 xl:w-28" />
-              ) : (
-                <span />
-              )}
             </li>
           );
         })}
