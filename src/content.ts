@@ -53,33 +53,12 @@ export const nav = {
 };
 
 export const images = {
-  // Cropped (top 640px only, nothing edited) from kbt-closest-size.jpg, which is kept: the older Hajruss
-  // version also suggested a second size here, which contradicts "outside the range".
-  kbtOutsideRange: {
-    src: "/kbt/kbt-closest-size-crop.jpg",
-    alt: "KBT result when a shopper is outside the size range, for a white short sleeve shirt: a “Closest size” badge over “Size XXL”, and a note that it's outside the recommended fit range, so expect a looser or snugger fit than intended.",
+  // The real size result screen, shown whole beside the diagram on /kbt.
+  kbtSizeResult: {
+    src: "/kbt/kbt-size-result.jpg",
+    alt: "KBT size result for the Long Sleeve Black Shirt (2026): “Size M”, “Want it roomier? Size L also fits.”, fit by body area (chest Good, bicep More fitted), and a “Get size M on Hajruss” button.",
     width: 600,
-    height: 640,
-  },
-  // Cropped from kbt-size-result.jpg: the real "Fit by body area" card.
-  // "How it works" crops (600×640, nothing edited) from the full screens above and below.
-  kbtStepScan: {
-    src: "/kbt/kbt-step-scan.jpg",
-    alt: "KBT body scan intro: “Find your perfect fit in one quick scan.”, with tips to use a well-lit space, leave room to step back and wear close-fitting clothing.",
-    width: 600,
-    height: 640,
-  },
-  kbtStepSize: {
-    src: "/kbt/kbt-step-size.jpg",
-    alt: "KBT size result: “Size M”, “Want it roomier? Size L also fits.”, and fit by body area: chest Good, bicep More fitted.",
-    width: 600,
-    height: 640,
-  },
-  kbtStepBrand: {
-    src: "/kbt/kbt-step-brand.jpg",
-    alt: "KBT return screen: Long Sleeve Black Shirt (2026), recommended size M, also consider size L, and a “Buy on Hajruss” button.",
-    width: 600,
-    height: 640,
+    height: 1298,
   },
   kbtFitByArea: {
     src: "/kbt/kbt-fit-by-area.jpg",
@@ -93,19 +72,6 @@ export const images = {
     width: 600,
     height: 1334,
   },
-  // "How it works" crops (square, nothing edited) from the step screenshots.
-  fiddlieStepImportCrop: {
-    src: "/fiddlie/fiddlie-step-import-crop.jpg",
-    alt: "Fiddlie proposal import, extracted side: a “hardware” workstream with the milestone “Project commences” and its agreed deliverable “Signed service agreement”.",
-    width: 342,
-    height: 342,
-  },
-  fiddlieStepHandoverCrop: {
-    src: "/fiddlie/fiddlie-step-handover-crop.jpg",
-    alt: "Fiddlie deliverables: “handover complete.” with a full progress bar, above the handover checklist with “All primary deliverables delivered” ticked.",
-    width: 400,
-    height: 400,
-  },
   fiddlieProgress: {
     src: "/fiddlie/fiddlie-progress.jpg",
     alt: "Fiddlie client view: a project's stage timeline with the Design review milestone open, showing the latest update, feedback, linked files and deliverables",
@@ -118,14 +84,6 @@ export const images = {
     width: 1100,
     height: 688,
   },
-  // Top 45% of fiddlie-client-dashboard.jpg (header through the "ready for your feedback" card),
-  // pre-cropped so the browser never downloads the full-length screenshot.
-  fiddlieClientDashboardTop: {
-    src: "/fiddlie/fiddlie-client-dashboard-top.jpg",
-    alt: "Fiddlie client dashboard for the Modular Coffee Station project, with an assembly guide ready for client feedback",
-    width: 1100,
-    height: 812,
-  },
   // Optional: renders only if public/me.jpg exists.
   me: {
     src: "/me.jpg",
@@ -134,28 +92,6 @@ export const images = {
     height: 1100,
   },
 } satisfies Record<string, Img>;
-
-/** A screenshot shown in a browser-window frame with a small label pill above it. */
-export type BrowserShot = {
-  label: string;
-  image: Img;
-  /** Show only the top part of the image (0–1 of its height). */
-  cropTop?: number;
-};
-
-/** Home Fiddlie card (a desktop web app): studio view behind, client view in front. */
-export const fiddlieWindows: { studio: BrowserShot; client: BrowserShot } = {
-  studio: { label: "Studio view", image: images.fiddlieAllProjects },
-  // Shown whole: cropping this wider screenshot to the old window shape cut off its headings.
-  client: { label: "Client view", image: images.fiddlieProgress },
-};
-
-export const kbtVideo = {
-  src: "/kbt/kbt-flow.mp4",
-  poster: "/kbt/kbt-flow-poster.jpg",
-  label:
-    "KBT demo: scan intro, scan complete, size recommendation, 3D fit details, then the brand's store",
-};
 
 export const liveKbtUrl = "https://fit.kbtcloset.com/hajruss";
 
@@ -219,20 +155,6 @@ export const fitFigure = {
   } as const,
   fitLabels: { good: "Good fit", fitted: "Fitted", relaxed: "Relaxed" },
 };
-
-export const startup = {
-  eyebrow: "01 · STARTUP",
-  heading: "KBT",
-  tagline: "Find your size before you buy.",
-  body: "Brands add a “Find my size” button, you scan once with your phone, and you get your size for that exact piece. I co-founded it and lead product and engineering.",
-  role: "Co-founder & CTO · Mar 2026 – now",
-  live: { label: "Try the Hajruss launch", href: liveKbtUrl },
-  story: { label: "Read the full story", href: "/kbt" },
-  note: "launched with our first brand, Hajruss",
-  qr: { url: liveKbtUrl, caption: "Scan to try it on your phone" },
-};
-
-export const projectCodeLabel = "Code";
 
 /** Respawn card: log habits for XP and watch the level bar fill (state is in memory only). */
 export const respawnDemo = {
@@ -312,28 +234,10 @@ export type Project = {
   demo?: "respawn" | "sidekick";
 };
 
-// Shared by the featured project card and the Fiddlie case study.
-// What happened, from Tuleen: built with the founder's feedback throughout (and the wider team's),
-// demoed to the whole team, handed over so they can run it without her. They plan to launch it to
-// clients in early 2027, so nothing here should say clients already use it.
-const fiddlieOutcome = "Shaped by the founder's feedback, demoed to the whole team, and handed over.";
-
 export const projects = {
   eyebrow: "02 · PROJECTS",
   heading: "Things I've built",
   note: "some with a team, some just for me",
-  featured: {
-    label: "Software Engineering Intern · Summer 2026",
-    title: "Fiddlie client portal",
-    description:
-      "Fiddlie is a product studio, and their client work was spread across email, shared drives and PDFs. I spent my summer building them one portal for all of it, from the first proposal to the final handover.",
-    windows: fiddlieWindows,
-    pills: ["6 weeks", "Sole developer"],
-    outcomeLabel: "Outcome",
-    outcome: fiddlieOutcome,
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Postgres", "Vercel"],
-    cta: { label: "Read the case study", href: "/fiddlie" },
-  },
   grid: [
     {
       title: "Respawn",
@@ -441,7 +345,6 @@ export const work = {
     stack: ["Next.js", "PostgreSQL", "AWS"],
     story: { label: "Open the case study", href: "/kbt" },
     live: { label: "Try the Hajruss launch", href: liveKbtUrl },
-    qr: { url: liveKbtUrl, caption: "Scan to try it on your phone" },
     detail: images.kbtFitByArea,
     /** Behind the video on the home page: the brand's product page, where the shopper flow starts. */
     entry: images.kbtProduct,
@@ -642,35 +545,57 @@ export const footer = {
 
 /* ---------- Case studies ---------- */
 
-export type CaseBlock = {
-  title: string;
-  /** One line, led by what I built. */
-  text: string;
-  /** A crop of the real screen for this step (leave out when the step shows a demo). */
-  image?: Img;
-  /** A small live demo shown instead of a screenshot. */
-  demo?: "reorder" | "pins";
+/** A box in a "How it works" diagram. */
+export type FlowStep = { title: string; text: string };
+
+/**
+ * A "How it works" diagram, read top to bottom: groups of steps (e.g. Bodygram's part, then mine). A group
+ * can open with a boundary line (Fiddlie: row-level security) and one step can branch off to the side
+ * (KBT: refuse instead of guessing).
+ */
+export type Flow = {
+  label: string;
+  groups: {
+    label: string;
+    /** "theirs" draws the group plain (a supplier's part); "mine" in the project colour. */
+    kind: "theirs" | "mine";
+    /** A dashed line before the group, with this text. */
+    boundary?: string;
+    steps: FlowStep[];
+    branch?: { after: number; title: string; text: string };
+  }[];
 };
 
 export type CaseStudy = {
   backHref: string;
   eyebrow: string;
   heading: string;
-  intro: string;
-  pills: string[];
+  /** One or two sentences under the headline. */
+  summary: string;
+  /** The facts row under the summary: role · dates · status. */
+  meta: string[];
+  /** Overview: problem · my role · outcome. The only place the outcome appears. */
   facts: { title: string; text: string }[];
-  /** Ratio of the step visuals in "How it works" (the crops share one size per page). */
-  stepAspect: string;
-  blocks: CaseBlock[];
+  how: {
+    /** 2–4 sentences. */
+    text: string[];
+    flow: Flow;
+    /** Fiddlie: what each step is for, in Tuleen's words (from the founders' feedback). */
+    why?: { title: string; text: string }[];
+    /** One sentence folding in the strongest "also built" items. */
+    also?: string;
+  };
+  /** One decision traced end to end: input → rule → result → the alternative I rejected, and how it's tested. */
+  worked: { title: string; steps: { label: string; text: string }[]; tests: string };
+  challenges: { title: string; text: string }[];
+  /** A short story of something that broke. Left out until Tuleen picks one (KBT). */
+  wentWrong?: { title: string; text: string };
   stack: string;
   /** Optional muted line under the stack. */
   stackNote?: string;
-  challenges: { title: string; text: string }[];
-  /** One decision traced end to end: input → rule → result → the alternative I rejected, and how it's tested. */
-  worked: { title: string; steps: { label: string; text: string }[]; tests: string };
-  /** Small chips under "How it works" (the 3–4 strongest). */
-  alsoBuilt?: string[];
   next: { label: string; href: string };
+  /** Under 155 characters, for the page's meta description. */
+  metaDescription: string;
 };
 
 /** /fiddlie demos (sample content only, state in memory). */
@@ -690,44 +615,33 @@ export const fiddlieDemos = {
     hint: "Drag, or use the arrow keys, to move this milestone.",
     moved: (name: string, pos: number, total: number) => `${name} moved to stage ${pos} of ${total}.`,
   },
-  pins: {
-    caption: "Try it: click to leave feedback",
-    reset: "Reset",
-    comments: ["Can we try this in blue?", "Love this corner radius", "Logo feels a bit small"],
-    surfaceLabel: (n: number, max: number) =>
-      n < max ? `Sample design. Click, or press Enter, to pin comment ${n + 1} of ${max}.` : "Sample design. All three comments pinned.",
-    designLabel: "Sample packaging artwork (demo only)",
-  },
 };
 
 export const caseStudyLabels = {
   back: "← All work",
-  howItWorks: "How it works",
   overview: "Overview",
-  alsoBuilt: "Also built",
-  prevStep: "Previous",
-  nextStep: "Next",
-  builtWith: "Built with",
+  howItWorks: "How it works",
+  whyLabel: "Why each part exists",
   hardProblem: "One hard problem",
   alsoHard: "Also hard",
   tested: "How it's tested",
-  outcome: "Outcome",
+  wentWrong: "What went wrong",
   whatsNext: "What's next",
   notLive: "Shopify app: ready to launch",
+  builtWith: "Built with",
   next: "Next case study",
 };
 
-export const fiddlieCase: CaseStudy & {
-  heroImage: Img;
-  outcome: { text: string; small: string };
-} = {
+export const fiddlieCase: CaseStudy & { demoCaption: string } = {
   backHref: "/#fiddlie",
   eyebrow: "CASE STUDY · FIDDLIE",
-  heading: "I built a client portal that turns a proposal PDF into a live project plan.",
-  intro:
-    "For Fiddlie, a London product and innovation studio: one app with two sides. The studio runs projects, and clients follow progress and give feedback, from the first proposal to the final handover.",
-  pills: ["Software engineering intern", "Sole developer", "6 weeks, summer 2026"],
-  heroImage: images.fiddlieClientDashboardTop,
+  // Round 4 default, until Tuleen picks (options in the round-4 summary).
+  heading: "A client portal, from proposal to handover.",
+  summary:
+    "For Fiddlie, a London product and innovation studio: one app where the studio runs projects and its clients follow progress and give feedback.",
+  meta: ["Software engineering intern", "Sole developer", "6 weeks, summer 2026"],
+  metaDescription:
+    "A client portal I built alone in six weeks for Fiddlie, a London product studio: proposal PDF to project plan, feedback on file versions, handover.",
   facts: [
     {
       title: "Problem",
@@ -742,41 +656,63 @@ export const fiddlieCase: CaseStudy & {
       text: "Handed over in six weeks. The team can run it without me, and plans to launch it to clients in early 2027.",
     },
   ],
-  stepAspect: "1 / 1",
-  blocks: [
-    {
-      title: "Paste a proposal, get a plan.",
-      text: "The PDF's workstreams, milestones and deliverables come out ready to review, and every agreed deliverable becomes a suggested handover item.",
-      image: images.fiddlieStepImportCrop,
+  how: {
+    // REVIEW(Tuleen): from lib/pdf-text.ts, lib/proposal-pdf.ts (extractTaskTables, the no-table warning) and
+    // components/projects/team/ProposalImport.tsx on feature/proposal-extraction-prod. No AI is involved.
+    text: [
+      "A proposal PDF is read in the browser with PDF.js and fixed rules, not AI: each “tasks & milestones” table is split into columns by position, and the team reviews and edits the result before anything is created. If a PDF is a scanned image or has no such table, they paste the text instead.",
+    ],
+    // Tuleen's own words (round 4), trimmed only for length, each tied to its step.
+    why: [
+      {
+        title: "Plan in lanes",
+        text: "The founders pointed out that project milestones often happen at the same time, so a single linear timeline didn't reflect how their team worked. I built workstream lanes that support parallel milestones, then added drag-to-reorder with autosave and undo so the schedule was easy to change.",
+      },
+      {
+        title: "Feedback",
+        text: "The founders said clients needed to point to a specific part of an image or PDF when giving feedback. I added annotation pins so comments could be tied to the exact place being discussed.",
+      },
+      {
+        title: "Revisions",
+        text: "They needed a clearer record of how deliverables changed during review. I added file version history so the team and client could follow revisions.",
+      },
+      {
+        title: "Handover",
+        text: "They wanted the portal to support the end of a project, not just its progress. I built a handover flow that brings the final deliverables together for the client.",
+      },
+    ],
+    also: "I also built invite-only accounts with team roles, an activity feed driven by database triggers, and project versions (V1, V2).",
+    // REVIEW(Tuleen): every box is from the repo or the page copy (proposal-pdf.ts, StageTimeline.tsx,
+    // 0001_init.sql's projects policy, 0015_feedback_domain.sql, 0025_deliverables.sql).
+    flow: {
+      label: "How a proposal becomes a project, and who sees what",
+      groups: [
+        {
+          label: "Studio side",
+          kind: "mine",
+          steps: [
+            { title: "Proposal PDF", text: "Read in the browser with PDF.js" },
+            { title: "Workstreams, milestones, deliverables", text: "Extracted, then reviewed by the team" },
+            { title: "Plan in lanes", text: "Parallel milestones, drag to reorder" },
+          ],
+        },
+        {
+          label: "Client side",
+          kind: "mine",
+          boundary: "Postgres row-level security: a client sees only their own company's projects",
+          steps: [
+            { title: "Their own projects", text: "Progress on the same timeline" },
+            { title: "Feedback", text: "Pins tied to an exact file version" },
+            { title: "Handover", text: "Final deliverables, locked to the agreed version" },
+          ],
+        },
+      ],
     },
-    {
-      title: "Plan in lanes.",
-      text: "Milestones drag across a stage timeline, with keyboard moves, undo, a save on every move, and no gaps allowed.",
-      demo: "reorder",
-    },
-    {
-      title: "Feedback in rounds.",
-      text: "Clients pin comments on images and PDFs, each tied to an exact file version, so feedback never lands on the wrong draft.",
-      demo: "pins",
-    },
-    {
-      title: "One-click handover.",
-      text: "Each deliverable locks to the version that was agreed, and hands over in one click.",
-      image: images.fiddlieStepHandoverCrop,
-    },
-  ],
-  // The four strongest; dropped in round 3 (swap any back): status & archive, no-login demo with sample
-  // data (not public), dark mode, shared design tokens.
-  alsoBuilt: [
-    "Invite-only accounts with team roles & deactivation",
-    "Activity feed from database triggers",
-    "Project versions (V1, V2)",
-    "Daily email digest (gated)",
-  ],
-  stack:
-    "Next.js 16 · TypeScript · Tailwind CSS · Supabase (Postgres, Auth, Storage, Realtime) · PDF.js · Vitest · pgTAP · Vercel",
+  },
+  demoCaption: "The lanes' drag-to-reorder, rebuilt here with sample milestones.",
   // REVIEW(Tuleen): from supabase/migrations/0001_init.sql (the projects policy) and
-  // docs/DESTRUCTIVE_ACTIONS_HISTORY_QA.md (RLS-blocked deletes returned 204 with 0 rows changed).
+  // docs/DESTRUCTIVE_ACTIONS_HISTORY_QA.md. Test counts from feature/proposal-extraction-prod:
+  // 33 Vitest files with 359 cases; 15 pgTAP files planning 311 assertions.
   worked: {
     title: "Clients must never see each other's work.",
     steps: [
@@ -786,7 +722,7 @@ export const fiddlieCase: CaseStudy & {
       { label: "Rejected", text: "Checking access only in the app's code. Every new page and query would have to remember the check, and one miss leaks a client's work." },
     ],
     tests:
-      "pgTAP tests sign in as one client and check they can't see another's projects or add feedback to them. Testing deletes as the wrong user showed RLS blocked them but the API still answered 204, so every delete now checks how many rows changed.",
+      "pgTAP tests sign in as one client and check they can't see another's projects or add feedback to them: 311 database assertions, alongside 359 Vitest tests.",
   },
   challenges: [
     {
@@ -798,32 +734,38 @@ export const fiddlieCase: CaseStudy & {
       text: "files go straight from the browser to storage, skipping server size limits.",
     },
   ],
-  next: { label: "KBT", href: "/kbt" },
-  outcome: {
-    text: fiddlieOutcome,
-    // The demo is described once, in `text`; the handover and launch plan are in the overview above.
-    small:
-      "I worked directly with the founder and built around her feedback, and asked the wider team for theirs too. The team was excited to use it.",
+  // Moved here from "How it's tested" (round 4).
+  wentWrong: {
+    title: "A delete that said yes",
+    text: "Testing deletes as the wrong user, row-level security blocked them, but the API still answered 204, as if they had worked. Every delete now checks how many rows actually changed.",
   },
+  stack:
+    "Next.js 16 · TypeScript · Tailwind CSS · Supabase (Postgres, Auth, Storage, Realtime) · PDF.js · Vitest · pgTAP · Vercel",
+  next: { label: "KBT", href: "/kbt" },
 };
 
 export const kbtCase: CaseStudy & {
-  outcome: string;
-  whatsNext: string;
   live: { label: string; href: string };
-  widget: { label: string; caption: string; shots: Img[] };
+  whatsNext: string;
+  widget: { caption: string; shots: Img[] };
+  shot: Img;
 } = {
   backHref: "/#kbt",
   eyebrow: "CASE STUDY · KBT",
-  heading: "One scan, a size for every piece: the fit engine I built.",
-  intro:
-    "KBT gives fashion brands a “Find my size” button. Scan once with your phone and get your size, area by area, for every piece. We launched with Hajruss, a Saudi menswear brand, in August 2026.",
+  // Round 4 default, until Tuleen picks (options in the round-4 summary).
+  heading: "I built the fit engine behind KBT.",
+  summary:
+    "KBT gives fashion brands a “Find my size” button: shoppers scan once with their phone and get their size for every piece. We launched with Hajruss, a Saudi menswear brand, in August 2026.",
   // KBT started in March 2026; the Hajruss launch was August 2026.
-  pills: ["Co-founder & CTO", "Mar 2026 – now", "Launched with Hajruss, Aug 2026"],
+  meta: ["Co-founder & CTO", "Mar 2026 – now", "Launched with Hajruss, Aug 2026"],
+  metaDescription:
+    "The fit engine I built at KBT: one phone scan, a size for every piece, from each brand's own size chart. Launched with Hajruss in August 2026.",
   facts: [
     {
       title: "Problem",
-      text: "Every brand sizes differently, so people order two sizes and send one back.",
+      // REVIEW(Tuleen): the docs have no Hajruss-specific problem (returns, complaints), so this says what
+      // had to be built instead of the generic "people order two sizes".
+      text: "A body scan gives measurements, not a size. Every brand charts its sizes differently, and a jacket fits differently from a swim short, so each piece needs its own rules.",
     },
     {
       title: "My role",
@@ -832,49 +774,57 @@ export const kbtCase: CaseStudy & {
     },
     {
       title: "Outcome",
-      // Tuleen's figure: opens of the fit tool, never "scans", "users" or "used".
+      // Tuleen's figure: opens of the fit tool, never "scans", "users" or "used". (KBT's Master Facts PDF of
+      // 19 Nov has 119; 190+ is Tuleen's later figure.)
       text: "190+ shoppers opened the fit tool since the August launch with Hajruss.",
     },
   ],
-  stepAspect: "600 / 640",
-  blocks: [
-    {
-      title: "Scan once.",
-      text: "One scan covers the whole visit and survives a refresh, and a QR code hands laptop shoppers to their phone.",
-      image: images.kbtStepScan,
+  how: {
+    // REVIEW(Tuleen): D-ENGINE-TIERS items 2–3, KBT-RECON-017 (exact inch-to-cm conversion, mixed units fail
+    // closed), RECON-062 / D-SEC-FIX-01 / WIDGET-076 (token lifetime 1800 s, scans:create only).
+    text: [
+      "Each brand's chart is converted to one form first: inches become centimetres with exact decimal arithmetic, and a chart that mixes units is refused. Fit rules are set per garment type, so each size is checked only on the areas that matter for that piece.",
+      "The hard rule is honesty. With a missing measurement or a fabric nobody has declared, the engine refuses instead of guessing, and a size outside the range is called the closest size, never a fit. 17 Hajruss products and 90 variant SKUs are matched to their rules.",
+    ],
+    also: "I also built the Shopify app, and after a security review found the scan token could read a shopper's result for a year, cut it to 30 minutes and creating scans only, behind a strict Content Security Policy.",
+    // REVIEW(Tuleen): boxes from the page copy and lib/recommender-v2 / lib/onboarding.
+    flow: {
+      label: "How a scan becomes a size",
+      groups: [
+        {
+          label: "Bodygram",
+          kind: "theirs",
+          steps: [
+            { title: "Scan", text: "On the shopper's phone" },
+            { title: "Body measurements", text: "Chest, waist, hip, thigh, bicep…" },
+          ],
+        },
+        {
+          label: "Built by me",
+          kind: "mine",
+          steps: [
+            { title: "Garment fit rules", text: "Per garment type, from the brand's size chart" },
+            { title: "Size + fit per area", text: "Best size, a roomier option, fit by area" },
+            { title: "Back to the brand", text: "One tap to the product, with the size" },
+          ],
+          branch: {
+            after: 0,
+            title: "Refuse instead of guessing",
+            text: "Missing measurement or unsafe chart: no size. Rescan, or the brand declares how it's made.",
+          },
+        },
+      ],
     },
-    {
-      title: "Your size, and a backup.",
-      text: "Each size is checked on the areas that matter for that garment, so you get your best size, a roomier option, and how it fits each area.",
-      image: images.kbtStepSize,
-    },
-    {
-      title: "Honest when it can't tell.",
-      text: "The engine stops rather than guessing when a measurement is missing; outside the size range, it shows the closest size and says it's outside the fit range.",
-      image: images.kbtOutsideRange,
-    },
-    {
-      title: "Back to the brand.",
-      text: "17 Hajruss products and 90 variant SKUs are matched to their fit rules, so one tap takes you back to the store with your size.",
-      image: images.kbtStepBrand,
-    },
-  ],
-  // Dropped in round 3 (swap back if wanted): Passkey Fit profile with encrypted, erasable fit data
-  // (in our demo, not yet launched).
-  alsoBuilt: [
-    "A Shopify app with a fit panel (on our demo store)",
-    "Fit rules stored as data, per garment style",
-    "Strict CSP and short-lived scan tokens",
-    "k6 load tests of the shopper journey",
-  ],
-  stack:
-    "Next.js · TypeScript · PostgreSQL · Prisma · Bodygram · Shopify · WebAuthn · AWS",
-  stackNote: "In the Hajruss launch, KBT keeps no scan images or body measurements, only anonymous scan events.",
+  },
+  shot: images.kbtSizeResult,
   // REVIEW(Tuleen): from lib/recommender-v2/chart-data.ts (V6, V12) and chart-units-v6.test.ts. The
   // 50 → 100 cm values are the test fixture's, shown as an example. What follows a refusal: validate.ts
   // marks the chart REFUSED, publish.ts leaves its products out, the widget answers NOT_AVAILABLE for
   // them, and onboarding review can only keep it unknown or reject it ("construction facts are the
-  // brand's to declare"), so the brand has to declare the construction and resubmit.
+  // brand's to declare"), so the brand has to declare the construction and resubmit. Hajruss's own charts
+  // predate this check (RECON-017), so no Hajruss count is given.
+  // k6: control/reports/RECON/KBT-LOAD-001-r2-report.md (27–28 Oct, local, Bodygram stubbed): at 5 new
+  // shoppers/s on one instance, token p95 14 ms, recommendation p95 9 ms, CPU max 29%, 0 errors.
   worked: {
     title: "Half a chest isn't a chest.",
     steps: [
@@ -884,33 +834,35 @@ export const kbtCase: CaseStudy & {
       { label: "Rejected", text: "Doubling every \u201c½\u201d row. On a knit or wrap top the flat width isn't the real size, so the answer would be wrong with no warning." },
     ],
     tests:
-      "The invariant: ×2 never runs on a garment that isn't established as safe. A table-driven test tries each unsafe case, such as high stretch, a wrap front or an elastic waist, and expects the chart to fail to load; it's one of 5,000+ automated tests (last full run: 5,336 passed, 0 failed).",
+      "A table-driven test tries each unsafe case, such as high stretch, a wrap front or an elastic waist, and expects the chart to fail to load; it's one of 5,000+ automated tests (last full run: 5,336 passed, 0 failed). A local k6 load test at our rate limit, about 5 new shoppers a second, answered in 9–14\u00a0ms (p95) on one server using under a third of its CPU.",
   },
+  // REVIEW(Tuleen): D-ENGINE-TIERS item 2 (closest vs fit), lib/widget/ticket.ts.
   challenges: [
-    {
-      title: "Per garment type",
-      text: "a swim short isn't a jacket, so fit bands and rules are set per type.",
-    },
     {
       title: "Mid-thigh isn't thigh",
       text: "the engine won't treat one scanner measurement as the other.",
     },
+    {
+      title: "Closest isn't a fit",
+      text: "“closest available fit” and “nearest listed size, fit not verified” are kept apart, so the screen never overclaims.",
+    },
   ],
+  // What went wrong: left out until Tuleen picks a story (candidates in the round-4 summary).
+  stack:
+    "Next.js · TypeScript · PostgreSQL · Prisma · Bodygram · Shopify · WebAuthn · k6 · AWS",
+  stackNote: "In the Hajruss launch, KBT keeps no scan images or body measurements, only anonymous scan events.",
   next: { label: "Fiddlie", href: "/fiddlie" },
-  // The full outcome, at the bottom. REVIEW(Tuleen): nothing else about the launch is published yet;
-  // a candidate line is in the round-3 summary.
-  outcome: "190+ shoppers opened the fit tool since the August launch with Hajruss.",
-  // What's next is about the Shopify app only: KBT itself is launched with Hajruss. "Ready to launch"
-  // is the badge next to it, so the sentence starts with what's next.
-  whatsNext:
-    "Next: take it from our demo store to production for any Shopify brand, then a public App Store listing and other platforms such as Zid.",
   live: { label: "Try the Hajruss launch", href: liveKbtUrl },
+  // REVIEW(Tuleen): Master Facts (19 Nov): "Built and working end to end, ready for our first Shopify pilot".
+  // D-LAUNCH-02 (10 Dec): one unlisted public app, for Shopify review. "How did it fit?" is built behind
+  // KBT_WIDGET_OUTCOMES_V1 (default off) and a per-brand switch (off), and is absent from production.
+  whatsNext:
+    "The Shopify app works end to end on our demo store. Next come Shopify's app review and our production setup, then the first Shopify brand; its post-purchase “How did it fit?” question is built, and stays off until then.",
   // The Shopify app on KBT's own demo store (a fictional label, nothing for sale). The first two screens
   // are frames from the 18 Nov demo recording (before the scan, so nobody is in them); the result is the
   // widget's built-in example from KBT-WIDGET-084, labelled "not a real shopper" on screen.
   widget: {
-    label: "The Shopify app, on our demo store",
-    caption: "KBT's demo store is a fictional label, and nothing is for sale. The result is the app's built-in example, not a real shopper.",
+    caption: "The Shopify app on our demo store, a fictional label with nothing for sale. The result is the app's built-in example, not a real shopper.",
     shots: [
       {
         src: "/kbt/widget-store.webp",

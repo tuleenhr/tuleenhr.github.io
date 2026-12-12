@@ -1,31 +1,25 @@
 import type { Metadata } from "next";
-import { CaseStudyLayout, ClosingText, caseTones } from "@/components/case/CaseStudy";
-import { BrowserFrame } from "@/components/BrowserWindows";
-import { caseStudyLabels, fiddlieCase as study } from "@/content";
+import { CaseStudyLayout, caseTones } from "@/components/case/CaseStudy";
+import { ReorderDemo } from "@/components/case/FiddlieDemos";
+import { fiddlieCase as study } from "@/content";
 
 export const metadata: Metadata = {
   title: "Fiddlie · Tuleen Rowaihy",
-  description: study.intro,
+  description: study.metaDescription,
   alternates: { canonical: "/fiddlie/" },
 };
 
 export default function FiddliePage() {
-  const tone = caseTones.fiddlie;
   return (
     <CaseStudyLayout
       study={study}
-      tone={tone}
-      heroVisual={
-        // One larger window: the client dashboard, from the header to the "ready for your feedback" card.
-        <BrowserFrame shot={{ label: "", image: study.heroImage }} eager sizes="(min-width: 1024px) 500px, 92vw" />
-      }
-      closing={
-        <section aria-labelledby="outcome-title">
-          <ClosingText id="outcome-title" label={caseStudyLabels.outcome} tone={tone}>
-            {study.outcome.text}
-          </ClosingText>
-          <p className={`mt-5 max-w-2xl text-[17px] leading-relaxed ${tone.body}`}>{study.outcome.small}</p>
-        </section>
+      tone={caseTones.fiddlie}
+      howVisual={
+        // The lanes' drag-to-reorder, live, beside the diagram.
+        <figure>
+          <ReorderDemo />
+          <figcaption className="mt-3 text-[14px] leading-snug text-fg-2">{study.demoCaption}</figcaption>
+        </figure>
       }
     />
   );

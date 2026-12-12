@@ -1,78 +1,54 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink } from "@/components/ButtonLink";
-import { CaseStudyLayout, ClosingText, caseTones } from "@/components/case/CaseStudy";
+import { CaseSection, CaseStudyLayout, PROSE, caseTones } from "@/components/case/CaseStudy";
 import { PhoneFrame } from "@/components/PhoneFrame";
-import { PhoneVideo } from "@/components/PhoneVideo";
-import { QrCode } from "@/components/QrCode";
-import { SwipeRow } from "@/components/SwipeRow";
-import { caseStudyLabels, kbtCase as study, startup } from "@/content";
+import { caseStudyLabels as L, kbtCase as study } from "@/content";
 
 export const metadata: Metadata = {
   title: "KBT · Tuleen Rowaihy",
-  description: study.intro,
+  description: study.metaDescription,
   alternates: { canonical: "/kbt/" },
 };
 
 export default function KbtPage() {
-  const tone = caseTones.kbt;
   return (
     <CaseStudyLayout
       study={study}
-      tone={tone}
-      heroVisual={
-        // On the lilac stage, as on the homepage: the shopper-flow video on its own, so nothing covers the
-        // phone's fit ratings (the old fit figure rated a shirt on thigh). The QR sits in the top-right corner.
-        <div className="relative">
-          <QrCode url={startup.qr.url} caption={startup.qr.caption} captionClassName="text-stage-ink" className="mx-auto mb-6 lg:absolute lg:top-0 lg:right-0 lg:m-0" />
-          <PhoneVideo className="mx-auto lg:mr-auto lg:ml-6 lg:w-[230px]" />
-        </div>
-      }
+      tone={caseTones.kbt}
       heroAction={
         <ButtonLink href={study.live.href} variant="primary" newTab>
           {study.live.label} <span aria-hidden="true" className="btn-arrow-ne">↗</span>
           <span className="sr-only">(opens in a new tab)</span>
         </ButtonLink>
       }
-      closing={
-        // Outcome and what's next on the left, the Shopify app's three screens on the right from 1024px;
-        // stacked below that.
-        <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-x-12">
-          <div>
-            <section aria-labelledby="outcome-title">
-              <ClosingText id="outcome-title" label={caseStudyLabels.outcome} tone={tone}>
-                {study.outcome}
-              </ClosingText>
-            </section>
-            <section aria-labelledby="next-title" className="mt-10">
-              <ClosingText id="next-title" label={caseStudyLabels.whatsNext} tone={tone} chip={caseStudyLabels.notLive} quiet>
-                {study.whatsNext}
-              </ClosingText>
-            </section>
-          </div>
-
-          {/* The Shopify app on the demo store: the product page, the fit window's first screen, an example
-              result. The same swipe row as How it works on phones (arrows and a counter); three across from 768px. */}
-          <figure className="min-w-0 border-t border-white/60 pt-8 lg:border-0 lg:pt-0">
-            <p className={`mb-5 text-[15px] font-bold ${tone.ink}`}>{study.widget.label}</p>
-            <SwipeRow
-              label={study.widget.label}
-              tone={tone.ink}
-              gridClassName="pt-1 md:grid-cols-3 md:gap-5 lg:gap-4"
-              bleedClassName="-mx-6 px-6 scroll-px-6 sm:-mx-12 sm:px-12 sm:scroll-px-12"
-              itemClassName="w-[min(52vw,190px)]"
-              items={study.widget.shots.map((s) => ({
-                key: s.src,
-                node: (
-                  <PhoneFrame screenStyle={{ aspectRatio: "364 / 630" }}>
-                    <Image src={s.src} alt={s.alt} fill sizes="(min-width: 1024px) 180px, (min-width: 768px) 240px, 52vw" className="object-cover object-top" />
+      howVisual={
+        // The real result screen, whole and readable, beside the diagram.
+        <PhoneFrame className="mx-auto w-[220px]" screenStyle={{ aspectRatio: `${study.shot.width} / ${study.shot.height}` }}>
+          <Image src={study.shot.src} alt={study.shot.alt} fill sizes="220px" className="object-cover" />
+        </PhoneFrame>
+      }
+      whatsNext={
+        <CaseSection
+          id="next-title"
+          title={L.whatsNext}
+          chip={L.notLive}
+        >
+          <p className={`mt-3 ${PROSE}`}>{study.whatsNext}</p>
+          {/* The Shopify app on the demo store: three small screens in one row, then the caption. */}
+          <figure className="mt-6 max-w-[440px]">
+            <ul className="grid grid-cols-3 gap-3 sm:gap-4">
+              {study.widget.shots.map((s) => (
+                <li key={s.src}>
+                  <PhoneFrame className="rounded-[22px] p-[5px]" screenStyle={{ aspectRatio: "364 / 630", borderRadius: 17 }}>
+                    <Image src={s.src} alt={s.alt} fill sizes="(min-width: 640px) 140px, 30vw" className="object-cover object-top" />
                   </PhoneFrame>
-                ),
-              }))}
-            />
-            <figcaption className={`mt-5 max-w-2xl text-[14.5px] leading-relaxed ${tone.body}`}>{study.widget.caption}</figcaption>
+                </li>
+              ))}
+            </ul>
+            <figcaption className="mt-3 text-[14px] leading-snug text-fg-2">{study.widget.caption}</figcaption>
           </figure>
-        </div>
+        </CaseSection>
       }
     />
   );

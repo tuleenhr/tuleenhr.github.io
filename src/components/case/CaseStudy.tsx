@@ -4,218 +4,212 @@ import type { ReactNode } from "react";
 import { caseStudyLabels as L, type CaseStudy } from "@/content";
 import { Footer } from "../Footer";
 import { Nav } from "../Nav";
-import { HowItWorks } from "../HowItWorks";
 import { SkipLink } from "../SkipLink";
-import { Reveal } from "../ui";
+import { FlowDiagram } from "./FlowDiagram";
 
-/** The project's own colour on the homepage: its panel, its labels, and its body text. */
-export type CaseTone = { panel: string; ink: string; body: string };
+/** The project's colour, used only as a thin accent: the eyebrow, labels, the diagram's own boxes. */
+export type CaseTone = { ink: string; soft: string; rule: string };
 
 export const caseTones = {
-  kbt: { panel: "bg-stage", ink: "text-stage-ink", body: "text-[#3a3449]" },
-  fiddlie: { panel: "bg-[#f0cbd7]", ink: "text-[#7d2a4b]", body: "text-[#4f3a44]" },
+  kbt: { ink: "text-stage-ink", soft: "bg-stage", rule: "bg-stage-ink" },
+  fiddlie: { ink: "text-[#7d2a4b]", soft: "bg-[#f0cbd7]", rule: "bg-[#7d2a4b]" },
 } satisfies Record<string, CaseTone>;
 
-/** Section heading in the homepage's style: a small mono number, then the bold title. */
-export function CaseHeading({ id, number, children }: { id: string; number: string; children: ReactNode }) {
+/** The text column, and the wider band visuals (never text) may break out to. */
+export const COL = "mx-auto w-full max-w-[700px]";
+export const WIDE = "mx-auto w-full max-w-[1040px]";
+export const PROSE = "text-[17px] leading-[1.65] text-fg sm:text-[18px]";
+const H2 = "text-[1.5rem] leading-tight font-bold tracking-[-0.03em] sm:text-[1.7rem]";
+const H3 = "text-[1.2rem] leading-snug font-bold tracking-[-0.02em] sm:text-[1.3rem]";
+
+/** One section style for the whole article: a heading, then text in the column; visuals may follow wider. */
+export function CaseSection({
+  id,
+  title,
+  chip,
+  children,
+  wide,
+}: {
+  id: string;
+  title: string;
+  chip?: string;
+  children: ReactNode;
+  wide?: ReactNode;
+}) {
   return (
-    <h2 id={id} className="flex items-baseline gap-3 text-[clamp(1.85rem,3.6vw,2.6rem)] leading-none font-bold tracking-[-0.035em]">
-      <span className="font-mono text-[13px] font-normal tracking-normal text-fg-2">{number}</span>
-      {children}
-    </h2>
+    <section aria-labelledby={id} className="mt-11 sm:mt-12">
+      <div className={COL}>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h2 id={id} className={H2}>
+            {title}
+          </h2>
+          {chip && <span className="rounded-full border border-hair bg-white px-2.5 py-0.5 text-[12.5px] font-semibold">{chip}</span>}
+        </div>
+        {children}
+      </div>
+      {wide}
+    </section>
   );
 }
 
+/** A small label over a paragraph ("How it's tested", "Problem"). */
+function Label({ tone, children }: { tone: CaseTone; children: ReactNode }) {
+  return <p className={`text-[14px] font-bold tracking-[0.01em] ${tone.ink}`}>{children}</p>;
+}
+
 /**
- * Shared layout for /kbt and /fiddlie, one order on both: the hero (a rounded panel in the project's
- * homepage colour), the overview (problem · my role · outcome), How it works, one hard problem traced
- * end to end, the outcome and what's next (the project colour again), the stack, and the next case
- * study. Apart from the two coloured panels, sections sit on the page with a heading and spacing.
+ * /kbt and /fiddlie as one article: a single readable column with one section style (a heading, then
+ * text). Only visuals (the diagram, a screenshot, the demo) break out wider. Order: hero, overview (the
+ * only place the outcome appears), how it works, one hard problem, what went wrong, what's next (KBT),
+ * built with, then the next case study.
  */
 export function CaseStudyLayout({
   study,
   tone,
-  heroVisual,
   heroAction,
-  closing,
+  howVisual,
+  whatsNext,
 }: {
   study: CaseStudy;
   tone: CaseTone;
-  heroVisual: ReactNode;
-  /** Optional button under the hero's badges (KBT: try the live launch). */
+  /** Optional link under the facts row (KBT: try the live launch). */
   heroAction?: ReactNode;
-  /** Closing panel content (outcome and what's next); it sits in the project's colour. */
-  closing: ReactNode;
+  /** The screenshot or demo beside the diagram. */
+  howVisual: ReactNode;
+  /** KBT only: what's next, with the Shopify app's screens. */
+  whatsNext?: ReactNode;
 }) {
   return (
     <>
       <SkipLink />
       <Nav progress />
       <main id="top" tabIndex={-1} className="theme-light outline-none">
-        <div className="px-5 sm:px-8 xl:px-12">
-          <div className="mx-auto max-w-[1240px]">
-            <Link href={study.backHref} className="mt-6 inline-flex text-sm font-semibold text-fg-2 hover:text-fg">
+        <article aria-labelledby="case-title" className="px-5 pb-6 sm:px-8">
+          {/* Hero: plain page, the project colour only as a short rule and the eyebrow. */}
+          <header className={`${COL} pt-6`}>
+            <Link href={study.backHref} className="inline-flex text-sm font-semibold text-fg-2 hover:text-fg">
               {L.back}
             </Link>
+            <div aria-hidden="true" className={`mt-8 h-1 w-10 rounded-full sm:mt-10 ${tone.rule}`} />
+            <p className={`mt-4 font-mono text-[12px] tracking-[0.08em] ${tone.ink}`}>{study.eyebrow}</p>
+            <h1 id="case-title" className="mt-3 text-[clamp(2.1rem,5vw,3.2rem)] leading-[1.05] font-bold tracking-[-0.045em] text-balance">
+              {study.heading}
+            </h1>
+            <p className="mt-5 text-[18px] leading-[1.6] text-fg sm:text-[19px]">{study.summary}</p>
+            <ul aria-label="At a glance" className="mt-4 flex flex-wrap gap-x-2 gap-y-1 text-[15px] font-semibold text-fg-2">
+              {study.meta.map((m, i) => (
+                <li key={m} className="flex gap-2">
+                  {i > 0 && <span aria-hidden="true">·</span>}
+                  {m}
+                </li>
+              ))}
+            </ul>
+            {heroAction && <div className="mt-6">{heroAction}</div>}
+          </header>
 
-            {/* Hero */}
-            <section
-              aria-labelledby="case-title"
-              className={`mt-4 grid items-center gap-10 rounded-[32px] px-6 py-8 sm:rounded-[44px] sm:px-12 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:gap-12 lg:px-14 lg:py-14 ${tone.panel}`}
-            >
-              <div>
-                <p className={`font-mono text-[12px] tracking-[0.08em] ${tone.ink}`}>{study.eyebrow}</p>
-                <h1 id="case-title" className="mt-4 text-[clamp(2.3rem,4.6vw,3.75rem)] leading-[1.04] font-bold tracking-[-0.045em] text-balance">
-                  {study.heading}
-                </h1>
-                <p className={`mt-6 max-w-xl text-[17px] leading-relaxed ${tone.body}`}>{study.intro}</p>
-                <ul aria-label="At a glance" className="mt-6 flex flex-wrap gap-2">
-                  {study.pills.map((p) => (
-                    <li key={p} className="rounded-full bg-white px-3 py-1 text-[13px] font-semibold shadow-[var(--shadow-rest)]">
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-                {heroAction && <div className="mt-6">{heroAction}</div>}
-              </div>
-              {heroVisual}
-            </section>
-
-            {/* Overview: one line each */}
-            <section aria-labelledby="facts-title" className="mt-12 px-1 sm:px-2 md:mt-16">
-              <h2 id="facts-title" className="sr-only">
-                {L.overview}
-              </h2>
-              <dl className="grid gap-x-10 gap-y-5 md:grid-cols-3">
-                {study.facts.map((f) => (
-                  <div key={f.title} className="border-t-2 border-fg pt-4">
-                    <dt className={`text-[15px] font-bold ${tone.ink}`}>{f.title}</dt>
-                    <dd className="mt-2 text-[17px] leading-relaxed text-fg">{f.text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-
-            {/* How it works */}
-            <section id="how-it-works" aria-labelledby="how-title" className="mt-14 px-1 sm:px-2 md:mt-20">
-              <Reveal>
-                <CaseHeading id="how-title" number="01">
-                  {L.howItWorks}
-                </CaseHeading>
-              </Reveal>
-              <HowItWorks steps={study.blocks} aspect={study.stepAspect} />
-              {study.alsoBuilt && (
-                <div className="mt-10 md:mt-12">
-                  <h3 className="text-[15px] font-bold">{L.alsoBuilt}</h3>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {study.alsoBuilt.map((item) => (
-                      <li key={item} className="rounded-full bg-white px-3 py-1.5 text-[14px] text-fg shadow-[var(--shadow-rest)]">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+          <CaseSection id="overview-title" title={L.overview}>
+            <dl className="mt-5 space-y-5">
+              {study.facts.map((f) => (
+                <div key={f.title}>
+                  <dt>
+                    <Label tone={tone}>{f.title}</Label>
+                  </dt>
+                  <dd className={`mt-1 ${PROSE}`}>{f.text}</dd>
                 </div>
-              )}
-            </section>
+              ))}
+            </dl>
+          </CaseSection>
 
-            {/* One hard problem: one decision traced end to end, then the others in a line each. */}
-            <section aria-labelledby="hard-title" className="mt-14 px-1 sm:px-2 md:mt-20">
-              <Reveal>
-                <CaseHeading id="hard-title" number="02">
-                  {L.hardProblem}
-                </CaseHeading>
-              </Reveal>
-              <h3 className="mt-8 text-[clamp(1.35rem,2.2vw,1.75rem)] leading-snug font-bold tracking-[-0.02em]">{study.worked.title}</h3>
-              <ol className="mt-6 grid gap-x-8 gap-y-6 md:grid-cols-2 xl:grid-cols-4">
-                {study.worked.steps.map((s, i) => (
-                  <li key={s.label} className="border-t-2 border-accent pt-3">
-                    <p className="font-mono text-[12px] font-semibold tracking-[0.06em] text-accent-deep uppercase">
-                      {i + 1}. {s.label}
-                    </p>
-                    <p className="mt-1.5 text-[17px] leading-relaxed text-fg">{s.text}</p>
-                  </li>
-                ))}
-              </ol>
-              <div className="mt-8 max-w-3xl border-l-2 border-accent pl-5">
-                <h4 className="text-[15px] font-bold">{L.tested}</h4>
-                <p className="mt-1.5 text-[17px] leading-relaxed text-fg">{study.worked.tests}</p>
+          <CaseSection
+            id="how-title"
+            title={L.howItWorks}
+            wide={
+              <div className={`${WIDE} mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-12`}>
+                <FlowDiagram id="how-flow" flow={study.how.flow} tone={tone} />
+                <div className="mx-auto w-full max-w-[280px]">{howVisual}</div>
               </div>
-              <h4 className="mt-10 text-[15px] font-bold">{L.alsoHard}</h4>
-              <ul className="mt-2 max-w-3xl list-disc space-y-1.5 pl-5 text-[17px] leading-relaxed text-fg marker:text-accent-deep">
+            }
+          >
+            {study.how.text.map((t) => (
+              <p key={t.slice(0, 24)} className={`mt-4 ${PROSE}`}>
+                {t}
+              </p>
+            ))}
+          </CaseSection>
+
+          {(study.how.why || study.how.also) && (
+            <div className={`${COL} mt-10`}>
+              {study.how.why && (
+                <>
+                  <Label tone={tone}>{L.whyLabel}</Label>
+                  <dl className="mt-2 space-y-4">
+                    {study.how.why.map((w) => (
+                      <div key={w.title} className={PROSE}>
+                        <dt className="inline font-bold">{w.title}. </dt>
+                        <dd className="inline">{w.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              )}
+              {study.how.also && <p className={`${study.how.why ? "mt-4" : ""} ${PROSE}`}>{study.how.also}</p>}
+            </div>
+          )}
+
+          <CaseSection id="hard-title" title={L.hardProblem}>
+            <h3 className={`mt-4 ${H3}`}>{study.worked.title}</h3>
+            <dl className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-[80px_minmax(0,1fr)]">
+              {study.worked.steps.map((s) => (
+                <div key={s.label} className="contents">
+                  <dt className={`pt-[5px] font-mono text-[12px] font-semibold tracking-[0.06em] uppercase ${tone.ink}`}>{s.label}</dt>
+                  <dd className={`-mt-2 sm:mt-0 ${PROSE}`}>{s.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-7">
+              <Label tone={tone}>{L.tested}</Label>
+              <p className={`mt-1 ${PROSE}`}>{study.worked.tests}</p>
+            </div>
+            <div className="mt-6">
+              <Label tone={tone}>{L.alsoHard}</Label>
+              <ul className={`mt-1 list-disc space-y-1 pl-5 marker:text-fg-2 ${PROSE}`}>
                 {study.challenges.map((c) => (
                   <li key={c.title}>
                     <strong className="font-bold">{c.title}:</strong> {c.text}
                   </li>
                 ))}
               </ul>
-            </section>
+            </div>
+          </CaseSection>
 
-            {/* Outcome + what's next */}
-            <Reveal className="mt-14 md:mt-20">
-              <div className={`rounded-[32px] px-6 py-10 sm:rounded-[44px] sm:px-12 sm:py-14 lg:px-14 ${tone.panel}`}>{closing}</div>
-            </Reveal>
+          {study.wentWrong && (
+            <CaseSection id="wrong-title" title={L.wentWrong}>
+              <h3 className={`mt-4 ${H3}`}>{study.wentWrong.title}</h3>
+              <p className={`mt-2 ${PROSE}`}>{study.wentWrong.text}</p>
+            </CaseSection>
+          )}
 
-            {/* Stack */}
-            <section aria-labelledby="stack-title" className="mt-10 px-1 sm:px-2">
-              <h2 id="stack-title" className="text-[15px] font-bold">
-                {L.builtWith}
-              </h2>
-              <p className="mt-2 font-mono text-[13px] leading-relaxed text-fg sm:text-[14px]">{study.stack}</p>
-              {study.stackNote && <p className="mt-2 text-[15px] text-fg-2">{study.stackNote}</p>}
-            </section>
+          {whatsNext}
 
-            {/* Next case study */}
-            <nav aria-label="Next case study" className="mt-10 mb-10">
-              <Link
-                href={study.next.href}
-                className="group flex items-center justify-between gap-6 rounded-[24px] border border-hair bg-white px-6 py-6 transition-colors hover:border-fg/30 sm:px-10 sm:py-8"
-              >
-                <span className="flex flex-col gap-1.5">
-                  <span className="text-[14px] font-semibold text-fg-2">{L.next}</span>
-                  <span className="text-[clamp(2rem,4vw,2.75rem)] leading-none font-bold tracking-[-0.045em]">{study.next.label}</span>
-                </span>
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-fg text-page transition-transform group-hover:translate-x-1">
-                  <ArrowRight className="size-5" aria-hidden="true" />
-                </span>
-              </Link>
-            </nav>
-          </div>
-        </div>
+          <CaseSection id="stack-title" title={L.builtWith}>
+            <p className="mt-3 font-mono text-[13px] leading-relaxed text-fg sm:text-[14px]">{study.stack}</p>
+            {study.stackNote && <p className="mt-2 text-[15px] leading-relaxed text-fg-2">{study.stackNote}</p>}
+          </CaseSection>
+
+          <nav aria-label="Next case study" className={`${COL} mt-11 sm:mt-12`}>
+            <Link href={study.next.href} className="group flex items-center justify-between gap-6 border-t border-hair pt-6 pb-2">
+              <span className="flex flex-col gap-1">
+                <span className="text-[14px] font-semibold text-fg-2">{L.next}</span>
+                <span className="text-[clamp(1.8rem,4vw,2.4rem)] leading-none font-bold tracking-[-0.045em]">{study.next.label}</span>
+              </span>
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-fg text-page transition-transform group-hover:translate-x-1">
+                <ArrowRight className="size-5" aria-hidden="true" />
+              </span>
+            </Link>
+          </nav>
+        </article>
       </main>
       <Footer withContact />
-    </>
-  );
-}
-
-/** Closing panel text: a small heading row, then one bold statement (or, `quiet`, a plain paragraph for planned work). */
-export function ClosingText({
-  id,
-  label,
-  tone,
-  chip,
-  quiet = false,
-  children,
-}: {
-  id: string;
-  label: string;
-  tone: CaseTone;
-  chip?: string;
-  quiet?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <>
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 id={id} className={`text-[15px] font-bold ${tone.ink}`}>
-          {label}
-        </h2>
-        {chip && <span className="rounded-full bg-white px-2.5 py-0.5 text-[12px] font-semibold shadow-[var(--shadow-rest)]">{chip}</span>}
-      </div>
-      {quiet ? (
-        <p className={`mt-3 max-w-2xl text-[17px] leading-relaxed ${tone.body}`}>{children}</p>
-      ) : (
-        <p className="mt-3 max-w-4xl text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.1] font-bold tracking-[-0.035em] text-balance">{children}</p>
-      )}
     </>
   );
 }
