@@ -103,15 +103,11 @@ export const intro = {
   label: "Software engineer \u00b7 Class of 2028",
   status: "Open to London, the US and Riyadh for summer 2027 internships",
   name: ["Tuleen", "Rowaihy"],
-  /**
-   * The education line, as big as the proof lines, with the two schools in bold (the class year is in
-   * the eyebrow above the name). BSc 2024–2028. Segments marked `strong` are bold.
-   */
+  /** Education, one line per school under the proof lines (the eyebrow keeps "Class of 2028"). BSc 2024–2028. */
+  schoolLabel: "Education",
   school: [
-    { text: "CS with Management, " },
-    { text: "King's\u00a0College\u00a0London", strong: true },
-    { text: "\u00a0\u00b7 exchange at " },
-    { text: "UC\u00a0San\u00a0Diego", strong: true },
+    { name: "King's College London", detail: "BSc Computer Science with Management, 2028" },
+    { name: "UC San Diego", detail: "exchange year 2026\u201327" },
   ],
   /** The share image's line (its eyebrow is `label`, which already says Class of 2028). */
   lineShort: "Computer Science with Management at King's College London, on exchange at UC San Diego.",

@@ -66,10 +66,15 @@ export function Hero() {
                 </li>
               ))}
             </ul>
-            {/* School, at the proof lines' size and ink, with the schools in bold. */}
-            <p className="mt-2 text-[1.1rem] leading-[1.4] text-balance text-fg sm:text-[1.25rem]">
-              {intro.school.map((s) => (s.strong ? <strong key={s.text} className="font-bold">{s.text}</strong> : s.text))}
-            </p>
+            {/* School: its own two lines at body size, one per school. A school name never breaks; the degree
+                wraps under it on narrow phones. */}
+            <ul aria-label={intro.schoolLabel} className="mt-4 space-y-0.5 text-[16px] leading-[1.45] text-fg sm:text-[17px]">
+              {intro.school.map((s) => (
+                <li key={s.name}>
+                  <strong className="font-bold whitespace-nowrap">{s.name}</strong> <span className="text-fg/80">—</span> {s.detail}
+                </li>
+              ))}
+            </ul>
             {/* Where and when I can work. */}
             <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13.5px] font-semibold text-[#2f6b4c] shadow-[var(--shadow-rest)] sm:text-sm">
               <span aria-hidden="true" className="live-dot relative size-2 shrink-0 rounded-full bg-go shadow-[0_0_0_3px_rgb(52_199_123/0.18)]" />
