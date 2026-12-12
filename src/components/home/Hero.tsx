@@ -58,23 +58,27 @@ export function Hero() {
           </div>
 
           <div className="mt-2 lg:col-span-6 lg:mt-0">
-            {/* School first (round 5): two lines, one per school. A school name never breaks; the degree
-                wraps under it on narrow phones. */}
-            <ul aria-label={intro.schoolLabel} className="space-y-0.5 text-[17px] leading-[1.45] text-fg sm:text-[18px]">
-              {intro.school.map((s) => (
-                <li key={s.name}>
-                  <strong className="font-bold whitespace-nowrap">{s.name}</strong> <span className="text-fg/80">—</span> {s.detail}
-                </li>
+            {/* Two separate groups, education then experience, each line its own row (15–16px). A school
+                name never breaks, and the graduation year never wraps alone. */}
+            <div className="space-y-4">
+              {[
+                { label: intro.schoolLabel, items: intro.school.map((s) => ({ key: s.name, lead: s.name, sep: " — ", text: s.detail })) },
+                { label: intro.workLabel, items: intro.proof.map((p) => ({ key: p.lead, lead: p.lead, sep: ", ", text: p.text })) },
+              ].map((g, gi) => (
+                <div key={g.label} className={gi ? "border-t border-hair-paper pt-4" : ""}>
+                  <p className="font-mono text-[12px] tracking-[0.12em] text-fg-2 uppercase">{g.label}</p>
+                  <ul aria-label={g.label} className="mt-1.5 space-y-1 text-[15px] leading-[1.45] text-fg sm:text-[16px]">
+                    {g.items.map((it) => (
+                      <li key={it.key}>
+                        <strong className={`font-bold ${gi ? "" : "whitespace-nowrap"}`}>{it.lead}</strong>
+                        {it.sep}
+                        {it.text}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
-            {/* Then what I built: slightly smaller than before, never under body size (16px). */}
-            <ul className="mt-4 space-y-1.5 text-[16px] leading-[1.45] text-balance text-fg sm:text-[18px]">
-              {intro.proof.map((p) => (
-                <li key={p.lead}>
-                  <strong className="font-bold">{p.lead}</strong>, {p.text}
-                </li>
-              ))}
-            </ul>
+            </div>
             {/* Where and when I can work. */}
             <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13.5px] font-semibold text-[#2f6b4c] shadow-[var(--shadow-rest)] sm:text-sm">
               <span aria-hidden="true" className="live-dot relative size-2 shrink-0 rounded-full bg-go shadow-[0_0_0_3px_rgb(52_199_123/0.18)]" />

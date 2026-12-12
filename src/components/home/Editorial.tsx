@@ -159,7 +159,6 @@ function Sidekick({ project: p }: { project: Project }) {
         </h3>
         <p className="mt-2 text-[17px] leading-snug font-semibold text-[#10382c]">{s.tagline}</p>
         <p className="mt-3 text-[15px] leading-[1.6] text-[#36514a]">{p.short}</p>
-        <p className="mt-3 border-l-2 border-[#1f5c4a]/40 pl-3 text-[14.5px] leading-[1.55] text-[#10382c]">{s.decision}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
           <CodeLink href={s.href} title={s.title} className="text-[#1f5c4a]" />
           <p className="text-[13px] text-[#44524d]">
@@ -197,7 +196,7 @@ export function About() {
       </SectionTitle>
 
       <Reveal className="mt-5 sm:mt-7">
-      <div className="grid gap-6 rounded-[24px] bg-[#f3eee8] p-5 sm:p-7 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:items-center lg:gap-10 lg:p-9">
+      <div className="grid gap-4 rounded-[24px] bg-[#f3eee8] p-4 sm:gap-5 sm:p-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-center lg:gap-9 lg:px-8 lg:py-6">
         {/* The portrait, big; the photobooth strip (which opens the gallery) over its lower right corner
             like a print, tilted 3° (the one overlap). */}
         <div className="relative pr-4 pb-4">
@@ -207,7 +206,7 @@ export function About() {
             width={a.portrait.width}
             height={a.portrait.height}
             sizes="(min-width: 1344px) 600px, (min-width: 768px) 45vw, 90vw"
-            className="aspect-[3/2] h-auto w-full rounded-[18px] object-cover object-[45%_20%] md:aspect-[4/5] lg:aspect-square xl:aspect-[7/6]"
+            className="aspect-[2/1] h-auto w-full rounded-[18px] object-cover object-[45%_24%] md:aspect-[5/4] lg:aspect-[4/3] xl:aspect-[3/2]"
           />
           <div className="strip absolute right-0 bottom-0 w-[36%] max-w-[140px] min-w-[108px]">
             {/* Two of the gallery's photos tucked behind the strip; they fan out on hover or focus. */}
@@ -228,17 +227,16 @@ export function About() {
         {/* Centred against the photo; the paragraph at body size in full ink, left-aligned. */}
         <div className="min-w-0 md:self-center">
           <p className="text-[1.45rem] leading-[1.15] font-bold tracking-[-0.02em]">{a.hello}</p>
-          <p className="mt-3 text-[16px] leading-[1.6] text-fg sm:text-[17px]">
-            <span className="sm:hidden">{a.bodyShort}</span>
-            <span className="hidden sm:inline">{a.body}</span>
+          <p className="mt-2 text-[16px] leading-[1.55] text-fg sm:text-[17px]">
+            {a.body}
           </p>
-          <p className="mt-3 text-[15px] text-fg/80">{a.languages}</p>
+          <p className="mt-2 text-[15px] text-fg/80">{a.languages}</p>
           {/* Building, then the three things in the paragraph's last line, drawn. */}
           {/* The icons spread evenly across the column; the route spans its full width. */}
-          <div className="mt-5">
+          <div className="mt-3 hidden max-w-[420px] sm:block">
             <Doodles />
           </div>
-          <div className="mt-5 border-t border-[#e4dcd2] pt-3">
+          <div className="mt-3 border-t border-[#e4dcd2] pt-1 md:max-w-[460px]">
             <CityRoute />
             {/* The handwritten note, signed off at the route's bottom right. */}
             <p className="mt-1 -rotate-2 text-right font-hand text-[1.3rem] leading-none font-semibold text-accent-deep">{a.note}</p>
