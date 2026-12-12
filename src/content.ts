@@ -269,29 +269,21 @@ export const projects = {
       demo: "sidekick",
     },
     {
-      // Checked against the course repo (cse190largecodebasesfall2026/openRefine-group-sathwika-1,
-      // branch "project", private; the link is the public clean copy): Duckling via the documented docker run, a preview before Apply,
-      // TidyUpOperation writes a HistoryEntry (undo); final types are dates, prices and temperatures.
-      // What I did, from GroupProject/design.md's owner table and my commits: the dialog in
-      // menu-edit-column.js / tidy-up-dialog.html (formats, the day-first toggle, Apply only after a
-      // preview; the preview table is Anvay's), TidyUpOptions, and currency conversion (RatesClient,
-      // HttpRatesClient, PriceConverter, Frankfurter rates). Code review: 4 approved PRs, teammate
+      // What I built: the Tidy Up dialog (formats, the day-first toggle, Apply only after a preview),
+      // its options, and currency conversion with Frankfurter rates. Not merged upstream.
       // comments, and reviews recorded in design.md (#35, #37, #40). Not merged upstream.
       title: "Tidy Up for OpenRefine",
-      // Round 4: leads with what I built (30 words); "not merged upstream" moved to the label line.
       description:
         "In OpenRefine's Java codebase I built Tidy Up's dialog, from picking a format to the preview, and currency conversion, through reviewed pull requests. It reformats messy dates, prices and temperatures.",
       stack: ["Java", "Duckling", "Docker"],
       label: "Team project · UCSD · 2026 · not merged upstream",
-      // Public clean copy of the private course repo (final project branch, no chat exports).
+      // A public copy of the team's repo.
       href: "https://github.com/tuleenhr/openrefine-tidy-up",
     },
     {
-      // COGS 108 (UCSD, Fall 2026), Group 71. Repo is private to the course, so no link. My part, from
-      // the report's CRediT list and git blame: 546 of 827 lines of modules/analysis.py, Analysis 1A
-      // (the main estimate and the pre-trend check), datasets #4–#6.
+      // The course repo is private, so no link.
       title: "Did legal cannabis stores cut opioid deaths?",
-      // REVIEW(Tuleen): what I did, from the comment above (Analysis 1A).
+      // REVIEW(Tuleen): what I did (the main estimate and its pre-trend check).
       description:
         "A study of cannabis stores and opioid deaths across US states, 2010–2023. I ran the main estimate and the pre-trend check: the apparent 11.6% drop began before any store opened.",
       stack: ["Python", "pandas", "statsmodels"],
@@ -309,10 +301,9 @@ export const projects = {
     },
     {
       title: "London air-pollution explorer",
-      // REVIEW(Tuleen): my part, from the team's KCL repo (local copy, Desktop/university/Y1/PPA/Assignment4):
-      // HeatMapVisual.java (all 471 lines mine in git blame: inverse-distance weighting for empty cells,
-      // smoothing, the green-to-red scale and legend) and TimeAnimation.java (203 of 244 lines: play/pause
-      // through the years). tuleenhr/PPAassignment4 on GitHub holds only the course starter code, so no link.
+      // REVIEW(Tuleen): my part: the heat map (inverse-distance weighting for empty cells, smoothing, the
+      // colour scale and legend) and the year-by-year animation. The public repo holds only the course
+      // starter code, so no link.
       description:
         "I built the heat map for our London air-pollution explorer: it fills gaps between data points by inverse-distance weighting, smooths them into a colour scale, and animates 2018–2023 year by year.",
       stack: ["Java", "JavaFX"],
@@ -322,12 +313,7 @@ export const projects = {
   ] satisfies Project[],
 };
 
-/* ---------- Featured work (redesign) ----------
-   Facts only from the confirmed list in the redesign brief. KBT, checked against its repo on 10 Dec 2026:
-   Hajruss is now a demo (D-HJR-DEMO-01), so "launched", not "live pilot"; the L2 security review is
-   accepted (D-L2-ACCEPT-01) and the Shopify widget runs on the KBT demo store; the Fit profile is merged
-   into the demo but off for v1 production (D-PROD-FLAGS); the admin dashboard, Excel import and worker
-   were the contractor's. The test count is from a full run of the platform suite (5,336 passed). */
+/* ---------- Featured work ---------- */
 
 export const work = {
   number: "01",
@@ -338,7 +324,7 @@ export const work = {
     /** Handwritten, by the fit figure's S / M / L control. */
     figureNote: "pick a size",
     title: "KBT",
-    /** Phase 3: the card leads with this, not a number. */
+    /** The card leads with this, not a number. */
     status: "Live with Hajruss since August 2026",
     /** Said in the heading, before the coloured panel does. */
     kind: "garment fit engine",
@@ -350,11 +336,11 @@ export const work = {
     body: "Brands add a “Find my size” button to their product pages. Shoppers scan once with their phone and see how each size fits, area by area. Hajruss, a Saudi menswear brand, was first.",
     /** body, shortened for phones. */
     bodyShort: "Brands add a “Find my size” button; shoppers scan once with their phone. Saudi menswear brand Hajruss was first.",
-    /** One concrete engineering line (D-ENGINE-TIERS: refuse, never guess). */
+    /** One concrete engineering line. */
     // REVIEW(Tuleen): pick this or "I built the fit engine and platform behind it: per-garment rules for 28
     // subtypes, 5,000+ tests, 9–14 ms at p95."
     engineering: "I rebuilt the fit engine: from one ±0.5\u00a0cm tolerance to rules for 28 garment types, reading each brand's chart exactly.",
-    // The opens figure lives only in the case study's overview (round 5): no number on the home card.
+    // The opens figure lives only in the case study's overview: no number on the home card.
     stack: ["Next.js", "PostgreSQL", "AWS"],
     story: { label: "Open the case study", href: "/kbt" },
     live: { label: "Try the Hajruss launch", href: liveKbtUrl },
@@ -747,7 +733,7 @@ export const fiddlieCase: CaseBase & {
     },
   },
   how: {
-    // Each founder quote (Tuleen's own words) sits with its step, once.
+    // Each of the founder's requests sits with its step, once.
     steps: [
       {
         id: "how-import",

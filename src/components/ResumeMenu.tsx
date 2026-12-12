@@ -5,8 +5,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { site } from "@/content";
 
 /**
- * "Résumé" with a small menu: the US résumé (Letter) first, then the UK CV (A4). Restored from the
- * round-1 ResumeMenu. Opens on click or tap, Enter, Space or ArrowDown; focus moves into the menu and the
+ * "Résumé" with a small menu: the US résumé (Letter) first, then the UK CV (A4).
+ * Opens on click or tap, Enter, Space or ArrowDown; focus moves into the menu and the
  * arrow keys move between options; Escape, a click outside, Tab or choosing an option closes it. The menu
  * is placed so it stays on screen.
  */
