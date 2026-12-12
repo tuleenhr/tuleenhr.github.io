@@ -85,10 +85,7 @@ function Fiddlie() {
             </span>
           ))}
         </p>
-        <p className="mt-3 max-w-[24rem] text-[clamp(1.15rem,1.5vw,1.35rem)] leading-[1.2] font-semibold tracking-[-0.02em] text-balance">
-          {f.tagline}
-        </p>
-        <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#4f3a44]">{f.summaryShort}</p>
+        <p className="mt-3 text-[15.5px] leading-relaxed text-[#4f3a44]">{f.summaryShort}</p>
         <p className="mt-3 font-mono text-[12.5px] text-[#7d2a4b]">{f.shortStack.join(" · ")}</p>
         <div className="mt-5">
           <ButtonLink href={f.story.href} variant="primary">

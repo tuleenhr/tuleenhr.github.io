@@ -16,8 +16,9 @@ export const site = {
   url: "https://tuleenhr.github.io",
   // Browser tab and og:title: just the name. The intro lives in the description (link previews, search results).
   title: "Tuleen Rowaihy",
+  // Under 155 characters (search results cut the rest), most important first.
   description:
-    "Software engineer looking for a summer 2027 internship. Co-founder & CTO of KBT, a sizing platform for fashion brands, launched with Hajruss; sole developer of Fiddlie's client portal, built in six weeks for a London product studio. Computer Science with Management at King's College London, Class of 2028, on exchange at UC\u00a0San\u00a0Diego.",
+    "Co-founder & CTO of KBT, a sizing platform launched with Hajruss, and sole developer of Fiddlie's client portal. King's College London CS, Class of 2028.",
   email: "tuleenhr@gmail.com",
   resume: "/docs/resume.pdf",
   /** Every Résumé button opens this menu, US first. */
@@ -239,7 +240,11 @@ export const projects = {
       title: "Respawn",
       description:
         "My paper sticker journal, turned into a game. Log habits across nine areas of life for XP, beat a daily boss made from whatever I've been neglecting, and let AI turn a goal into a quest line.",
-      short: "My paper sticker journal, turned into a game: log habits for XP and beat a daily boss.",
+      // REVIEW(Tuleen): logCategory in src/lib/actions.ts (full XP for the 1st and 2nd log of an area that day,
+      // then ×0.75, ×0.5, ×0.25) and getOrCreateDailyBoss in src/lib/game-actions.ts (least-logged areas
+      // over the past 7 days).
+      short:
+        "My paper sticker journal, turned into a game: log habits for XP and beat a daily boss. Repeat logs in one area earn less XP, and the boss comes from what I've logged least this week.",
       stack: ["Next.js", "Prisma", "PostgreSQL", "Groq", "PWA"],
       label: "Personal project",
       href: "https://github.com/tuleenhr/respawn",
@@ -249,7 +254,8 @@ export const projects = {
       title: "Sidekick",
       description:
         "I built it for myself. Every morning it turns my inbox, calendar and deadlines into one paragraph and up to three priorities. Tell it “block two hours tomorrow morning” and it's in my calendar.",
-      short: "Every morning it turns my inbox, calendar and deadlines into one paragraph and up to three priorities.",
+      short:
+        "Every morning it turns my inbox, calendar and deadlines into one paragraph and up to three priorities, and plain-language requests like “block two hours tomorrow morning” become calendar events.",
       stack: ["Next.js", "Supabase", "Llama 3.3 (Groq)", "Gmail API", "iCloud CalDAV"],
       label: "Personal project",
       href: "https://github.com/tuleenhr/sidekick",
@@ -326,7 +332,6 @@ export const work = {
     status: "Launched with Hajruss",
     role: "Co-founder & CTO",
     dates: "Mar 2026 – now",
-    tagline: "Your size for every piece, from one scan.",
     // The button is called “Find my size” everywhere.
     body: "Brands add a “Find my size” button; shoppers scan once with their phone and get their size, area by area, for each piece. We launched with Hajruss, a Saudi menswear brand.",
     myPart:
@@ -354,7 +359,6 @@ export const work = {
     role: "Sole developer",
     duration: "6 weeks",
     dates: "Jul – Aug 2026",
-    tagline: "One portal, from the first proposal to the final handover.",
     body: "Fiddlie is a product and innovation studio in London, and their client work was spread across email, shared drives and PDFs. In six weeks, as the only developer, I built them a client portal for all of it.",
     builtLabel: "What I built",
     built: [
@@ -401,7 +405,10 @@ export const work = {
   sidekick: {
     title: "Sidekick",
     label: "Personal project",
-    tagline: "An AI chief of staff.",
+    // REVIEW(Tuleen): 22 tools in TOOLS (src/app/api/chat/route.ts); the code reads 19 Supabase tables plus
+    // Gmail, iCloud CalDAV, OpenWeatherMap and prayer times. "Timezone-correct" is left out: on Vercel the
+    // server's timezone (UTC) is used for new events (src/lib/caldav.ts).
+    tagline: "22 tools across 19+ data sources.",
     href: "https://github.com/tuleenhr/sidekick",
     /** Only integrations that are built. */
     integrations: ["Gmail", "iCloud Calendar"],

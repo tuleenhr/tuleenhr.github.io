@@ -39,10 +39,7 @@ export function KbtFeature() {
               <p className="mt-3 text-[15px] font-semibold text-stage-ink">
                 {k.role} · {k.dates}
               </p>
-              <p className="mt-3 text-[clamp(1.15rem,1.5vw,1.35rem)] leading-[1.2] font-semibold tracking-[-0.02em] text-balance lg:mt-4">
-                {k.tagline}
-              </p>
-              <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#3a3449]">
+              <p className="mt-3 text-[15.5px] leading-relaxed text-[#3a3449] lg:mt-4">
                 <span className="sm:hidden">{k.bodyShort}</span>
                 <span className="hidden sm:inline">{k.body}</span>
               </p>
