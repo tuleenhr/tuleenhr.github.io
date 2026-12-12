@@ -21,10 +21,15 @@ export const site = {
     "Co-founder & CTO of KBT, a sizing platform launched with Hajruss, and sole developer of Fiddlie's client portal. King's College London CS, Class of 2028.",
   email: "tuleenhr@gmail.com",
   resume: "/docs/resume.pdf",
-  /** Every Résumé button opens this menu, US first. */
+  /**
+   * GoatCounter site code: the "mysite" in mysite.goatcounter.com. While it's null nothing loads and
+   * nothing is counted. TODO(Tuleen): GoatCounter code.
+   */
+  goatcounter: null as string | null,
+  /** Every Résumé button opens this menu, US first. `track` is the GoatCounter event name for a click. */
   resumes: [
-    { label: "US résumé (Letter)", href: "/docs/resume.pdf" },
-    { label: "UK CV (A4)", href: "/docs/cv-uk.pdf" },
+    { label: "US résumé (Letter)", href: "/docs/resume.pdf", track: "resume-us" },
+    { label: "UK CV (A4)", href: "/docs/cv-uk.pdf", track: "resume-uk" },
   ],
   /** Public repo for this site. Leave empty and the footer shows no source link. */
   sourceUrl: "",

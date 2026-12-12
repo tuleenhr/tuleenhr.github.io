@@ -17,7 +17,7 @@ export default function KbtPage() {
       study={study}
       tone={caseTones.kbt}
       heroAction={
-        <ButtonLink href={study.live.href} variant="primary" newTab>
+        <ButtonLink href={study.live.href} variant="primary" newTab track="kbt-live">
           {study.live.label} <span aria-hidden="true" className="btn-arrow-ne">↗</span>
           <span className="sr-only">(opens in a new tab)</span>
         </ButtonLink>

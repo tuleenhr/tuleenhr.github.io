@@ -23,6 +23,7 @@ export function ButtonLink({
   size = "md",
   className = "",
   ariaLabel,
+  track,
 }: {
   href: string;
   children: ReactNode;
@@ -31,6 +32,8 @@ export function ButtonLink({
   size?: "sm" | "md";
   className?: string;
   ariaLabel?: string;
+  /** GoatCounter event name, counted on click (see Analytics). */
+  track?: string;
 }) {
   const outer = "btn group inline-flex rounded-full";
   const faceCls = `btn-face inline-flex items-center justify-center gap-2 rounded-full border-2 font-semibold whitespace-nowrap ${
@@ -42,11 +45,11 @@ export function ButtonLink({
   const external = newTab ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
   return isInternalRoute ? (
-    <Link href={href} className={outer} aria-label={ariaLabel}>
+    <Link href={href} className={outer} aria-label={ariaLabel} data-track={track}>
       {inner}
     </Link>
   ) : (
-    <a href={href} className={outer} aria-label={ariaLabel} {...external}>
+    <a href={href} className={outer} aria-label={ariaLabel} data-track={track} {...external}>
       {inner}
     </a>
   );

@@ -157,6 +157,7 @@ export function ResumeMenu({
                 }}
                 role="menuitem"
                 href={r.href}
+                data-track={r.track}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => {

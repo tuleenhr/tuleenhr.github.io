@@ -22,6 +22,20 @@ npm run dev
 
 `npm run build` writes the static site to `out/`.
 
+## Page views (GoatCounter)
+
+The site counts page views with [GoatCounter](https://www.goatcounter.com): no cookies, so no consent
+banner, and no other trackers.
+
+- **Turn it on:** create a GoatCounter account, then set `site.goatcounter` in `src/content.ts` to your
+  site code (the `mysite` in `mysite.goatcounter.com`). Until then nothing loads.
+- **What's counted:** every page (`/`, `/kbt/`, `/fiddlie/`, the 404), including moves between pages
+  without a full reload, plus three click events: `resume-us`, `resume-uk` (the résumé menu) and
+  `kbt-live` (Try the Hajruss launch). To count another link, give it `data-track="name"`.
+- **Your own visits:** nothing is counted on `localhost`. To skip your visits to the live site too, open
+  your GoatCounter dashboard → Settings → "Ignore IPs" and add your IP (the page shows it), or visit
+  `https://tuleenhr.github.io/#toggle-goatcounter` once in each browser you use to turn counting off there.
+
 ## Deploy
 
 `.github/workflows/deploy.yml` builds and publishes `out/` to GitHub Pages on every push to `main`.

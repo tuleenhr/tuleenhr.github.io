@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
 import { RevealObserver } from "@/components/RevealObserver";
 import { SmoothAnchors } from "@/components/SmoothAnchors";
 import { site } from "@/content";
@@ -71,6 +72,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <RevealObserver />
         <SmoothAnchors />
+        {/* GoatCounter page views and click events; off on localhost and until a site code is set. */}
+        <Analytics />
       </body>
     </html>
   );

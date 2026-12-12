@@ -51,7 +51,7 @@ export function KbtFeature() {
               <ButtonLink href={k.story.href} variant="primary">
                 {k.story.label} <ArrowRight className="size-4" aria-hidden="true" />
               </ButtonLink>
-              <ButtonLink href={k.live.href} variant="secondary" newTab>
+              <ButtonLink href={k.live.href} variant="secondary" newTab track="kbt-live">
                 {k.live.label} <span aria-hidden="true" className="btn-arrow-ne">↗</span>
                 <span className="sr-only">(opens in a new tab)</span>
               </ButtonLink>
