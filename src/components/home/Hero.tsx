@@ -15,9 +15,9 @@ const NAME_INK_OFFSET = ["-0.017em", "-0.081em"];
 
 /**
  * Hero, from 1024px in two columns. Left: what I am, then the name (the anchor, not the whole screen)
- * with a handwritten underline that draws itself under the surname. Right, in order: the two things
- * I built (the most prominent text), one compact education line, where and when I can work, then the
- * buttons and contact links. Stacked below 1024px in the same order.
+ * with a handwritten underline that draws itself under the surname. Right, in order: the school block,
+ * the two things I built, where and when I can work, then the buttons and contact links. Stacked below
+ * 1024px in the same order.
  */
 export function Hero() {
   return (
@@ -58,20 +58,20 @@ export function Hero() {
           </div>
 
           <div className="mt-2 lg:col-span-6 lg:mt-0">
-            {/* What I built comes first, in full-contrast text. */}
-            <ul className="space-y-2 text-[1.1rem] leading-[1.4] text-balance text-fg sm:text-[1.25rem]">
-              {intro.proof.map((p) => (
-                <li key={p.lead}>
-                  <strong className="font-bold">{p.lead}</strong>, {p.text}
-                </li>
-              ))}
-            </ul>
-            {/* School: its own two lines at body size, one per school. A school name never breaks; the degree
+            {/* School first (round 5): two lines, one per school. A school name never breaks; the degree
                 wraps under it on narrow phones. */}
-            <ul aria-label={intro.schoolLabel} className="mt-4 space-y-0.5 text-[16px] leading-[1.45] text-fg sm:text-[17px]">
+            <ul aria-label={intro.schoolLabel} className="space-y-0.5 text-[17px] leading-[1.45] text-fg sm:text-[18px]">
               {intro.school.map((s) => (
                 <li key={s.name}>
                   <strong className="font-bold whitespace-nowrap">{s.name}</strong> <span className="text-fg/80">—</span> {s.detail}
+                </li>
+              ))}
+            </ul>
+            {/* Then what I built: slightly smaller than before, never under body size (16px). */}
+            <ul className="mt-4 space-y-1.5 text-[16px] leading-[1.45] text-balance text-fg sm:text-[18px]">
+              {intro.proof.map((p) => (
+                <li key={p.lead}>
+                  <strong className="font-bold">{p.lead}</strong>, {p.text}
                 </li>
               ))}
             </ul>

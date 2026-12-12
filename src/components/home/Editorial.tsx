@@ -75,6 +75,7 @@ function Fiddlie() {
       <div className="lg:col-span-5">
         <h3 id="fiddlie-title" className="text-[clamp(2.3rem,3.4vw,2.9rem)] leading-none font-bold tracking-[-0.055em]">
           {f.title}
+          <span className="text-[0.55em] tracking-[-0.03em] text-[#7d2a4b]"> — {f.kind}</span>
         </h3>
         {/* Each item stays on one line, so a wrap never splits "6 weeks". */}
         <p className="mt-3 flex flex-wrap gap-x-1.5 text-[15px] font-semibold text-[#7d2a4b]">
@@ -85,7 +86,8 @@ function Fiddlie() {
             </span>
           ))}
         </p>
-        <p className="mt-3 text-[15.5px] leading-relaxed text-[#4f3a44]">{f.summaryShort}</p>
+        <p className="mt-3 text-[16px] leading-relaxed text-[#4f3a44]">{f.summaryShort}</p>
+        <p className="mt-3 border-l-2 border-[#7d2a4b]/40 pl-3 text-[15.5px] leading-relaxed font-semibold text-fg">{f.engineering}</p>
         <p className="mt-3 font-mono text-[12.5px] text-[#7d2a4b]">{f.shortStack.join(" · ")}</p>
         <div className="mt-5">
           <ButtonLink href={f.story.href} variant="primary">
@@ -155,12 +157,13 @@ function Sidekick({ project: p }: { project: Project }) {
         <h3 id="sidekick-title" className="mt-3 text-[clamp(1.6rem,2vw,1.9rem)] leading-none font-bold tracking-[-0.05em] text-[#10382c]">
           {s.title}
         </h3>
-        <p className="mt-2 text-base font-semibold text-[#1f5c4a]">{s.tagline}</p>
-        <p className="mt-3 text-[14.5px] leading-[1.65] text-[#36514a]">{p.short}</p>
+        <p className="mt-2 text-[17px] leading-snug font-semibold text-[#10382c]">{s.tagline}</p>
+        <p className="mt-3 text-[15px] leading-[1.6] text-[#36514a]">{p.short}</p>
+        <p className="mt-3 border-l-2 border-[#1f5c4a]/40 pl-3 text-[14.5px] leading-[1.55] text-[#10382c]">{s.decision}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
           <CodeLink href={s.href} title={s.title} className="text-[#1f5c4a]" />
           <p className="text-[13px] text-[#44524d]">
-            {s.integrationsLabel} {s.integrations.join(" and ")} · {s.model}
+            {s.count} · {s.integrationsLabel} {s.integrations.join(" and ")} · {s.model}
           </p>
         </div>
       </div>
@@ -204,7 +207,7 @@ export function About() {
             width={a.portrait.width}
             height={a.portrait.height}
             sizes="(min-width: 1344px) 600px, (min-width: 768px) 45vw, 90vw"
-            className="aspect-[3/2] h-auto w-full rounded-[18px] object-cover object-[45%_20%]"
+            className="aspect-[3/2] h-auto w-full rounded-[18px] object-cover object-[45%_20%] md:aspect-[4/5] lg:aspect-square xl:aspect-[7/6]"
           />
           <div className="strip absolute right-0 bottom-0 w-[36%] max-w-[140px] min-w-[108px]">
             {/* Two of the gallery's photos tucked behind the strip; they fan out on hover or focus. */}
@@ -222,18 +225,20 @@ export function About() {
             </div>
           </div>
         </div>
-        <div>
-          <p className="text-[1.3rem] leading-[1.15] font-bold tracking-[-0.02em]">{a.hello}</p>
-          <p className="mt-2 text-[14.5px] leading-[1.6] text-fg-2">
+        {/* Centred against the photo; the paragraph at body size in full ink, left-aligned. */}
+        <div className="min-w-0 md:self-center">
+          <p className="text-[1.45rem] leading-[1.15] font-bold tracking-[-0.02em]">{a.hello}</p>
+          <p className="mt-3 text-[16px] leading-[1.6] text-fg sm:text-[17px]">
             <span className="sm:hidden">{a.bodyShort}</span>
             <span className="hidden sm:inline">{a.body}</span>
           </p>
-          <p className="mt-2 text-[13px] text-fg-2">{a.languages}</p>
+          <p className="mt-3 text-[15px] text-fg/80">{a.languages}</p>
           {/* Building, then the three things in the paragraph's last line, drawn. */}
-          <div className="mt-4 max-w-[360px]">
+          {/* The icons spread evenly across the column; the route spans its full width. */}
+          <div className="mt-5">
             <Doodles />
           </div>
-          <div className="mt-4 max-w-[440px] border-t border-[#e4dcd2] pt-3">
+          <div className="mt-5 border-t border-[#e4dcd2] pt-3">
             <CityRoute />
             {/* The handwritten note, signed off at the route's bottom right. */}
             <p className="mt-1 -rotate-2 text-right font-hand text-[1.3rem] leading-none font-semibold text-accent-deep">{a.note}</p>

@@ -50,7 +50,7 @@ export function MoreProjects() {
                 {/* Drawn illustrations get a dashed edge, so they never read as a screenshot or a live demo. */}
                 <div
                   aria-hidden="true"
-                  className={`relative hidden h-32 overflow-hidden rounded-[14px] md:block ${t.art === "heatmap" ? "bg-[#faeed6]" : "bg-white p-4"} ${
+                  className={`relative hidden h-32 overflow-hidden rounded-[14px] md:block ${t.art === "heatmap" ? "bg-[#faeed6]" : t.art === "eventStudy" ? "bg-white px-3 pt-3 pb-2" : "bg-white p-4"} ${
                     t.art === "polling" || t.art === "tidy" ? "border-2 border-dashed border-current/15 bg-white/70" : ""
                   }`}
                 >
@@ -58,7 +58,6 @@ export function MoreProjects() {
                   {t.art === "tidy" && <Tidy />}
                   {t.art === "heatmap" && <Heatmap />}
                   {t.art === "eventStudy" && <EventStudy />}
-                  {t.art === "eventStudy" && <span className={`absolute right-3 bottom-2 text-xs ${c.tag}`}>{m.eventStudy.label}</span>}
                 </div>
                 {/* Under the picture: what it is (illustration), or how to read it (the two real ones). */}
                 <div className={`mt-2 hidden text-[12.5px] leading-snug md:block ${c.ink}`}>
@@ -159,29 +158,51 @@ function Polling() {
 
 /**
  * The study's event-study plot, drawn from its real estimates: each year's change against the year
- * before sales, with 95% intervals. The slope starts before the stores open, which is the finding.
+ * before sales, with 95% intervals. Minimal axes: % change (left) and years since stores opened (below,
+ * 0 = stores open). The slope starts before the stores open, which is the finding.
  */
 function EventStudy() {
   const E = work.more.eventStudy;
   // -36% to +34% covers every interval; top is +34.
   const y = (p: number) => `${((34 - p) / 70) * 100}%`;
+  const col = (t: number) => ((E.points.findIndex((p) => p.t === t) + 0.5) / E.points.length) * 100;
   const opensAt = (E.points.findIndex((p) => p.t === 0) / E.points.length) * 100;
+  const fmt = (n: number, unit = "") => (n > 0 ? `+${n}${unit}` : n < 0 ? `\u2212${-n}${unit}` : `0${unit}`);
   return (
-    <div className="relative h-[calc(100%-14px)]">
-      <span className="absolute inset-x-0 border-t border-dashed border-[#c9d3c2]" style={{ top: y(0) }} />
-      <span className="absolute inset-y-0 border-l border-dashed border-[#46603a]" style={{ left: `${opensAt}%` }} />
-      <span className="absolute top-0 ml-1.5 text-[11px] font-semibold text-[#46603a]" style={{ left: `${opensAt}%` }}>
-        {E.opens}
-      </span>
-      <div className="grid h-full grid-cols-9">
-        {E.points.map((p, i) => (
-          <div key={p.t} className="es-pt relative" style={{ "--i": i } as CSSProperties}>
-            <span className="absolute left-1/2 w-px -translate-x-1/2 bg-[#b7c4ae]" style={{ top: y(p.hi), bottom: `calc(100% - ${y(p.lo)})` }} />
-            <span
-              className={`absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#46603a] ${p.t === -1 ? "bg-white" : "bg-[#46603a]"}`}
-              style={{ top: y(p.pct) }}
-            />
-          </div>
+    <div className="grid h-full grid-cols-[32px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_14px] text-[10.5px] leading-none text-[#46603a]">
+      <div className="relative">
+        {E.yTicks.map((t) => (
+          <span key={t} className="absolute right-1.5 -translate-y-1/2 font-mono" style={{ top: y(t) }}>
+            {fmt(t, "%")}
+          </span>
+        ))}
+      </div>
+      <div className="relative border-l border-[#c9d3c2]">
+        {E.yTicks.map((t) => (
+          <span key={t} className={`absolute inset-x-0 border-t ${t === 0 ? "border-dashed border-[#b7c4ae]" : "border-[#eef2ea]"}`} style={{ top: y(t) }} />
+        ))}
+        <span className="absolute inset-y-0 border-l border-dashed border-[#46603a]" style={{ left: `${opensAt}%` }} />
+        <span className="absolute top-0 ml-1.5 text-[11px] font-semibold" style={{ left: `${opensAt}%` }}>
+          {E.opens}
+        </span>
+        <div className="relative grid h-full grid-cols-9">
+          {E.points.map((p, i) => (
+            <div key={p.t} className="es-pt relative" style={{ "--i": i } as CSSProperties}>
+              <span className="absolute left-1/2 w-px -translate-x-1/2 bg-[#b7c4ae]" style={{ top: y(p.hi), bottom: `calc(100% - ${y(p.lo)})` }} />
+              <span
+                className={`absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#46603a] ${p.t === -1 ? "bg-white" : "bg-[#46603a]"}`}
+                style={{ top: y(p.pct) }}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+      <span />
+      <div className="relative">
+        {E.xTicks.map((t) => (
+          <span key={t} className="absolute bottom-0 -translate-x-1/2 font-mono" style={{ left: `${col(t)}%` }}>
+            {fmt(t)}
+          </span>
         ))}
       </div>
     </div>

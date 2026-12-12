@@ -259,8 +259,9 @@ export const projects = {
       title: "Sidekick",
       description:
         "I built it for myself. Every morning it turns my inbox, calendar and deadlines into one paragraph and up to three priorities. Tell it “block two hours tomorrow morning” and it's in my calendar.",
+      // src/lib/claude.ts:212–213 ("priorities: 0 to 3 only. Never force 3.").
       short:
-        "Every morning it turns my inbox, calendar and deadlines into one paragraph and up to three priorities, and plain-language requests like “block two hours tomorrow morning” become calendar events.",
+        "Up to three priorities a day, never padded to three. Plain-language requests like “block two hours tomorrow morning” become calendar events.",
       stack: ["Next.js", "Supabase", "Llama 3.3 (Groq)", "Gmail API", "iCloud CalDAV"],
       label: "Personal project",
       href: "https://github.com/tuleenhr/sidekick",
@@ -307,11 +308,14 @@ export const projects = {
     },
     {
       title: "London air-pollution explorer",
-      // TODO(Tuleen): what you built (one sentence, so this tile matches the others' 25–30 words).
+      // REVIEW(Tuleen): my part, from the team's KCL repo (local copy, Desktop/university/Y1/PPA/Assignment4):
+      // HeatMapVisual.java (all 471 lines mine in git blame: inverse-distance weighting for empty cells,
+      // smoothing, the green-to-red scale and legend) and TimeAnimation.java (203 of 244 lines: play/pause
+      // through the years). tuleenhr/PPAassignment4 on GitHub holds only the course starter code, so no link.
       description:
-        "Air pollution across 30+ London boroughs, shown as heat maps and charts over time.",
+        "I built the heat map for our London air-pollution explorer: it fills gaps between data points by inverse-distance weighting, smooths them into a colour scale, and animates 2018–2023 year by year.",
       stack: ["Java", "JavaFX"],
-      label: "2025",
+      label: "Team project · King's · 2025",
       href: null,
     },
   ] satisfies Project[],
@@ -328,28 +332,26 @@ export const work = {
   number: "01",
   heading: "Featured work",
   stackLabel: "Built with",
-  myPartLabel: "My part",
   kbt: {
     id: "kbt",
     /** Handwritten, by the fit figure's S / M / L control. */
     figureNote: "pick a size",
     title: "KBT",
-    status: "Launched with Hajruss",
+    /** Phase 3: the card leads with this, not a number. */
+    status: "Live with Hajruss since August 2026",
+    /** Said in the heading, before the coloured panel does. */
+    kind: "garment fit engine",
+    /** The bold line above the body: what KBT does, on first read. */
+    headline: "One phone scan, the right size for every garment.",
     role: "Co-founder & CTO",
     dates: "Mar 2026 – now",
     // The button is called “Find my size” everywhere.
-    body: "Brands add a “Find my size” button; shoppers scan once with their phone and get their size, area by area, for each piece. We launched with Hajruss, a Saudi menswear brand.",
-    myPart:
-      "I lead product and engineering. Bodygram's scanner supplies the body measurements; I built what turns them into a size: the fit engine, which compares them with each brand's size chart using per-garment fit rules, plus the platform API, the shopper flow and the AWS deployment. The Shopify app is built and ready to launch.",
+    body: "Brands add a “Find my size” button to their product pages. Shoppers scan once with their phone and see how each size fits, area by area. Hajruss, a Saudi menswear brand, was first.",
     /** body, shortened for phones. */
-    bodyShort: "Brands add a “Find my size” button. Launched with Saudi menswear brand Hajruss.",
-    /** The home card's version of myPart (the full one is on /kbt). */
-    myPartShort: "I lead product and engineering, and built the fit engine, the platform API and the Shopify widget.",
-    /** myPartShort for phones (the role line above already says CTO). */
-    myPartPhone: "I built the fit engine, the platform API and the Shopify widget.",
-    // Tuleen's figure: shoppers who opened the fit tool, not completed scans (KBT's facts doc: opens are
-    // never called scans or "used"). The test count stays in the case study only.
-    stat: { value: "190+ shoppers opened the fit\u00a0tool", label: "since the August launch" },
+    bodyShort: "Brands add a “Find my size” button; shoppers scan once with their phone. Saudi menswear brand Hajruss was first.",
+    /** One concrete engineering line (D-ENGINE-TIERS: refuse, never guess). */
+    engineering: "I built the fit engine. It refuses to guess: with a measurement missing or a size chart it can't trust, it gives no size rather than a wrong one.",
+    // The opens figure lives only in the case study's overview (round 5): no number on the home card.
     stack: ["Next.js", "PostgreSQL", "AWS"],
     story: { label: "Open the case study", href: "/kbt" },
     live: { label: "Try the Hajruss launch", href: liveKbtUrl },
@@ -360,6 +362,7 @@ export const work = {
   fiddlie: {
     id: "fiddlie",
     title: "Fiddlie",
+    kind: "client delivery portal",
     status: "Delivered",
     role: "Sole developer",
     duration: "6 weeks",
@@ -380,7 +383,9 @@ export const work = {
       "In my summer internship I built a client portal for a London product studio. It turns a proposal PDF into a project plan, pulling out the workstreams, milestones and deliverables for the team to review, and it ties every comment to the exact file version, so feedback never lands on the wrong draft.",
     /** The home card's summary (all sizes). */
     summaryShort:
-      "In my summer internship I built a client portal for a London product studio. It turns a proposal PDF into a project plan to review, and ties every comment to the exact file version, so feedback never lands on the wrong draft.",
+      "In my summer internship, as the only developer, I built a client portal for a London product studio. It turns a proposal PDF into a project plan and ties every comment to the exact file version.",
+    /** One concrete engineering line: the isolation decision (0001_init.sql's row-level security). */
+    engineering: "Each client only ever sees their own company's work, enforced by the database, not app code.",
     shortStack: ["Next.js", "Supabase", "TypeScript"],
     /** The one handwritten note on the home card, pointing down at the live timeline. */
     note: "drag, drop, hand over",
@@ -413,7 +418,12 @@ export const work = {
     // REVIEW(Tuleen): 22 tools in TOOLS (src/app/api/chat/route.ts); the code reads 19 Supabase tables plus
     // Gmail, iCloud CalDAV, OpenWeatherMap and prayer times. "Timezone-correct" is left out: on Vercel the
     // server's timezone (UTC) is used for new events (src/lib/caldav.ts).
-    tagline: "22 tools across 19+ data sources.",
+    tagline: "My scattered inbox, calendar and deadlines, turned into one morning plan.",
+    count: "22 tools across 19+ data sources",
+    // REVIEW(Tuleen): route.ts:243 and :256 make update and delete carry the event's CalDAV etag (update also
+    // the original start and end); caldav.ts:169–171 keeps original values and passes the etag to tsdav.
+    // Whether tsdav sends it as If-Match wasn't checked in the repo.
+    decision: "Calendar edits carry the event's version tag, so it can't overwrite an event that changed since it last looked.",
     href: "https://github.com/tuleenhr/sidekick",
     /** Only integrations that are built. */
     integrations: ["Gmail", "iCloud Calendar"],
@@ -455,10 +465,12 @@ export const work = {
      * cohorts): % change vs the year before sales (-1), by years since legal sales began.
      */
     eventStudy: {
-      label: "Real results",
       opens: "stores open",
       /** Axes, from modules/analysis.py. */
-      caption: "Change in opioid death rate vs states without legal sales, by year. Lines: 95% intervals.",
+      caption: "Real results: change in opioid death rate vs states without legal sales, by years since stores opened. Lines: 95% intervals.",
+      /** Axis ticks: % change (y) and years since legal sales began (x). */
+      yTicks: [20, 0, -20],
+      xTicks: [-5, 0, 3],
       // pct with its 95% bootstrap CI; -1 is the reference year, 0 by construction.
       points: [
         { t: -5, pct: 7.4, lo: -9.9, hi: 29.7 },
@@ -477,8 +489,8 @@ export const work = {
       column: "date",
       preview: "Preview",
       rows: [
-        ["3/12/26", "2026-03-12"],
-        ["12 Mar 2026", "2026-03-12"],
+        ["March 12, 2026", "2026-03-12"],
+        ["12 Mar 26", "2026-03-12"],
       ],
     },
     /** Words on the polling illustration (no real session data). */

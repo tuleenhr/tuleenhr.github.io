@@ -6,9 +6,9 @@ import { Reveal } from "../ui";
 
 /**
  * KBT, full width after the hero, on the lilac stage. One demo only: the interactive fit figure
- * (S / M / L). The shopper-flow video and the QR code live on the case study.
- * From 1024px: the copy on the left (summary, my part, the number, stack, links), the figure on the
- * right. Below that, "Open the case study" comes straight after the summary, before the demo.
+ * (S / M / L). From 1024px: the copy on the left (a descriptive heading, the status, one bold line on
+ * what it does, the body, one engineering line, stack, links), the figure on the right. Below that,
+ * "Open the case study" comes straight after the copy, before the demo.
  */
 export function KbtFeature() {
   const k = work.kbt;
@@ -24,12 +24,13 @@ export function KbtFeature() {
           <article
             id={k.id}
             aria-labelledby="kbt-title"
-            className="grid gap-y-4 rounded-[28px] bg-stage px-5 pt-6 pb-6 sm:gap-y-6 sm:rounded-[32px] sm:px-8 sm:pt-7 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr] lg:gap-x-10 lg:gap-y-0 lg:px-10 lg:py-9"
+            className="grid gap-y-4 rounded-[28px] bg-stage px-5 pt-6 pb-6 sm:gap-y-6 sm:rounded-[32px] sm:px-8 sm:pt-7 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-0 lg:px-10 lg:py-9"
           >
             <div className="lg:col-span-6 lg:row-start-1">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <h3 id="kbt-title" className="text-[clamp(2.3rem,3.4vw,2.9rem)] leading-none font-bold tracking-[-0.055em]">
                   {k.title}
+                  <span className="text-[0.55em] tracking-[-0.03em] text-stage-ink"> — {k.kind}</span>
                 </h3>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[13px] font-semibold shadow-[var(--shadow-rest)]">
                   <span aria-hidden="true" className="size-1.5 rounded-full bg-go" />
@@ -39,15 +40,17 @@ export function KbtFeature() {
               <p className="mt-3 text-[15px] font-semibold text-stage-ink">
                 {k.role} · {k.dates}
               </p>
-              <p className="mt-3 text-[15.5px] leading-relaxed text-[#3a3449] lg:mt-4">
+              <p className="mt-4 text-[1.3rem] leading-snug font-bold tracking-[-0.02em] text-fg sm:text-[1.45rem]">{k.headline}</p>
+              <p className="mt-2 text-[16px] leading-relaxed text-[#3a3449]">
                 <span className="sm:hidden">{k.bodyShort}</span>
                 <span className="hidden sm:inline">{k.body}</span>
               </p>
+              <p className="mt-3 border-l-2 border-stage-ink/40 pl-3 text-[15.5px] leading-relaxed font-semibold text-fg">{k.engineering}</p>
               <p className="mt-3 font-mono text-[12.5px] text-stage-ink">{k.stack.join(" · ")}</p>
             </div>
 
             {/* On phones and tablets this comes right after the summary, before the demo. */}
-            <div className="flex flex-wrap gap-3 lg:col-span-6 lg:row-start-3 lg:mt-6 lg:self-start">
+            <div className="flex flex-wrap gap-3 lg:col-span-6 lg:row-start-2 lg:mt-6 lg:self-start">
               <ButtonLink href={k.story.href} variant="primary">
                 {k.story.label} <ArrowRight className="size-4" aria-hidden="true" />
               </ButtonLink>
@@ -58,7 +61,7 @@ export function KbtFeature() {
             </div>
 
             {/* The one demo: the interactive fit figure. */}
-            <div className="flex justify-center lg:col-span-6 lg:col-start-7 lg:row-span-3 lg:row-start-1 lg:items-center">
+            <div className="flex justify-center lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:items-center">
               <div className="w-full max-w-[380px]">
                 <div className="fit-card rotate-[1.5deg] rounded-[22px] bg-white p-3 shadow-[var(--shadow-lift)]">
                   <FitFigure demo />
@@ -67,17 +70,6 @@ export function KbtFeature() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 lg:row-start-2 lg:mt-5">
-              <p className="text-[14.5px] leading-relaxed text-[#3a3449]">
-                <span className="font-semibold text-fg">{work.myPartLabel}: </span>
-                <span className="sm:hidden">{k.myPartPhone}</span>
-                <span className="hidden sm:inline">{k.myPartShort}</span>
-              </p>
-              <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="text-[1.3rem] leading-tight font-bold tracking-[-0.025em]">{k.stat.value}</span>
-                <span className="text-[14px] font-semibold text-stage-ink">{k.stat.label}</span>
-              </p>
-            </div>
           </article>
         </Reveal>
       </div>
