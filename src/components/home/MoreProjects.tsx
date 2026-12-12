@@ -75,14 +75,14 @@ export function MoreProjects() {
                 </div>
                 <h3 className="text-[17px] leading-snug font-bold tracking-[-0.015em] md:mt-3">{p.title}</h3>
                 <p className={`mt-1 text-[14px] leading-relaxed ${c.ink}`}>{p.description}</p>
-                <div className="mt-3 flex flex-col gap-1.5">
+                <div className="flex flex-col gap-1.5 pt-3 md:h-full">
                   <p className={`font-mono text-xs ${c.ink}`}>
                     {p.stack.join(" · ")} · {p.label.replace(/^Team project · /, "")}
                   </p>
                   {p.href ? (
-                    <CodeLink href={p.href} title={p.title} className={c.tag} />
+                    <CodeLink href={p.href} title={p.title} className={`md:mt-auto ${c.tag}`} />
                   ) : (
-                    <p className={`text-[12.5px] ${c.ink} opacity-80`}>{m.noCode}</p>
+                    <p className={`text-[12.5px] md:mt-auto ${c.ink} opacity-80`}>{m.noCode}</p>
                   )}
                 </div>
               </Reveal>
@@ -94,28 +94,23 @@ export function MoreProjects() {
   );
 }
 
-/** One messy date column, and the tidy preview beside it. */
+/** Two messy dates and their tidy preview, each value whole on one line at every width. */
 function Tidy() {
   const T = work.more.tidy;
   return (
-    <div className="flex h-full items-center gap-3 text-[11.5px]">
-      <div className="flex-1 overflow-hidden rounded-[8px] border border-[#5a3e2e]/20 bg-white">
-        <p className="border-b border-[#5a3e2e]/15 bg-[#f8e4d8] px-2 py-1 font-mono font-semibold">{T.column}</p>
-        {T.before.map((v) => (
-          <p key={v} className="truncate border-b border-[#5a3e2e]/10 px-2 py-0.5 font-mono last:border-0">
-            {v}
-          </p>
-        ))}
-      </div>
-      <span aria-hidden="true" className="text-base text-[#7a4e35]">
-        →
-      </span>
-      <div className="flex-1 overflow-hidden rounded-[8px] border border-[#5a3e2e]/20 bg-white">
-        <p className="border-b border-[#5a3e2e]/15 bg-[#f8e4d8] px-2 py-1 font-semibold">{T.preview}</p>
-        {T.before.map((v) => (
-          <p key={v} className="border-b border-[#5a3e2e]/10 px-2 py-0.5 font-mono font-semibold last:border-0">
-            {T.after}
-          </p>
+    <div className="flex h-full items-center justify-center">
+      <div className="grid grid-cols-[auto_auto_auto] items-center gap-x-3 gap-y-1.5 font-mono text-[12px] whitespace-nowrap">
+        <p className="font-semibold text-[#7a4e35]">{T.column}</p>
+        <span />
+        <p className="font-sans font-semibold text-[#7a4e35]">{T.preview}</p>
+        {T.rows.map(([before, after]) => (
+          <div key={before} className="contents">
+            <p className="rounded-[6px] border border-[#5a3e2e]/20 bg-white px-2 py-1">{before}</p>
+            <span aria-hidden="true" className="font-sans text-[#7a4e35]">
+              →
+            </span>
+            <p className="rounded-[6px] border border-[#5a3e2e]/20 bg-[#f8e4d8] px-2 py-1 font-semibold">{after}</p>
+          </div>
         ))}
       </div>
     </div>

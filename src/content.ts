@@ -265,10 +265,11 @@ export const projects = {
       // HttpRatesClient, PriceConverter, Frankfurter rates). Code review: 4 approved PRs, teammate
       // comments, and reviews recorded in design.md (#35, #37, #40). Not merged upstream.
       title: "Tidy Up for OpenRefine",
+      // Round 4: leads with what I built (30 words); "not merged upstream" moved to the label line.
       description:
-        "Tidy Up reformats the dates, prices or temperatures in an OpenRefine column, spotted by Duckling running locally in Docker, with undo. In its Java codebase I built the dialog, from picking a format to previewing before Apply, and currency conversion for prices, through pull requests and code review. Course project, not merged upstream.",
+        "In OpenRefine's Java codebase I built Tidy Up's dialog, from picking a format to the preview, and currency conversion, through reviewed pull requests. It reformats messy dates, prices and temperatures.",
       stack: ["Java", "Duckling", "Docker"],
-      label: "Team project · UCSD · 2026",
+      label: "Team project · UCSD · 2026 · not merged upstream",
       // Public clean copy of the private course repo (final project branch, no chat exports).
       href: "https://github.com/tuleenhr/openrefine-tidy-up",
     },
@@ -279,7 +280,7 @@ export const projects = {
       title: "Did legal cannabis stores cut opioid deaths?",
       // REVIEW(Tuleen): what I did, from the comment above (Analysis 1A).
       description:
-        "I ran the main estimate and the pre-trend check across the 50 states and D.C., 2010–2023, showing the apparent 11.6% drop in opioid deaths began before any store opened.",
+        "A study of cannabis stores and opioid deaths across US states, 2010–2023. I ran the main estimate and the pre-trend check: the apparent 11.6% drop began before any store opened.",
       stack: ["Python", "pandas", "statsmodels"],
       label: "Team project · 2026",
       href: "https://github.com/tuleenhr/cannabis-opioid-study",
@@ -295,6 +296,7 @@ export const projects = {
     },
     {
       title: "London air-pollution explorer",
+      // TODO(Tuleen): what you built (one sentence, so this tile matches the others' 25–30 words).
       description:
         "Air pollution across 30+ London boroughs, shown as heat maps and charts over time.",
       stack: ["Java", "JavaFX"],
@@ -458,12 +460,14 @@ export const work = {
         { t: 3, pct: -19.0, lo: -33.5, hi: 2.3 },
       ],
     },
-    /** Words on the Tidy Up illustration: one messy date column and its preview (made-up values). */
+    /** Words on the Tidy Up illustration: two messy dates and their preview (made-up values). */
     tidy: {
       column: "date",
-      before: ["3/12/26", "12 Mar 2026", "2026-3-12"],
-      after: "2026-03-12",
       preview: "Preview",
+      rows: [
+        ["3/12/26", "2026-03-12"],
+        ["12 Mar 2026", "2026-03-12"],
+      ],
     },
     /** Words on the polling illustration (no real session data). */
     polling: { live: "Live session", code: "join by room code", options: ["A", "B", "C"] },
