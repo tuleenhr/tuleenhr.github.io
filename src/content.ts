@@ -649,7 +649,7 @@ export const fiddlieCase: CaseBase & {
   headings: { decision: string; tested: string; bug: string; how: string; underneath: string };
   decision: { steps: WorkedStep[]; tests: string; bug: string; flow: Flow };
   how: {
-    steps: { id: string; title: string; text: string[]; shot?: Shot; demo?: boolean; caption?: string }[];
+    steps: { id: string; title: string; text: string[]; shot?: Shot; clip?: Clip; demo?: boolean; caption?: string }[];
     underneath: string[];
   };
 } = {
@@ -742,19 +742,16 @@ export const fiddlieCase: CaseBase & {
         text: [
           "A proposal PDF is read in the browser with PDF.js and fixed rules, not AI: its “tasks & milestones” table becomes workstreams, milestones and deliverables, which the team reviews before anything is created. A scanned PDF falls back to pasted text.",
         ],
-        shot: {
-          src: "/fiddlie/fiddlie-import-extracted.jpg",
-          alt: "Fiddlie's import screen: “extracted: 2 workstreams, 7 milestones, 7 deliverables”, with a hardware workstream whose first milestone, Project commences, has the agreed deliverable Signed service agreement",
-          width: 600,
-          height: 297,
-          full: {
-            src: "/fiddlie/fiddlie-step-import.jpg",
-            alt: "Fiddlie's import proposal screen: the pasted proposal text on the left, the extracted workstreams and milestones on the right",
-            width: 1400,
-            height: 787,
-          },
+        // Recorded on a local copy of the handover code with seeded sample accounts and a made-up proposal.
+        clip: {
+          mp4: "/fiddlie/fiddlie-clip.mp4",
+          webm: "/fiddlie/fiddlie-clip.webm",
+          poster: "/fiddlie/fiddlie-clip-poster.jpg",
+          width: 1280,
+          height: 800,
+          label: "Screen recording: a sample proposal PDF becomes a plan, a milestone is dragged to run alongside another, and a pin is added to a file",
         },
-        caption: "A proposal's table, extracted for the team to review. Sample project.",
+        caption: "Screen recording · sample data. A proposal becomes a plan, a milestone moves to run alongside another, a pin goes on a file.",
       },
       {
         id: "how-lanes",
@@ -773,18 +770,18 @@ export const fiddlieCase: CaseBase & {
           "She also needed a clearer record of how deliverables changed during review. I added file version history so the team and client could follow revisions.",
         ],
         shot: {
-          src: "/fiddlie/fiddlie-feedback-v1.jpg",
-          alt: "A milestone's feedback tab in Fiddlie: “waiting for client feedback” on “electronics prototype direction”, with the attached file marked v1",
-          width: 660,
-          height: 370,
+          src: "/fiddlie/fiddlie-pin-focus.jpg",
+          alt: "A sensor board render, version 1, with annotation pin 1 on its main chip and the client's comment beside it: “Move this chip 2 mm left to clear the antenna”, marked requested change",
+          width: 1100,
+          height: 581,
           full: {
-            src: "/fiddlie/fiddlie-step-feedback.jpg",
-            alt: "Fiddlie's feedback tab for the electronics bare-wire prototype milestone, with the attached file marked v1",
-            width: 1400,
-            height: 787,
+            src: "/fiddlie/fiddlie-pin.jpg",
+            alt: "Fiddlie's feedback view for a sensor board render: the image with pin 1 on the chip, and the pinned change request in the feedback list",
+            width: 1600,
+            height: 920,
           },
         },
-        caption: "Feedback tied to version 1 of its file. Sample project.",
+        caption: "A pin on version 1 of a file, with the change request it belongs to. Sample project.",
       },
       {
         id: "how-handover",

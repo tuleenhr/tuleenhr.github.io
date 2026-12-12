@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Bullets, Caption, CaseRow, CaseStudyLayout, H3, PROSE, WorkedExample, caseTones } from "@/components/case/CaseStudy";
+import { ClipPlayer } from "@/components/case/ClipPlayer";
 import { ReorderDemo } from "@/components/case/FiddlieDemos";
 import { FlowDiagram } from "@/components/case/FlowDiagram";
 import { Zoomable } from "@/components/case/Zoomable";
@@ -87,7 +88,12 @@ export default function FiddliePage() {
                 </p>
               ))}
               <div className="mt-5 lg:mt-auto lg:pt-5">
-                {s.shot ? (
+                {s.clip ? (
+                  <figure className="max-w-[600px]">
+                    <ClipPlayer clip={s.clip} />
+                    <Caption>{s.caption}</Caption>
+                  </figure>
+                ) : s.shot ? (
                   <Shot shot={s.shot} caption={s.caption ?? ""} />
                 ) : s.demo ? (
                   <figure className="max-w-[420px]">
