@@ -16,8 +16,8 @@ export function Contact() {
   const photo = contact.photo;
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative mt-12 overflow-hidden bg-[#2a2433] text-[#faf8f5] lg:mt-14">
-      <div className="relative h-52 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[42%] lg:max-w-[620px]">
-        <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover object-[50%_58%]" />
+      <div className="relative h-52 bg-[#3a3245] sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[42%] lg:max-w-[620px]">
+        <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 620px, 100vw" className="bg-[#3a3245] object-cover object-[50%_58%]" />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,#2a2433)] lg:bg-[linear-gradient(90deg,#2a2433_0%,rgb(42_36_51/0.55)_18%,transparent_42%)]"

@@ -50,7 +50,7 @@ export function MoreProjects() {
                 {/* Drawn illustrations get a dashed edge, so they never read as a screenshot or a live demo. */}
                 <div
                   aria-hidden="true"
-                  className={`relative hidden h-32 overflow-hidden rounded-[14px] bg-white md:block ${t.art === "heatmap" ? "" : "p-4"} ${
+                  className={`relative hidden h-32 overflow-hidden rounded-[14px] md:block ${t.art === "heatmap" ? "bg-[#faeed6]" : "bg-white p-4"} ${
                     t.art === "polling" || t.art === "tidy" ? "border-2 border-dashed border-current/15 bg-white/70" : ""
                   }`}
                 >

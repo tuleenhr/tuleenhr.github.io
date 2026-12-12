@@ -309,3 +309,20 @@ section[id],
 @media (prefers-reduced-motion: reduce) {
   .fit-fade { animation: none; }
 }
+
+/* Image fallbacks: while an image loads, or if it fails, it shows a calm block in the site's palette,
+   never its alt text as visible text (the alt stays for screen readers). Containers keep fixed ratios. */
+@layer base {
+  img {
+    position: relative; /* next/image's fill images keep their inline position: absolute */
+    color: transparent;
+    background-color: var(--color-paper);
+  }
+  /* Only a broken image renders ::after: it covers the browser's broken-image icon with the same block. */
+  img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: inherit;
+  }
+}
