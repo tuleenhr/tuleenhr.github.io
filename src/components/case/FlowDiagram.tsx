@@ -5,7 +5,7 @@ import type { CaseTone } from "./CaseStudy";
 /** Down arrow between two boxes. */
 function Down({ className = "" }: { className?: string }) {
   return (
-    <div aria-hidden="true" className={`flex h-6 w-full max-w-[340px] items-center justify-center text-fg/45 ${className}`}>
+    <div aria-hidden="true" className={`flex h-5 w-full max-w-[340px] items-center justify-center text-fg/45 ${className}`}>
       <ArrowDown className="size-4" strokeWidth={2.25} />
     </div>
   );
@@ -52,7 +52,7 @@ export function FlowDiagram({ flow, tone, id }: { flow: Flow; tone: CaseTone; id
                 <li key={s.title}>
                   {si > 0 && <Down />}
                   <div
-                    className={`max-w-[340px] rounded-[14px] px-4 py-2 ${
+                    className={`max-w-[340px] rounded-[14px] px-4 py-1.5 ${
                       g.kind === "mine" ? tone.soft : "border border-dashed border-fg/35 bg-white"
                     }`}
                   >
@@ -62,7 +62,7 @@ export function FlowDiagram({ flow, tone, id }: { flow: Flow; tone: CaseTone; id
                   {g.branch?.after === si && (
                     <div className="mt-1.5 flex max-w-[340px] items-start gap-2">
                       <CornerDownRight aria-hidden="true" className="mt-1 ml-4 size-4 shrink-0 text-fg/45" strokeWidth={2.25} />
-                      <div className="min-w-0 rounded-[14px] border-2 border-dashed border-fg/30 bg-white px-4 py-2">
+                      <div className="min-w-0 rounded-[14px] border-2 border-dashed border-fg/30 bg-white px-4 py-1.5">
                         <p className={`text-[15.5px] leading-snug font-bold ${tone.ink}`}>{g.branch.title}</p>
                         <p className="text-[14px] leading-snug text-fg/75">{g.branch.text}</p>
                       </div>
