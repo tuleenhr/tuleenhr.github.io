@@ -646,10 +646,10 @@ export const caseStudyLabels = {
 
 export const fiddlieCase: CaseBase & {
   hero: { shot: Shot; caption: string };
-  headings: { decision: string; tested: string; bug: string; how: string; underneath: string };
-  decision: { steps: WorkedStep[]; tests: string; bug: string; flow: Flow };
+  headings: { decision: string; rule: string; tested: string; bug: string; how: string; underneath: string };
+  decision: { lead: string; steps: WorkedStep[]; tests: string; bug: string; flow: Flow };
   how: {
-    steps: { id: string; title: string; text: string[]; shot?: Shot; clip?: Clip; demo?: boolean; caption?: string }[];
+    steps: { id: string; title: string; text: string; shot?: Shot; clip?: Clip; demo?: boolean; caption?: string }[];
     underneath: string[];
   };
 } = {
@@ -657,7 +657,7 @@ export const fiddlieCase: CaseBase & {
   eyebrow: "Case study · Fiddlie",
   heading: "Fiddlie's client portal, built alone in six weeks.",
   summary:
-    "For Fiddlie, a London product and innovation studio: one app where the studio runs its projects, and each client follows progress, gives feedback and sees only their own company's work.",
+    "One app where a London product studio runs its projects, and each client follows progress and gives feedback.",
   // Ownership is in the title, so the meta line doesn't repeat it.
   meta: ["Software engineering intern", "Summer 2026"],
   title: "Fiddlie client portal · Tuleen Rowaihy",
@@ -693,10 +693,11 @@ export const fiddlieCase: CaseBase & {
       height: 380,
       full: images.fiddlieProgress,
     },
-    caption: "The client view of a project: its stages, with the Design review milestone open. Sample project.",
+    caption: "What a client sees. Sample project.",
   },
   headings: {
     decision: "Clients can't see each other's work, enforced by the database",
+    rule: "How the rule works, and what I rejected",
     tested: "How it's tested",
     bug: "The bug the tests caught",
     how: "From a proposal PDF to a live plan, no AI",
@@ -705,6 +706,7 @@ export const fiddlieCase: CaseBase & {
   // REVIEW(Tuleen): the access rule (the projects policy in the first migration), the pgTAP and Vitest
   // counts, and the 204 story.
   decision: {
+    lead: "A client can only read projects that belong to their company. Postgres checks this on every query, so even a page with a bug can't show another company's work.",
     steps: [
       { label: "Input", text: "A signed-in client asks for a project, from a page, a URL or the database API directly." },
       { label: "Rule", text: "Postgres row-level security: a client reads a project only if it belongs to their company; the studio team reads all." },
@@ -739,9 +741,7 @@ export const fiddlieCase: CaseBase & {
         id: "how-import",
         title: "From proposal to plan",
         // REVIEW(Tuleen): PDF.js text extraction and the table rules in the proposal importer; no AI.
-        text: [
-          "A proposal PDF is read in the browser with PDF.js and fixed rules, not AI: its “tasks & milestones” table becomes workstreams, milestones and deliverables, which the team reviews before anything is created. A scanned PDF falls back to pasted text.",
-        ],
+        text: "A proposal's milestone table becomes a draft plan, using fixed rules rather than AI. The team reviews it before anything is created.",
         // Recorded on a local copy of the handover code with seeded sample accounts and a made-up proposal.
         clip: {
           mp4: "/fiddlie/fiddlie-clip.mp4",
@@ -751,29 +751,24 @@ export const fiddlieCase: CaseBase & {
           height: 800,
           label: "Screen recording: a sample proposal PDF becomes a plan, a milestone is dragged to run alongside another, and a pin is added to a file",
         },
-        caption: "Screen recording · sample data. A proposal becomes a plan, a milestone moves to run alongside another, a pin goes on a file.",
+        caption: "Screen recording · sample data",
       },
       {
         id: "how-lanes",
         title: "Lanes",
-        text: [
-          "The founder pointed out that project milestones often happen at the same time, so a single linear timeline didn't reflect how her team worked. I built workstream lanes that support parallel milestones, then added drag-to-reorder with autosave and undo so the schedule was easy to change.",
-        ],
+        text: "The founder pointed out that milestones often happen at the same time. I built parallel lanes, with drag-to-reorder, autosave and undo.",
         demo: true,
-        caption: "The lanes' drag-to-reorder, rebuilt with sample milestones.",
+        caption: "Rebuilt here with sample milestones.",
       },
       {
         id: "how-feedback",
         title: "Pins and versions",
-        text: [
-          "She said clients needed to point to a specific part of an image or PDF when giving feedback. I added annotation pins so comments could be tied to the exact place being discussed.",
-          "She also needed a clearer record of how deliverables changed during review. I added file version history so the team and client could follow revisions.",
-        ],
+        text: "Clients needed to point at the exact part they meant. I added pins on images and PDFs, and a version history for files.",
         shot: {
           src: "/fiddlie/fiddlie-pin-focus.jpg",
-          alt: "A sensor board render, version 1, with annotation pin 1 on its main chip and the client's comment beside it: “Move this chip 2 mm left to clear the antenna”, marked requested change",
-          width: 1100,
-          height: 581,
+          alt: "A sensor board render, version 1, with annotation pin 1 on its main chip",
+          width: 886,
+          height: 560,
           full: {
             src: "/fiddlie/fiddlie-pin.jpg",
             alt: "Fiddlie's feedback view for a sensor board render: the image with pin 1 on the chip, and the pinned change request in the feedback list",
@@ -781,19 +776,17 @@ export const fiddlieCase: CaseBase & {
             height: 920,
           },
         },
-        caption: "A pin on version 1 of a file, with the change request it belongs to. Sample project.",
+        caption: "Pin 1 on version 1 of a file. Sample project.",
       },
       {
         id: "how-handover",
         title: "Handover",
-        text: [
-          "She wanted the portal to support the end of a project, not just its progress. I built a handover flow that brings the final deliverables together for the client.",
-        ],
+        text: "The founder wanted the portal to cover the end of a project too. One flow brings the final deliverables together for the client.",
         shot: {
           src: "/fiddlie/fiddlie-handover-focus.jpg",
-          alt: "Fiddlie's handover checklist: “handover complete”, with All primary deliverables delivered (Assembly guide, Enclosure CAD) and Marketing assets prepared",
-          width: 610,
-          height: 345,
+          alt: "Fiddlie's handover tab: “handover complete”, and the checklist with All primary deliverables delivered (Assembly guide, Enclosure CAD)",
+          width: 720,
+          height: 355,
           full: {
             src: "/fiddlie/fiddlie-step-handover.jpg",
             alt: "Fiddlie's deliverables tab for the Design review milestone: handover complete, all handed over, with the handover checklist",
@@ -801,11 +794,12 @@ export const fiddlieCase: CaseBase & {
             height: 787,
           },
         },
-        caption: "The handover checklist on a milestone. Sample project.",
+        caption: "The handover checklist. Sample project.",
       },
     ],
     // REVIEW(Tuleen): revision-checked moves, direct-to-storage uploads, invites and roles, activity triggers.
     underneath: [
+      "PDFs are read in the browser with PDF.js; a scanned PDF falls back to pasted text.",
       "Timeline moves are revision-checked in the database, so two people dragging at once can't collide.",
       "Files upload straight from the browser to storage, past serverless size limits.",
       "Accounts are invite-only, with team roles.",
@@ -820,11 +814,16 @@ export const fiddlieCase: CaseBase & {
 export const kbtCase: CaseBase & {
   live: { label: string; href: string };
   hero: { shots: Img[]; caption: string };
-  headings: { how: string; rebuilt: string; hard: string; tested: string; going: string };
+  headings: { howMore: string; rebuilt: string; rebuiltMore: string; hard: string; hardMore: string; tested: string; going: string; goingMore: string };
+  /** Folded under the size-chart section. */
   how: { points: string[]; flow: Flow };
-  rebuilt: { points: string[]; flow: Flow };
-  worked: { title: string; steps: WorkedStep[]; tests: string; limits: string };
-  going: { items: { status: "built" | "planned"; title: string; text: string }[] };
+  rebuilt: { lead: string; points: string[]; flow: Flow };
+  worked: { title: string; lead: string; flow: Flow; steps: WorkedStep[]; tests: string };
+  going: {
+    lead: string;
+    /** `more` is the longer description, behind the section's detail line. */
+    items: { status: "built" | "planned"; title: string; text: string; more?: string }[];
+  };
   widget: { caption: string; shots: Img[] };
 } = {
   backHref: "/#kbt",
@@ -845,11 +844,11 @@ export const kbtCase: CaseBase & {
   facts: [
     {
       title: "Problem",
-      text: "A body scan gives measurements, not a size. Every brand charts its sizes differently, and a jacket fits differently from a swim short.",
+      text: "A body scan gives measurements, not a size, and every brand charts its sizes differently.",
     },
     {
       title: "My role",
-      text: "Bodygram's scanner supplies the body measurements. I own the platform's codebase end to end: the fit rules and engine, the recommendation API, the shopper flow, the Shopify widget and the deployment.",
+      text: "I own the codebase end to end: fit engine, API, shopper flow, Shopify widget and deployment. Bodygram supplies the scan.",
     },
     {
       title: "Outcome",
@@ -859,14 +858,17 @@ export const kbtCase: CaseBase & {
   ],
   hero: {
     shots: [images.kbtProduct, images.kbtSizeResult],
-    caption: "Where it starts, “Find my size” on a Hajruss product page, and the result after one scan.",
+    caption: "“Find my size” on a Hajruss product, and the result.",
   },
   headings: {
-    how: "Every brand's chart, converted to one exact form",
+    howMore: "From scan to size, step by step",
     rebuilt: "Rebuilt the engine around 28 garment types",
+    rebuiltMore: "What changed, and where the rules come from",
     hard: "Size charts read exactly, not approximately",
+    hardMore: "The rule, and what I rejected",
     tested: "5,000+ tests, 9–14 ms at p95",
     going: "Shopify app in review; fit accuracy next",
+    goingMore: "More on KBT AI and KBT Scan",
   },
   // REVIEW(Tuleen): exact inch-to-cm conversion, mixed-unit charts refused, closest vs fit, the token cut.
   how: {
@@ -906,9 +908,10 @@ export const kbtCase: CaseBase & {
   // 5 categories and 28 subtypes, the three area roles, lengths in cm, the 24-measurement registry, and
   // the research method.
   rebuilt: {
+    lead: "The engine I inherited used one fixed ±0.5\u00a0cm tolerance for every measurement, whatever the garment. I rebuilt it so each garment type has its own rules.",
     points: [
-      "The engine I inherited compared every measurement with one fixed ±0.5 cm tolerance, whatever the garment, when real garment ease is many times wider.",
-      "I paused feature work and rebuilt it around **garment types**: 5 categories and 28 subtypes, abayas and thobes included. The areas that matter for a garment decide the size, others only rank it, and lengths show a cm difference instead of a fit word.",
+      "Real garment ease is many times wider than ±0.5\u00a0cm, so I paused feature work for the rebuild.",
+      "The areas that matter for a garment decide the size, others only rank it, and lengths show a cm difference instead of a fit word.",
       "A measurement registry ties each body measurement to its landmark, so mid-thigh is never compared with thigh.",
       "The rules come from two independent research reports on how garments are categorised and constructed, Gulf garments included, compared against each other, with each claim checked against published standards and peer-reviewed sources. They stay marked provisional until real fit results confirm them.",
     ],
@@ -936,6 +939,26 @@ export const kbtCase: CaseBase & {
   // REVIEW(Tuleen): the half-chest rule and its test, the test counts and the local k6 result.
   worked: {
     title: "Half a chest isn't a chest.",
+    lead: "Some charts list “½ chest”: the garment measured flat. Doubling it works for a woven shirt, but gives a wrong size on a stretch or wrap top. So the engine doubles only when the brand has said how the garment is made.",
+    flow: {
+      label: "The same chart row, two answers",
+      groups: [
+        {
+          label: "The chart says",
+          kind: "theirs",
+          steps: [{ big: "50\u00a0cm", title: "½ chest", text: "The garment measured flat" }],
+        },
+        {
+          label: "The engine answers",
+          kind: "mine",
+          facets: true,
+          steps: [
+            { big: "100\u00a0cm", title: "Woven, non-stretch", text: "Doubled, then compared with the scan" },
+            { big: "No size", title: "Stretch, wrap or unknown", text: "Until the brand says how it's made" },
+          ],
+        },
+      ],
+    },
     steps: [
       { label: "Input", text: "A brand's chart row reads “½ chest”: the garment measured flat, e.g. 50 cm." },
       { label: "Rule", text: "Double it only if the row is a flat width and the brand has declared the garment woven, non-stretch and how it was measured." },
@@ -944,46 +967,48 @@ export const kbtCase: CaseBase & {
     ],
     tests:
       "A table-driven test tries each unsafe case (high stretch, a wrap front, an elastic waist) and expects the chart to be refused. It's one of 5,000+ automated tests; the last full run passed 5,336 with none failing. A local k6 load test at about 5 new shoppers a second answered in 9–14 ms at p95.",
-    limits:
-      "The tests prove the engine follows its rules. Whether the rules give the right size isn't validated yet: there's no fit ground truth today, and collecting it comes next.",
   },
   // REVIEW(Tuleen), the whole section: the Shopify app in review, "How did it fit?" off until a brand turns
   // it on, and the three planned items (none exists as a product; nothing here claims a model or scanner).
   going: {
+    // The limit stays in plain view, never only in a folded part.
+    lead: "The tests prove the engine follows its rules. They don't yet prove the size is right: that needs real fit results, and collecting them comes next.",
     items: [
       {
         status: "built",
         title: "Shopify app",
-        text: "works end to end on our demo store and is in Shopify's app review; next comes the first Shopify brand.",
+        text: "works on our demo store, now in Shopify's app review",
       },
       {
         status: "built",
         title: "“How did it fit?”",
-        text: "a question after purchase, off until a brand switches it on.",
+        text: "asked after purchase, off until a brand turns it on",
       },
       {
         status: "planned",
         title: "KBT AI",
         // TODO(Tuleen): confirm.
-        text: "a model that learns from real fit results, tested in shadow mode, where shoppers never see it, before it ranks anything live. The rules stay in charge: it may only choose among sizes they allow.",
+        text: "learns from real fit results, within the rules",
+        more: "A model that learns from real fit results, tested in shadow mode, where shoppers never see it, before it ranks anything live. The rules stay in charge: it may only choose among sizes they allow.",
       },
       {
         status: "planned",
         title: "KBT Scan",
         // TODO(Tuleen): confirm.
-        text: "our own body scanner, estimating body shape from phone photos by fitting a 3D body model, so we rely less on a third-party scanner. Licences for body models are a known constraint.",
+        text: "our own body scanner",
+        more: "Our own body scanner, estimating body shape from phone photos by fitting a 3D body model, so we rely less on a third-party scanner. Licences for body models are a known constraint.",
       },
       {
         status: "planned",
         title: "AI try-on",
-        text: "showing how a garment looks on the shopper's own body.",
+        text: "the garment on the shopper's own body",
       },
     ],
   },
   // The Shopify app on KBT's own demo store (a fictional label, nothing for sale); the result is the
   // widget's built-in example, labelled "not a real shopper" on screen.
   widget: {
-    caption: "The Shopify app on our demo store, a fictional label with nothing for sale. The result is the app's built-in example, not a real shopper.",
+    caption: "Our demo store, a fictional label. The result is a built-in example, not a real shopper.",
     shots: [
       {
         src: "/kbt/widget-store.webp",

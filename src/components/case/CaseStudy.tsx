@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { caseStudyLabels as L, type CaseBase, type WorkedStep } from "@/content";
 import { Footer } from "../Footer";
@@ -19,6 +19,8 @@ export const caseTones = {
 
 /** Body text: 17px, the page's darkest ink, line height 1.6. */
 export const PROSE = "text-[17px] leading-[1.6] text-fg";
+/** The one or two sentences under a section's claim: a little larger, never wider than about 65 characters. */
+const LEAD = "mt-4 max-w-[600px] text-[18px] leading-[1.6] text-fg sm:text-[19px]";
 const H2 = "text-[1.6rem] leading-tight font-bold tracking-[-0.03em] text-balance sm:text-[1.8rem]";
 export const H3 = "text-[1.2rem] leading-snug font-bold tracking-[-0.02em] sm:text-[1.3rem]";
 
@@ -47,9 +49,9 @@ export function CaseRow({
   level = 2,
   children,
   visual,
+  more,
   wide = false,
-  after,
-  className = "mt-11",
+  className = "mt-16 lg:mt-20",
 }: {
   id?: string;
   title?: string;
@@ -57,15 +59,15 @@ export function CaseRow({
   level?: 2 | 3;
   children: ReactNode;
   visual?: ReactNode;
+  /** Folded detail (<More>), after the visual on phones and under the text from 1024px. */
+  more?: ReactNode;
   wide?: boolean;
-  /** Full width, under the text and its visual (still part of this section). */
-  after?: ReactNode;
   className?: string;
 }) {
   return (
     <section
       aria-labelledby={title ? id : undefined}
-      className={`${wide ? "" : "lg:grid lg:grid-cols-[minmax(0,600px)_minmax(0,1fr)] lg:gap-x-16 xl:gap-x-24"} ${className}`}
+      className={`${wide ? "" : "lg:grid lg:grid-cols-[minmax(0,600px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 xl:gap-x-24"} ${className}`}
     >
       <div className="min-w-0">
         {title && (
@@ -75,9 +77,30 @@ export function CaseRow({
         )}
         {children}
       </div>
-      {visual && <div className={`mt-8 min-w-0 ${wide ? "lg:mt-7" : "lg:sticky lg:top-24 lg:mt-0 lg:self-start"}`}>{visual}</div>}
-      {after && <div className="col-span-full">{after}</div>}
+      {visual && <div className={`mt-8 min-w-0 ${wide ? "lg:mt-7" : "lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start"}`}>{visual}</div>}
+      {more && <div className="mt-6 lg:col-start-1">{more}</div>}
     </section>
+  );
+}
+
+/** What a section says, in one or two sentences. */
+export function Lead({ children }: { children: ReactNode }) {
+  return <p className={LEAD}>{children}</p>;
+}
+
+/**
+ * The engineering detail, folded: the page reads without it, and anyone who wants the depth opens it. A
+ * native <details>, so it works without JavaScript and the browser's find-in-page can open it.
+ */
+export function More({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="group max-w-[600px] border-b border-hair first:border-t">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2.5 text-[16px] font-semibold text-[var(--tone)] hover:underline [&::-webkit-details-marker]:hidden">
+        {title}
+        <Plus aria-hidden="true" className="size-5 shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none" />
+      </summary>
+      <div className="pb-6 [&>*:first-child]:mt-1">{children}</div>
+    </details>
   );
 }
 
@@ -101,9 +124,9 @@ export function WorkedExample({ steps, tone }: { steps: WorkedStep[]; tone: Case
 }
 
 /** A short list, one idea per line, with markers in the project colour. */
-export function Bullets({ items, cols = false, className = "mt-4" }: { items: ReactNode[]; cols?: boolean; className?: string }) {
+export function Bullets({ items, className = "mt-4" }: { items: ReactNode[]; className?: string }) {
   return (
-    <ul className={`${cols ? "lg:columns-2 lg:gap-x-12 [&>li]:mb-2.5 [&>li]:break-inside-avoid" : "space-y-2.5"} ${className}`}>
+    <ul className={`space-y-2.5 ${className}`}>
       {items.map((t, i) => (
         <li key={i} className={`relative pl-5 ${PROSE}`}>
           <span aria-hidden="true" className="absolute top-[0.62em] left-0 size-2 rounded-full bg-[var(--tone)]" />
@@ -123,8 +146,8 @@ export function Rich({ text }: { text: string }) {
 /**
  * /kbt and /fiddlie. A full-width band in the project colour holds the hero (eyebrow, headline, intro,
  * facts row, link) with the lead visual beside it, then the "At a glance" facts. Below, on the plain page:
- * the overview (three columns from 1024px), the rows each page composes, "Built with", the next case study
- * and the footer. The content is up to 1280px wide, so nothing sits in an empty margin at 1440px.
+ * problem, role and outcome (three columns from 1024px), the rows each page composes (a claim, one or two
+ * sentences, one visual, then folded detail), "Built with", the next case study and the footer. The content is up to 1280px wide, so nothing sits in an empty margin at 1440px.
  */
 export function CaseStudyLayout({
   study,
@@ -178,7 +201,7 @@ export function CaseStudyLayout({
               {/* At a glance: four facts, 2×2 on phones. */}
               <dl aria-label={L.glance} className={`mt-6 grid grid-cols-2 gap-x-6 gap-y-5 border-t-2 pt-5 lg:grid-cols-4 ${tone.line}`}>
                 {study.glance.map((g) => (
-                  <div key={g.label} className="flex flex-col-reverse">
+                  <div key={g.label} className="flex flex-col-reverse justify-end">
                     <dt className={`mt-1 text-[14px] leading-snug font-semibold ${tone.ink}`}>{g.label}</dt>
                     <dd className="text-[clamp(1.5rem,2.6vw,2.1rem)] leading-none font-bold tracking-[-0.035em] text-fg">{g.value}</dd>
                   </div>
@@ -188,11 +211,12 @@ export function CaseStudyLayout({
           </div>
 
           <div className="mx-auto w-full max-w-[1280px] px-5 pb-6 sm:px-8">
-            <section aria-labelledby="overview-title" className="mt-10">
-              <SectionHeading id="overview-title" level={2}>
+            {/* Problem, my role, outcome: each labelled, so the section's own heading is for screen readers. */}
+            <section aria-labelledby="overview-title" className="mt-12 lg:mt-14">
+              <h2 id="overview-title" className="sr-only">
                 {L.overview}
-              </SectionHeading>
-              <div className="mt-3 grid gap-x-12 gap-y-4 lg:grid-cols-3">
+              </h2>
+              <div className="grid gap-x-12 gap-y-6 lg:grid-cols-3">
                 {study.facts.map((f) => (
                   <p key={f.title} className={PROSE}>
                     <strong className="block font-bold">{f.title}</strong>
@@ -204,7 +228,7 @@ export function CaseStudyLayout({
 
             {children}
 
-            <section aria-labelledby="stack-title" className="mt-12 max-w-[900px]">
+            <section aria-labelledby="stack-title" className="mt-16 max-w-[900px] lg:mt-20">
               <SectionHeading id="stack-title" level={2}>
                 {L.builtWith}
               </SectionHeading>

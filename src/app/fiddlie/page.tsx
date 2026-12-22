@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Bullets, Caption, CaseRow, CaseStudyLayout, H3, PROSE, WorkedExample, caseTones } from "@/components/case/CaseStudy";
+import { Bullets, Caption, CaseRow, CaseStudyLayout, H3, Lead, More, PROSE, WorkedExample, caseTones } from "@/components/case/CaseStudy";
 import { ClipPlayer } from "@/components/case/ClipPlayer";
 import { ReorderDemo } from "@/components/case/FiddlieDemos";
 import { FlowDiagram } from "@/components/case/FlowDiagram";
@@ -54,40 +54,37 @@ export default function FiddliePage() {
         id="hard-title"
         title={H.decision}
         visual={<FlowDiagram id="access-flow" flow={d.flow} tone={tone} />}
-        after={
-          <div className="mt-7 grid gap-x-16 gap-y-6 lg:grid-cols-2 xl:gap-x-24">
-            <div>
-              <h3 className={H3}>{H.tested}</h3>
-              <p className={`mt-2 ${PROSE}`}>{d.tests}</p>
-            </div>
-            <div>
-              <h3 className={H3}>{H.bug}</h3>
-              <p className={`mt-2 ${PROSE}`}>{d.bug}</p>
-            </div>
-          </div>
+        more={
+          <>
+            <More title={H.rule}>
+              <WorkedExample steps={d.steps} tone={tone} />
+            </More>
+            <More title={H.tested}>
+              <p className={PROSE}>{d.tests}</p>
+            </More>
+            <More title={H.bug}>
+              <p className={PROSE}>{d.bug}</p>
+            </More>
+          </>
         }
       >
-        <WorkedExample steps={d.steps} tone={tone} />
+        <Lead>{d.lead}</Lead>
       </CaseRow>
 
-      <section aria-labelledby="how-title" className="mt-11">
+      <section aria-labelledby="how-title" className="mt-16 lg:mt-20">
         <span aria-hidden="true" className="mb-3 block h-1 w-8 rounded-full bg-[var(--tone)]" />
         <h2 id="how-title" className="text-[1.6rem] leading-tight font-bold tracking-[-0.03em] text-balance sm:text-[1.8rem]">
           {H.how}
         </h2>
         {/* Four steps, two by two from 1024px: each step's text, then its screen. */}
-        <div className="mt-6 grid gap-x-16 gap-y-10 lg:grid-cols-2 xl:gap-x-24">
+        <div className="mt-7 grid gap-x-16 gap-y-12 lg:grid-cols-2 lg:gap-y-16 xl:gap-x-24">
           {study.how.steps.map((s) => (
             <section key={s.id} aria-labelledby={s.id} className="flex min-w-0 flex-col">
               <h3 id={s.id} className={H3}>
                 {s.title}
               </h3>
-              {s.text.map((t) => (
-                <p key={t.slice(0, 24)} className={`mt-2 ${PROSE}`}>
-                  {t}
-                </p>
-              ))}
-              <div className="mt-5 lg:mt-auto lg:pt-5">
+              <p className={`mt-2 ${PROSE}`}>{s.text}</p>
+              <div className="mt-5">
                 {s.clip ? (
                   <figure className="max-w-[600px]">
                     <ClipPlayer clip={s.clip} />
@@ -106,8 +103,9 @@ export default function FiddliePage() {
           ))}
         </div>
         <div className="mt-10">
-          <h3 className={H3}>{H.underneath}</h3>
-          <Bullets cols items={study.how.underneath} className="mt-3" />
+          <More title={H.underneath}>
+            <Bullets items={study.how.underneath} />
+          </More>
         </div>
       </section>
     </CaseStudyLayout>

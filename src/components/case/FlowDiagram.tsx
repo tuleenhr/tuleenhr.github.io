@@ -24,7 +24,7 @@ export function FlowDiagram({ flow, tone, id, size = "md" }: { flow: Flow; tone:
   const titleId = `${id}-label`;
   const lg = size === "lg";
   const box = (kind: "theirs" | "mine") =>
-    `rounded-[16px] ${lg ? "px-5 py-4" : "px-4 py-2"} ${
+    `rounded-[16px] ${lg ? "px-4 py-3 sm:px-5 sm:py-4" : "px-4 py-2.5"} ${
       kind === "mine" ? `border-2 ${tone.line} ${tone.soft}` : "border-2 border-dashed border-fg/45 bg-white"
     }`;
   const title = lg ? "text-[18px] sm:text-[19px]" : "text-[16px]";
@@ -32,7 +32,7 @@ export function FlowDiagram({ flow, tone, id, size = "md" }: { flow: Flow; tone:
 
   return (
     <figure aria-labelledby={titleId} className="min-w-0">
-      <figcaption id={titleId} className={`mb-3 font-bold text-fg ${lg ? "text-[17px]" : "text-[15px]"}`}>
+      <figcaption id={titleId} className={lg ? "sr-only" : "mb-3 text-[15px] font-bold text-fg"}>
         {flow.label}
       </figcaption>
       <ol className="list-none md:flex md:items-stretch">
@@ -47,7 +47,7 @@ export function FlowDiagram({ flow, tone, id, size = "md" }: { flow: Flow; tone:
             {gi > 0 && !g.boundary && (
               <ArrowRight
                 aria-hidden="true"
-                className={`absolute hidden md:block ${lg ? "top-[58px] -left-10 size-6" : "top-[52px] -left-9 size-5"} ${ARROW}`}
+                className={`absolute hidden md:block ${lg ? "top-[62px] -left-10 size-6" : "top-[52px] -left-9 size-5"} ${ARROW}`}
                 strokeWidth={2.75}
               />
             )}
@@ -60,18 +60,20 @@ export function FlowDiagram({ flow, tone, id, size = "md" }: { flow: Flow; tone:
               </>
             )}
             <p className={`mb-2 text-[14px] font-bold ${g.kind === "mine" ? tone.ink : "text-fg/75"}`}>{g.label}</p>
-            <ol className={`list-none ${g.facets ? "grid gap-3 sm:grid-cols-3" : ""}`}>
+            <ol className={`list-none ${g.facets ? `grid gap-2.5 sm:gap-3 ${g.steps.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}` : ""}`}>
               {g.steps.map((s, si) => (
                 <li key={s.title} className="min-w-0">
                   {si > 0 && !g.facets && <Down />}
-                  <div className={`${g.facets ? "h-full" : "max-w-[360px]"} ${box(g.kind)}`}>
+                  <div className={`${g.facets ? "h-full" : "max-w-[360px]"} ${s.big ? "grid grid-cols-[104px_minmax(0,1fr)] items-center gap-x-3 sm:block" : ""} ${box(g.kind)}`}>
                     {s.big && (
-                      <p className={`mb-1 font-bold tracking-[-0.03em] ${lg ? "text-[2.1rem] leading-none" : "text-[1.5rem] leading-none"} ${g.kind === "mine" ? tone.ink : "text-fg"}`}>
+                      <p className={`font-bold tracking-[-0.03em] whitespace-nowrap sm:mb-1 ${lg ? "text-[1.6rem] leading-none sm:text-[2.1rem]" : "text-[1.5rem] leading-none"} ${g.kind === "mine" ? tone.ink : "text-fg"}`}>
                         {s.big}
                       </p>
                     )}
-                    <p className={`${title} leading-snug font-bold text-fg`}>{s.title}</p>
-                    <p className={`${text} leading-snug text-fg`}>{s.text}</p>
+                    <div>
+                      <p className={`${title} leading-snug font-bold text-fg`}>{s.title}</p>
+                      <p className={`${text} leading-snug text-fg`}>{s.text}</p>
+                    </div>
                   </div>
                   {g.branch?.after === si && (
                     <div className="mt-2 flex max-w-[360px] items-start gap-2">

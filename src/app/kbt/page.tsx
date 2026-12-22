@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink } from "@/components/ButtonLink";
-import { Bullets, Caption, CaseRow, CaseStudyLayout, H3, PROSE, Rich, WorkedExample, caseTones } from "@/components/case/CaseStudy";
+import { Bullets, Caption, CaseRow, CaseStudyLayout, H3, Lead, More, PROSE, Rich, WorkedExample, caseTones } from "@/components/case/CaseStudy";
 import { FlowDiagram } from "@/components/case/FlowDiagram";
 import { Zoomable } from "@/components/case/Zoomable";
 import { PhoneFrame } from "@/components/PhoneFrame";
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 const tone = caseTones.kbt;
+const H = study.headings;
 
 /** A phone screenshot that opens full screen. Loaded eagerly, so it's never blank in a sticky column. */
 function Phone({ shot, sizes, small = false, high = false }: { shot: Img; sizes: string; small?: boolean; high?: boolean }) {
@@ -56,40 +57,47 @@ export default function KbtPage() {
         </figure>
       }
     >
-      <CaseRow id="how-title" title={study.headings.how} visual={<FlowDiagram id="how-flow" flow={study.how.flow} tone={tone} />}>
-        <Bullets items={study.how.points.map((t) => <Rich key={t} text={t} />)} />
-      </CaseRow>
-
       <CaseRow
         id="rebuilt-title"
-        title={study.headings.rebuilt}
+        title={H.rebuilt}
         wide
         visual={<FlowDiagram id="rebuilt-flow" flow={study.rebuilt.flow} tone={tone} size="lg" />}
+        more={
+          <More title={H.rebuiltMore}>
+            <Bullets items={study.rebuilt.points.map((t) => <Rich key={t} text={t} />)} />
+          </More>
+        }
       >
-        <Bullets cols items={study.rebuilt.points.map((t) => <Rich key={t} text={t} />)} />
+        <Lead>{study.rebuilt.lead}</Lead>
       </CaseRow>
 
       <CaseRow
         id="hard-title"
-        title={study.headings.hard}
-        visual={
-          // How it's tested, beside the worked example (after it on phones).
-          <aside aria-labelledby="tested-title" className="rounded-[20px] bg-white p-6 ring-1 ring-hair sm:p-7">
-            <h3 id="tested-title" className={H3}>
-              {study.headings.tested}
-            </h3>
-            <p className={`mt-3 ${PROSE}`}>{study.worked.tests}</p>
-            <p className={`mt-3 ${PROSE}`}>{study.worked.limits}</p>
-          </aside>
+        title={H.hard}
+        wide
+        visual={<FlowDiagram id="hard-flow" flow={study.worked.flow} tone={tone} size="lg" />}
+        more={
+          <>
+            <More title={H.hardMore}>
+              <WorkedExample steps={study.worked.steps} tone={tone} />
+            </More>
+            <More title={H.howMore}>
+              <FlowDiagram id="how-flow" flow={study.how.flow} tone={tone} />
+              <Bullets items={study.how.points.map((t) => <Rich key={t} text={t} />)} className="mt-6" />
+            </More>
+            <More title={H.tested}>
+              <p className={PROSE}>{study.worked.tests}</p>
+            </More>
+          </>
         }
       >
         <h3 className={`mt-3 ${H3}`}>{study.worked.title}</h3>
-        <WorkedExample steps={study.worked.steps} tone={tone} />
+        <Lead>{study.worked.lead}</Lead>
       </CaseRow>
 
       <CaseRow
         id="going-title"
-        title={study.headings.going}
+        title={H.going}
         visual={
           // The Shopify app on the demo store: three screens in one row, then the caption.
           <figure className="max-w-[480px]">
@@ -103,21 +111,39 @@ export default function KbtPage() {
             <Caption>{study.widget.caption}</Caption>
           </figure>
         }
+        more={
+          <More title={H.goingMore}>
+            {study.going.items
+              .filter((g) => g.more)
+              .map((g) => (
+                <p key={g.title} className={`mt-3 ${PROSE}`}>
+                  <strong className="font-bold">{g.title}.</strong> {g.more}
+                </p>
+              ))}
+          </More>
+        }
       >
-        <ul className="mt-4 space-y-2">
-          {study.going.items.map((g) => (
-            <li key={g.title} className={PROSE}>
-              <span
-                className={`mr-2 inline-block rounded-full px-2.5 py-0.5 align-[2px] text-[13px] font-semibold ${
-                  g.status === "built" ? `${tone.soft} ${tone.ink}` : "border border-dashed border-fg/50 text-fg"
-                }`}
-              >
-                {g.status === "built" ? L.built : L.planned}
-              </span>
-              <strong className="font-bold">{g.title}:</strong> {g.text}
-            </li>
-          ))}
-        </ul>
+        <Lead>{study.going.lead}</Lead>
+        {(["built", "planned"] as const).map((status) => (
+          <div key={status} className="mt-6">
+            <h3
+              className={`inline-block rounded-full px-3 py-1 text-[14px] font-semibold ${
+                status === "built" ? `${tone.soft} ${tone.ink}` : "border border-dashed border-fg/50 text-fg"
+              }`}
+            >
+              {status === "built" ? L.built : L.planned}
+            </h3>
+            <ul className="mt-2.5 space-y-1.5">
+              {study.going.items
+                .filter((g) => g.status === status)
+                .map((g) => (
+                  <li key={g.title} className={PROSE}>
+                    <strong className="font-bold">{g.title}:</strong> {g.text}
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
       </CaseRow>
     </CaseStudyLayout>
   );
