@@ -177,7 +177,7 @@ function Sidekick({ project: p }: { project: Project }) {
 
 function SectionTitle({ id, number, children }: { id: string; number: string; children: string }) {
   return (
-    <h2 id={id} className="flex items-baseline gap-3 text-[1.85rem] leading-none font-bold tracking-[-0.035em] whitespace-nowrap sm:text-[2rem]">
+    <h2 id={id} className="flex items-baseline justify-center gap-3 text-[1.85rem] leading-none font-bold tracking-[-0.035em] whitespace-nowrap sm:text-[2rem]">
       <span className="font-mono text-[13px] font-normal tracking-normal text-fg-2">{number}</span>
       {children}
     </h2>
@@ -224,22 +224,22 @@ export function About() {
             </div>
           </div>
         </div>
-        {/* Centred against the photo; the paragraph at body size in full ink, left-aligned. */}
-        <div className="min-w-0 md:self-center">
+        {/* Everything in this column shares one centre line, and the column is centred against the photo. */}
+        <div className="min-w-0 text-center md:self-center">
           <p className="text-[1.45rem] leading-[1.15] font-bold tracking-[-0.02em]">{a.hello}</p>
-          <p className="mt-2 text-[16px] leading-[1.55] text-fg sm:text-[17px]">
+          <p className="mx-auto mt-2 max-w-[560px] text-[16px] leading-[1.55] text-balance text-fg sm:text-[17px]">
             {a.body}
           </p>
           <p className="mt-2 text-[15px] text-fg/80">{a.languages}</p>
           {/* Building, then the three things in the paragraph's last line, drawn. */}
           {/* The icons spread evenly across the column; the route spans its full width. */}
-          <div className="mt-3 hidden max-w-[420px] sm:block">
+          <div className="mx-auto mt-4 hidden max-w-[420px] sm:block">
             <Doodles />
           </div>
-          <div className="mt-3 border-t border-[#e4dcd2] pt-1 md:max-w-[460px]">
+          <div className="mx-auto mt-3 max-w-[460px] border-t border-[#e4dcd2] pt-1">
             <CityRoute />
-            {/* The handwritten note, signed off at the route's bottom right. */}
-            <p className="mt-1 -rotate-2 text-right font-hand text-[1.3rem] leading-none font-semibold text-accent-deep">{a.note}</p>
+            {/* The handwritten note, signed off under the route. */}
+            <p className="mt-1 -rotate-2 font-hand text-[1.3rem] leading-none font-semibold text-accent-deep">{a.note}</p>
           </div>
         </div>
       </div>
