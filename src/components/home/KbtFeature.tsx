@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { kbtCase, work } from "@/content";
 import { ButtonLink } from "../ButtonLink";
-import { PhoneClip } from "../case/ClipPlayer";
+import { DeviceClip } from "../case/ClipPlayer";
 import { Reveal } from "../ui";
 
 /**
@@ -64,7 +64,7 @@ export function KbtFeature() {
 
             {/* The one demo: how each size fits, area by area. */}
             <div className="flex justify-center lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:items-center">
-              <PhoneClip
+              <DeviceClip
                 clip={compare.clip}
                 name={compare.title}
                 className="w-full max-w-[236px]"

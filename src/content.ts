@@ -771,11 +771,27 @@ const loop = (name: string, label: string): Clip => ({
   label,
 });
 
+/** One of the Made-to-Measure loops, cropped to the laptop's screen. */
+const mtmLoop = (name: string, label: string, height = 782, width = 1200): Clip => ({
+  mp4: `/kbt/mtm-${name}.mp4`,
+  poster: `/kbt/mtm-${name}.webp`,
+  width,
+  height,
+  label,
+});
+
 export const kbtCase: CaseBase & {
   live: { label: string; href: string } | null;
   hero: { clip: Clip; clipName: string; shot: Img; caption: string };
   tool: { lead: string; loops: { clip: Clip; title: string; text: string }[] };
-  headings: { tool: string; howMore: string; rebuilt: string; rebuiltMore: string; hard: string; hardMore: string; tested: string; going: string; goingMore: string };
+  mtm: {
+    lead: string;
+    client: { shot: Img; title: string; text: string };
+    tailor: { clip: Clip; title: string; text: string };
+    /** Folded under the section. */
+    more: { clip: Clip; title: string; text: string }[];
+  };
+  headings: { tool: string; mtm: string; mtmMore: string; howMore: string; rebuilt: string; rebuiltMore: string; hard: string; hardMore: string; tested: string; going: string; goingMore: string };
   /** Folded under the size-chart section. */
   how: { points: string[]; flow: Flow };
   rebuilt: { lead: string; points: string[]; flow: Flow };
@@ -849,8 +865,51 @@ export const kbtCase: CaseBase & {
       },
     ],
   },
+  // REVIEW(Tuleen): what the tailor's and the client's pages do. The tailor, the clients and the numbers are made up.
+  mtm: {
+    lead: "Made-to-Measure is KBT for tailors. The tailor sends a link, the client scans with their phone, and the measurements arrive on the tailor's screen. Shown with a sample tailor and sample clients.",
+    client: {
+      shot: {
+        src: "/kbt/mtm-client.webp",
+        alt: "The client's phone: a waist girth of 84.8 cm, with a red tape round a figure's waist and the other measurements listed beside it",
+        width: 760,
+        height: 1606,
+      },
+      title: "The client",
+      text: "sees each measurement, and where it's taken.",
+    },
+    tailor: {
+      clip: mtmLoop(
+        "tailor",
+        "The tailor opens a client's measurements. The tape moves to each place on a figure, then the tailor types their own hip girth, 100.5 cm, beside the scan's 99.8 cm, and the page marks the tailor's as in use",
+        886,
+        1360,
+      ),
+      title: "The tailor",
+      text: "can add their own number. Both are kept, and the page shows which one is in use.",
+    },
+    more: [
+      {
+        clip: mtmLoop("note", "The tailor opens a client and writes a note, “Horn buttons, not plastic”, and it's saved"),
+        title: "Notes",
+        text: "stay with the client, next to the measurements.",
+      },
+      {
+        clip: mtmLoop("scans", "The tailor opens a client's scan from June, the page says there's a newer one, and one click goes back to it"),
+        title: "Earlier scans",
+        text: "stay open to compare, and the page says when there's a newer one.",
+      },
+      {
+        clip: mtmLoop("sheet", "The printed sheet: a client's measurements, numbered on drawings of the front and back, with notes switched on and off"),
+        title: "The workroom sheet",
+        text: "prints every number with where it's taken, with or without the notes.",
+      },
+    ],
+  },
   headings: {
     tool: "See how it fits, not just which size",
+    mtm: "The same scan, for made-to-measure",
+    mtmMore: "Notes, earlier scans and the workroom sheet",
     howMore: "From scan to size, step by step",
     rebuilt: "Rebuilt the engine around 28 garment types",
     rebuiltMore: "What changed, and where the rules come from",

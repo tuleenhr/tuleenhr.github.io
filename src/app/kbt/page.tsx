@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Bullets, Caption, CaseRow, CaseStudyLayout, H3, Lead, More, PROSE, Rich, WorkedExample, caseTones } from "@/components/case/CaseStudy";
-import { PhoneClip } from "@/components/case/ClipPlayer";
+import { DeviceClip } from "@/components/case/ClipPlayer";
 import { FlowDiagram } from "@/components/case/FlowDiagram";
 import { Zoomable } from "@/components/case/Zoomable";
 import { QrCode } from "@/components/QrCode";
@@ -55,7 +55,7 @@ export default function KbtPage() {
       }
       heroVisual={
         <div className="grid max-w-[400px] grid-cols-2 items-start gap-4 sm:gap-5">
-          <PhoneClip
+          <DeviceClip
             clip={study.hero.clip}
             name={study.hero.clipName}
             caption={<p className="text-[13.5px] leading-snug text-stage-ink sm:text-[14.5px]">{study.hero.caption}</p>}
@@ -73,7 +73,7 @@ export default function KbtPage() {
           <ul className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible sm:px-0 sm:pb-0 lg:gap-16">
             {study.tool.loops.map((l) => (
               <li key={l.title} className="w-[66%] shrink-0 snap-center sm:w-full">
-                <PhoneClip
+                <DeviceClip
                   clip={l.clip}
                   name={l.title}
                   className="mx-auto max-w-[270px]"
@@ -90,6 +90,57 @@ export default function KbtPage() {
         }
       >
         <Lead>{study.tool.lead}</Lead>
+      </CaseRow>
+
+      <CaseRow
+        id="mtm-title"
+        title={H.mtm}
+        wide
+        visual={
+          // From 640px the phone and the laptop stand side by side at the same height (1 : 3.24 for these two shapes).
+          <div className="grid items-start gap-8 sm:grid-cols-[1fr_3.24fr] sm:gap-6 lg:gap-12">
+            <figure className="mx-auto w-[62%] sm:w-full">
+              <Shot shot={study.mtm.client.shot} sizes="(min-width: 1024px) 290px, (min-width: 640px) 22vw, 60vw" />
+              <figcaption className="mt-3 text-[15.5px] leading-snug text-fg">
+                <strong className="block font-bold">{study.mtm.client.title}</strong>
+                {study.mtm.client.text}
+              </figcaption>
+            </figure>
+            <DeviceClip
+              device="laptop"
+              clip={study.mtm.tailor.clip}
+              name={study.mtm.tailor.title}
+              caption={
+                <p className="text-[15.5px] leading-snug text-fg">
+                  <strong className="block font-bold">{study.mtm.tailor.title}</strong>
+                  {study.mtm.tailor.text}
+                </p>
+              }
+            />
+          </div>
+        }
+        more={
+          <More title={H.mtmMore}>
+            <div className="space-y-8">
+              {study.mtm.more.map((m) => (
+                <DeviceClip
+                  key={m.title}
+                  device="laptop"
+                  clip={m.clip}
+                  name={m.title}
+                  caption={
+                    <p className="text-[15.5px] leading-snug text-fg">
+                      <strong className="block font-bold">{m.title}</strong>
+                      {m.text}
+                    </p>
+                  }
+                />
+              ))}
+            </div>
+          </More>
+        }
+      >
+        <Lead>{study.mtm.lead}</Lead>
       </CaseRow>
 
       <CaseRow

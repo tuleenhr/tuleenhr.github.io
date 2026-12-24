@@ -99,26 +99,32 @@ export function ClipPlayer({ clip, className = "" }: { clip: Clip; className?: s
   );
 }
 
-/** A phone loop in a drawn phone. The button sits under it, beside the caption, so it never covers the screen. */
-export function PhoneClip({
+/** The drawn frames: the bezel's padding, then the outer and the screen's corners (as shares of width / height). */
+const devices = {
+  phone: { bezel: "p-[2.2%]", outer: "12.5% / 5.9%", screen: "11.6% / 5.4%" },
+  laptop: { bezel: "p-[1.2%]", outer: "1.8% / 2.7%", screen: "0.7% / 1.05%" },
+};
+
+/** A loop in a drawn phone or laptop. The button sits under it, beside the caption, so it never covers the screen. */
+export function DeviceClip({
+  device = "phone",
   clip,
   name,
   caption,
   className = "",
 }: {
+  device?: keyof typeof devices;
   clip: Clip;
   name: string;
   caption?: ReactNode;
   className?: string;
 }) {
   const loop = useLoop();
+  const { bezel, outer, screen } = devices[device];
   return (
     <figure className={className}>
-      <div
-        className="bg-[#1a1815] p-[2.2%] shadow-[0_30px_60px_-30px_rgb(43_30_80/0.5)]"
-        style={{ borderRadius: "12.5% / 5.9%" }}
-      >
-        <Video clip={clip} loop={loop} className="block h-auto w-full" style={{ borderRadius: "11.6% / 5.4%" }} />
+      <div className={`bg-[#1a1815] shadow-[0_30px_60px_-30px_rgb(43_30_80/0.5)] ${bezel}`} style={{ borderRadius: outer }}>
+        <Video clip={clip} loop={loop} className="block h-auto w-full" style={{ borderRadius: screen }} />
       </div>
       <figcaption className="mt-3 flex items-center gap-3">
         <Toggle loop={loop} name={name} className="relative size-11" />
