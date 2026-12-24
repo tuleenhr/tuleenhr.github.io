@@ -120,24 +120,49 @@ export default function KbtPage() {
           </div>
         }
         more={
-          <More title={H.mtmMore}>
-            <div className="space-y-8">
-              {study.mtm.more.map((m) => (
-                <DeviceClip
-                  key={m.title}
-                  device="laptop"
-                  clip={m.clip}
-                  name={m.title}
-                  caption={
-                    <p className="text-[15.5px] leading-snug text-fg">
-                      <strong className="block font-bold">{m.title}</strong>
-                      {m.text}
-                    </p>
-                  }
-                />
-              ))}
-            </div>
-          </More>
+          <>
+            <More title={H.mtmDemo}>
+              {/* Plays only when asked, and downloads only then. The captions are part of the picture. */}
+              <video
+                controls
+                muted
+                playsInline
+                preload="none"
+                poster={study.mtm.demo.poster}
+                width={study.mtm.demo.width}
+                height={study.mtm.demo.height}
+                aria-label={study.mtm.demo.label}
+                className="block h-auto w-full rounded-[14px] ring-1 ring-hair"
+              >
+                <source src={study.mtm.demo.mp4} type="video/mp4" />
+              </video>
+            </More>
+            <More title={H.mtmMore}>
+              <div className="space-y-8">
+                <figure className="w-[62%] max-w-[270px]">
+                  <Shot shot={study.mtm.measurements.shot} sizes="270px" />
+                  <figcaption className="mt-3 text-[15.5px] leading-snug text-fg">
+                    <strong className="block font-bold">{study.mtm.measurements.title}</strong>
+                    {study.mtm.measurements.text}
+                  </figcaption>
+                </figure>
+                {study.mtm.more.map((m) => (
+                  <DeviceClip
+                    key={m.title}
+                    device="laptop"
+                    clip={m.clip}
+                    name={m.title}
+                    caption={
+                      <p className="text-[15.5px] leading-snug text-fg">
+                        <strong className="block font-bold">{m.title}</strong>
+                        {m.text}
+                      </p>
+                    }
+                  />
+                ))}
+              </div>
+            </More>
+          </>
         }
       >
         <Lead>{study.mtm.lead}</Lead>

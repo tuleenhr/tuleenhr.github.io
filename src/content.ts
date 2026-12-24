@@ -788,10 +788,12 @@ export const kbtCase: CaseBase & {
     lead: string;
     client: { shot: Img; title: string; text: string };
     tailor: { clip: Clip; title: string; text: string };
-    /** Folded under the section. */
+    /** Folded under the section: the whole demo, then the other screens. */
+    demo: Clip;
+    measurements: { shot: Img; title: string; text: string };
     more: { clip: Clip; title: string; text: string }[];
   };
-  headings: { tool: string; mtm: string; mtmMore: string; howMore: string; rebuilt: string; rebuiltMore: string; hard: string; hardMore: string; tested: string; going: string; goingMore: string };
+  headings: { tool: string; mtm: string; mtmDemo: string; mtmMore: string; howMore: string; rebuilt: string; rebuiltMore: string; hard: string; hardMore: string; tested: string; going: string; goingMore: string };
   /** Folded under the size-chart section. */
   how: { points: string[]; flow: Flow };
   rebuilt: { lead: string; points: string[]; flow: Flow };
@@ -870,13 +872,13 @@ export const kbtCase: CaseBase & {
     lead: "Made-to-Measure is KBT for tailors. The tailor sends a link, the client scans with their phone, and the measurements arrive on the tailor's screen. Shown with a sample tailor and sample clients.",
     client: {
       shot: {
-        src: "/kbt/mtm-client.webp",
-        alt: "The client's phone: a waist girth of 84.8 cm, with a red tape round a figure's waist and the other measurements listed beside it",
+        src: "/kbt/mtm-scan.webp",
+        alt: "The client's phone after the scan: “Stand easy. The scan is done. This usually takes under 30 seconds.”, with a red measuring tape winding round a figure",
         width: 760,
         height: 1606,
       },
       title: "The client",
-      text: "sees each measurement, and where it's taken.",
+      text: "scans once from the front, and once from the side.",
     },
     tailor: {
       clip: mtmLoop(
@@ -887,6 +889,22 @@ export const kbtCase: CaseBase & {
       ),
       title: "The tailor",
       text: "can add their own number. Both are kept, and the page shows which one is in use.",
+    },
+    demo: mtmLoop(
+      "demo",
+      "The full Made-to-Measure demo, silent, with captions on screen: the tailor sends a link, the client agrees, gives a few details and scans from the front and side, then the tailor opens the measurements, adds their own number and prints the sheet",
+      900,
+      1600,
+    ),
+    measurements: {
+      shot: {
+        src: "/kbt/mtm-client.webp",
+        alt: "The client's phone: a waist girth of 84.8 cm, with a red tape round a figure's waist and the other measurements listed beside it",
+        width: 760,
+        height: 1606,
+      },
+      title: "The client's measurements",
+      text: "show each number, and where it's taken.",
     },
     more: [
       {
@@ -909,7 +927,8 @@ export const kbtCase: CaseBase & {
   headings: {
     tool: "See how it fits, not just which size",
     mtm: "The same scan, for made-to-measure",
-    mtmMore: "Notes, earlier scans and the workroom sheet",
+    mtmDemo: "Watch the full demo (57 seconds)",
+    mtmMore: "The client's measurements, notes and the workroom sheet",
     howMore: "From scan to size, step by step",
     rebuilt: "Rebuilt the engine around 28 garment types",
     rebuiltMore: "What changed, and where the rules come from",
