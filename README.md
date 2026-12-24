@@ -4,7 +4,7 @@ My portfolio: a one-page site plus two case studies, [KBT](https://tuleenhr.gith
 [Fiddlie](https://tuleenhr.github.io/fiddlie/). Live at **https://tuleenhr.github.io**.
 
 Built with Next.js (App Router, static export), React, TypeScript and Tailwind CSS, and deployed to
-GitHub Pages. No backend: every page is static HTML, and the small interactive pieces (the fit figure,
+GitHub Pages. No backend: every page is static HTML, and the small interactive pieces (the size-tool loops,
 the drag-to-reorder demo, the sample morning brief, the screenshot viewer) run in the browser on
 sample data.
 

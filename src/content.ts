@@ -34,7 +34,7 @@ export const site = {
   /** Public repo for this site. Leave empty and the footer shows no source link. */
   sourceUrl: "",
   copyright: "© 2026 Tuleen Rowaihy",
-  ogAlt: "Tuleen Rowaihy, software engineer and co-founder, beside KBT's 3D fit figure on a lilac panel.",
+  ogAlt: "Tuleen Rowaihy, software engineer and co-founder, beside KBT's “How it fits” screen on a lilac panel.",
 };
 
 export const notFound = {
@@ -59,25 +59,6 @@ export const nav = {
 };
 
 export const images = {
-  // The real size result screen, shown whole beside the diagram on /kbt.
-  kbtSizeResult: {
-    src: "/kbt/kbt-size-result.jpg",
-    alt: "KBT size result for the Long Sleeve Black Shirt (2026): “Size M”, “Want it roomier? Size L also fits.”, fit by body area (chest Good, bicep More fitted), and a “Get size M on Hajruss” button.",
-    width: 600,
-    height: 1298,
-  },
-  kbtFitByArea: {
-    src: "/kbt/kbt-fit-by-area.jpg",
-    alt: "KBT “Fit by body area” card: chest Good, bicep More fitted.",
-    width: 564,
-    height: 196,
-  },
-  kbtProduct: {
-    src: "/kbt/kbt-product.jpg",
-    alt: "Where the flow starts: a Hajruss product page for the Long Sleeve Black Shirt (2026), sizes S to XXL, with KBT's “Find my size” button.",
-    width: 600,
-    height: 1334,
-  },
   fiddlieProgress: {
     src: "/fiddlie/fiddlie-progress.jpg",
     alt: "Fiddlie client view: a project's stage timeline with the Design review milestone open, showing the latest update, feedback, linked files and deliverables",
@@ -99,7 +80,8 @@ export const images = {
   },
 } satisfies Record<string, Img>;
 
-export const liveKbtUrl = "https://fit.kbtcloset.com/hajruss";
+/** A public place to try KBT. The buttons and the QR code show only while this is set. */
+const kbtLive = null as { label: string; href: string } | null;
 
 /**
  * Home hero. What I built comes first (KBT and Fiddlie, each with a few words on who they are), then
@@ -129,35 +111,6 @@ export const intro = {
   resume: "Résumé",
 };
 
-/**
- * Hero fit figure: S / M / L toggle with per-area fit (demo values, not a real scan).
- * Positions are in the figure image's own pixels (591 × 560).
- */
-export const fitFigure = {
-  image: {
-    src: "/kbt/kbt-figure-clean.jpg",
-    alt: "KBT's 3D reference figure",
-    width: 591,
-    height: 560,
-  },
-  groupLabel: "Garment size",
-  sizes: ["S", "M", "L"] as const,
-  defaultSize: "M" as const,
-  caption: "Demo values · try it live for your real size",
-  areas: [
-    { id: "shoulders", label: "Shoulders", side: "left", card: [12, 139], dot: [250, 164] },
-    { id: "chest", label: "Chest", side: "right", card: [452, 154], dot: [290, 179] },
-    { id: "waist", label: "Waist", side: "left", card: [12, 242], dot: [290, 267] },
-    { id: "thigh", label: "Thigh", side: "right", card: [452, 310], dot: [283, 336] },
-  ] as const,
-  /** Fit per area for each size. */
-  fits: {
-    S: { shoulders: "fitted", chest: "fitted", waist: "good", thigh: "fitted" },
-    M: { shoulders: "fitted", chest: "good", waist: "relaxed", thigh: "good" },
-    L: { shoulders: "good", chest: "relaxed", waist: "relaxed", thigh: "relaxed" },
-  } as const,
-  fitLabels: { good: "Good fit", fitted: "Fitted", relaxed: "Relaxed" },
-};
 
 /** Respawn card: log habits for XP and watch the level bar fill (state is in memory only). */
 export const respawnDemo = {
@@ -321,11 +274,12 @@ export const work = {
   stackLabel: "Built with",
   kbt: {
     id: "kbt",
-    /** Handwritten, by the fit figure's S / M / L control. */
-    figureNote: "pick a size",
+    /** Handwritten, under the phone. */
+    figureNote: "every size, compared",
+    figureCaption: "Shown on Fernhill, a sample store.",
     title: "KBT",
     /** The card leads with this, not a number. */
-    status: "Live with Hajruss since August 2026",
+    status: "Launched with Hajruss, August 2026",
     /** Said in the heading, before the coloured panel does. */
     kind: "garment fit engine",
     /** The bold line above the body: what KBT does, on first read. */
@@ -333,9 +287,9 @@ export const work = {
     role: "Co-founder & CTO",
     dates: "Mar 2026 – now",
     // The button is called “Find my size” everywhere.
-    body: "Brands add a “Find my size” button to their product pages. Shoppers scan once with their phone and see how each size fits, area by area. Hajruss, a Saudi menswear brand, was first.",
+    body: "Brands add a “Find my size” button to their product pages. Shoppers scan once with their phone and see how each size fits, area by area. It launched with Hajruss, a Saudi menswear brand, and it's ready for the next Shopify brand.",
     /** body, shortened for phones. */
-    bodyShort: "Brands add a “Find my size” button; shoppers scan once with their phone. Saudi menswear brand Hajruss was first.",
+    bodyShort: "Brands add a “Find my size” button; shoppers scan once with their phone. Launched with Hajruss, and ready for the next Shopify brand.",
     /** One concrete engineering line. */
     // REVIEW(Tuleen): pick this or "I built the fit engine and platform behind it: per-garment rules for 28
     // subtypes, 5,000+ tests, 9–14 ms at p95."
@@ -343,10 +297,7 @@ export const work = {
     // The opens figure lives only in the case study's overview: no number on the home card.
     stack: ["Next.js", "PostgreSQL", "AWS"],
     story: { label: "Open the case study", href: "/kbt" },
-    live: { label: "Try the Hajruss launch", href: liveKbtUrl },
-    detail: images.kbtFitByArea,
-    /** Behind the video on the home page: the brand's product page, where the shopper flow starts. */
-    entry: images.kbtProduct,
+    live: kbtLive,
   },
   fiddlie: {
     id: "fiddlie",
@@ -582,8 +533,8 @@ export type WorkedStep = { label: string; text: string };
 /** A screenshot shown inline (often a focused crop), with the full screen for the viewer. */
 export type Shot = Img & { full?: Img };
 
-/** A short silent screen recording: MP4 and WebM, with a poster for reduced motion. */
-export type Clip = { mp4: string; webm: string; poster: string; width: number; height: number; label: string };
+/** A short silent loop: MP4 (and WebM where there is one), with a poster for reduced motion. */
+export type Clip = { mp4: string; webm?: string; poster: string; width: number; height: number; label: string };
 
 /** What both case studies share: the hero, the facts row, the overview, "Built with" and the next link. */
 export type CaseBase = {
@@ -631,7 +582,7 @@ export const caseStudyLabels = {
   back: "← All work",
   overview: "Overview",
   glance: "At a glance",
-  built: "Built, not live",
+  built: "Built",
   planned: "Planned",
   builtWith: "Built with",
   next: "Next case study",
@@ -639,8 +590,8 @@ export const caseStudyLabels = {
   enlarge: "Enlarge",
   tapToEnlarge: "Tap to enlarge",
   close: "Close",
-  play: "Play the recording",
-  pause: "Pause the recording",
+  play: "Play",
+  pause: "Pause",
   recording: "Screen recording · sample data",
 };
 
@@ -811,10 +762,20 @@ export const fiddlieCase: CaseBase & {
   next: { label: "KBT", href: "/kbt" },
 };
 
+/** One of the size tool's loops, cropped to the phone's screen. */
+const loop = (name: string, label: string): Clip => ({
+  mp4: `/kbt/loop-${name}.mp4`,
+  poster: `/kbt/loop-${name}.webp`,
+  width: 540,
+  height: 1164,
+  label,
+});
+
 export const kbtCase: CaseBase & {
-  live: { label: string; href: string };
-  hero: { shots: Img[]; caption: string };
-  headings: { howMore: string; rebuilt: string; rebuiltMore: string; hard: string; hardMore: string; tested: string; going: string; goingMore: string };
+  live: { label: string; href: string } | null;
+  hero: { clip: Clip; clipName: string; shot: Img; caption: string };
+  tool: { lead: string; loops: { clip: Clip; title: string; text: string }[] };
+  headings: { tool: string; howMore: string; rebuilt: string; rebuiltMore: string; hard: string; hardMore: string; tested: string; going: string; goingMore: string };
   /** Folded under the size-chart section. */
   how: { points: string[]; flow: Flow };
   rebuilt: { lead: string; points: string[]; flow: Flow };
@@ -824,19 +785,19 @@ export const kbtCase: CaseBase & {
     /** `more` is the longer description, behind the section's detail line. */
     items: { status: "built" | "planned"; title: string; text: string; more?: string }[];
   };
-  widget: { caption: string; shots: Img[] };
+  widget: { caption: string; shot: Img };
 } = {
   backHref: "/#kbt",
   eyebrow: "Case study · KBT",
   heading: "A fit engine that turns one phone scan into a size for every garment.",
   summary:
-    "KBT gives fashion brands a “Find my size” button: shoppers scan once with their phone and get their size for every piece. Live with Hajruss, a Saudi menswear brand, since August 2026.",
+    "KBT gives fashion brands a “Find my size” button: shoppers scan once with their phone and get their size for every piece. It launched with Hajruss, a Saudi menswear brand, in August 2026.",
   meta: ["Co-founder & CTO", "Mar 2026 – now"],
   title: "KBT fit engine · Tuleen Rowaihy",
   metaDescription:
-    "The fit engine I built at KBT turns one phone scan into a size for every garment, from each brand's own size chart. Live with Hajruss since August 2026.",
+    "The fit engine I built at KBT turns one phone scan into a size for every garment, from each brand's own size chart. Launched with Hajruss in August 2026.",
   glance: [
-    { value: "Live", label: "since Aug 2026" },
+    { value: "Aug 2026", label: "launched with Hajruss" },
     { value: "28", label: "garment subtypes" },
     { value: "5,000+", label: "automated tests" },
     { value: "9–14 ms", label: "p95 in a local load test" },
@@ -853,21 +814,50 @@ export const kbtCase: CaseBase & {
     {
       title: "Outcome",
       // The one place this figure appears: opens of the fit tool, never "scans", "users" or "used".
-      text: "190+ shoppers opened the fit tool since the August launch with Hajruss.",
+      text: "190+ shoppers opened the fit tool in the launch with Hajruss. KBT is ready for the next Shopify brand.",
     },
   ],
+  // Shown on Fernhill, a made-up store, with an example body.
   hero: {
-    shots: [images.kbtProduct, images.kbtSizeResult],
-    caption: "“Find my size” on a Hajruss product, and the result.",
+    clip: loop("find", "A shopper taps “Find my size” on a shirt, a tape measures an example body, and size M is added to the cart"),
+    clipName: "Find my size, start to finish",
+    shot: {
+      src: "/kbt/your-size.webp",
+      alt: "The result on a white shirt: “Your size is M. It may feel a little snug at the upper arm”, with Add size M to cart and How it fits",
+      width: 760,
+      height: 1606,
+    },
+    caption: "Shown on Fernhill, a sample store.",
+  },
+  tool: {
+    lead: "Shoppers see how each area fits before they buy, and compare every size. Shown on a sample store, with an example body.",
+    loops: [
+      {
+        clip: loop("scan", "A red measuring tape winds round a 3D figure, then closes round its chest"),
+        title: "Measure",
+        text: "A body scan becomes measurements.",
+      },
+      {
+        clip: loop("fits", "The How it fits screen: each area is tapped in turn, and the tape moves to it. Chest, neck and shoulders are just right, the upper arm is snug, the sleeves are the right length"),
+        title: "Explain",
+        text: "The fit of each area, and which ones decide the size.",
+      },
+      {
+        clip: loop("compare", "The Compare sizes screen moves from M to S, XS, L and XL, and each area slides between too tight and too big"),
+        title: "Compare",
+        text: "Every size, from too tight to too big.",
+      },
+    ],
   },
   headings: {
+    tool: "See how it fits, not just which size",
     howMore: "From scan to size, step by step",
     rebuilt: "Rebuilt the engine around 28 garment types",
     rebuiltMore: "What changed, and where the rules come from",
     hard: "Size charts read exactly, not approximately",
     hardMore: "The rule, and what I rejected",
     tested: "5,000+ tests, 9–14 ms at p95",
-    going: "Shopify app in review; fit accuracy next",
+    going: "Ready for the next brand",
     goingMore: "More on KBT AI and KBT Scan",
   },
   // REVIEW(Tuleen): exact inch-to-cm conversion, mixed-unit charts refused, closest vs fit, the token cut.
@@ -968,21 +958,31 @@ export const kbtCase: CaseBase & {
     tests:
       "A table-driven test tries each unsafe case (high stretch, a wrap front, an elastic waist) and expects the chart to be refused. It's one of 5,000+ automated tests; the last full run passed 5,336 with none failing. A local k6 load test at about 5 new shoppers a second answered in 9–14 ms at p95.",
   },
-  // REVIEW(Tuleen), the whole section: the Shopify app in review, "How did it fit?" off until a brand turns
-  // it on, and the three planned items (none exists as a product; nothing here claims a model or scanner).
+  // REVIEW(Tuleen), the whole section: what's built (the Shopify app, the Zid connection, "How did it fit?")
+  // and what's planned (Salla, KBT AI, KBT Scan, AI try-on; none of these exists as a product yet).
   going: {
-    // The limit stays in plain view, never only in a folded part.
-    lead: "The tests prove the engine follows its rules. They don't yet prove the size is right: that needs real fit results, and collecting them comes next.",
+    // Fit accuracy isn't measured yet: that stays in plain view, never only in a folded part.
+    lead: "KBT fits into a brand's own store and takes on its look. Each new brand also brings real fit results, which will show how accurate the sizes are.",
     items: [
       {
         status: "built",
         title: "Shopify app",
-        text: "works on our demo store, now in Shopify's app review",
+        text: "puts “Find my size” in a brand's own store",
+      },
+      {
+        status: "built",
+        title: "Zid",
+        text: "the same button, built for the Saudi store platform",
       },
       {
         status: "built",
         title: "“How did it fit?”",
-        text: "asked after purchase, off until a brand turns it on",
+        text: "a question after purchase that each brand can turn on",
+      },
+      {
+        status: "planned",
+        title: "Salla",
+        text: "the next store platform, with the same button",
       },
       {
         status: "planned",
@@ -1005,33 +1005,18 @@ export const kbtCase: CaseBase & {
       },
     ],
   },
-  // The Shopify app on KBT's own demo store (a fictional label, nothing for sale); the result is the
-  // widget's built-in example, labelled "not a real shopper" on screen.
+  // Three made-up stores.
   widget: {
-    caption: "Our demo store, a fictional label. The result is a built-in example, not a real shopper.",
-    shots: [
-      {
-        src: "/kbt/widget-store.webp",
-        alt: "A product page in KBT's demo Shopify store, with a Find my size button under the size picker",
-        width: 364,
-        height: 630,
-      },
-      {
-        src: "/kbt/widget-intro.webp",
-        alt: "The fit window's first screen: scan with your phone, or skip the scan and see an example",
-        width: 368,
-        height: 637,
-      },
-      {
-        src: "/kbt/widget-result.webp",
-        alt: "An example result in the fit window: size M, with a 3D figure marking the chest and neck as good fits",
-        width: 750,
-        height: 1297,
-      },
-    ],
+    caption: "One tool, three sample stores: it takes on each store's colours, fonts and shapes.",
+    shot: {
+      src: "/kbt/three-stores.webp",
+      alt: "The same “Find your size” screen in three made-up stores: Fernhill in black and red, Calder Row in navy with rounded buttons, and Vetch in olive with a serif font",
+      width: 1600,
+      height: 1052,
+    },
   },
   stack: "Next.js · TypeScript · PostgreSQL · Prisma · Bodygram · Shopify · WebAuthn · k6 · AWS",
-  stackNote: "In the Hajruss launch, KBT keeps no scan images or body measurements, only anonymous scan events.",
+  stackNote: "In the Hajruss launch, KBT kept no scan images or body measurements, only anonymous scan events.",
   next: { label: "Fiddlie", href: "/fiddlie" },
-  live: { label: "Try the Hajruss launch", href: liveKbtUrl },
+  live: kbtLive,
 };

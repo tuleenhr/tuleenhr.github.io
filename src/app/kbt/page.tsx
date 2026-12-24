@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Bullets, Caption, CaseRow, CaseStudyLayout, H3, Lead, More, PROSE, Rich, WorkedExample, caseTones } from "@/components/case/CaseStudy";
+import { PhoneClip } from "@/components/case/ClipPlayer";
 import { FlowDiagram } from "@/components/case/FlowDiagram";
 import { Zoomable } from "@/components/case/Zoomable";
-import { PhoneFrame } from "@/components/PhoneFrame";
 import { QrCode } from "@/components/QrCode";
 import { caseStudyLabels as L, kbtCase as study, type Img } from "@/content";
 
@@ -17,16 +17,20 @@ export const metadata: Metadata = {
 const tone = caseTones.kbt;
 const H = study.headings;
 
-/** A phone screenshot that opens full screen. Loaded eagerly, so it's never blank in a sticky column. */
-function Phone({ shot, sizes, small = false, high = false }: { shot: Img; sizes: string; small?: boolean; high?: boolean }) {
+/** A picture of phones, frames included, on a transparent background; it opens full screen. */
+function Shot({ shot, sizes, high = false }: { shot: Img; sizes: string; high?: boolean }) {
   return (
-    <Zoomable src={shot.src} alt={shot.alt} width={shot.width} compact={small}>
-      <PhoneFrame
-        className={small ? "rounded-[22px] p-[5px]" : "rounded-[34px] p-[7px]"}
-        screenStyle={{ aspectRatio: `${shot.width} / ${shot.height}`, borderRadius: small ? 17 : 27 }}
-      >
-        <Image src={shot.src} alt="" fill sizes={sizes} loading="eager" fetchPriority={high ? "high" : "auto"} className="object-cover object-top" />
-      </PhoneFrame>
+    <Zoomable src={shot.src} alt={shot.alt} width={shot.width} compact>
+      <Image
+        src={shot.src}
+        alt=""
+        width={shot.width}
+        height={shot.height}
+        sizes={sizes}
+        loading="eager"
+        fetchPriority={high ? "high" : "auto"}
+        className="h-auto w-full bg-transparent drop-shadow-[0_18px_22px_rgb(43_30_80/0.22)]"
+      />
     </Zoomable>
   );
 }
@@ -37,26 +41,57 @@ export default function KbtPage() {
       study={study}
       tone={tone}
       heroAction={
-        // KBT is a phone product: desktop visitors get a QR code beside the link (hidden below 768px).
-        <div className="flex items-center gap-6">
-          <ButtonLink href={study.live.href} variant="primary" newTab track="kbt-live">
-            {study.live.label} <span aria-hidden="true" className="btn-arrow-ne">↗</span>
-            <span className="sr-only">(opens in a new tab)</span>
-          </ButtonLink>
-          <QrCode url={study.live.href} caption={L.qr} row captionClassName="text-stage-ink" />
-        </div>
+        // Only while there's something public to try. KBT is a phone product: desktop visitors also get a
+        // QR code beside the link (hidden below 768px).
+        study.live && (
+          <div className="flex items-center gap-6">
+            <ButtonLink href={study.live.href} variant="primary" newTab track="kbt-live">
+              {study.live.label} <span aria-hidden="true" className="btn-arrow-ne">↗</span>
+              <span className="sr-only">(opens in a new tab)</span>
+            </ButtonLink>
+            <QrCode url={study.live.href} caption={L.qr} row captionClassName="text-stage-ink" />
+          </div>
+        )
       }
       heroVisual={
-        <figure>
-          <div className="grid max-w-[380px] grid-cols-2 gap-4 sm:gap-5">
-            {study.hero.shots.map((s, i) => (
-              <Phone key={s.src} shot={s} sizes="(min-width: 1024px) 180px, 45vw" high={i === 1} />
-            ))}
-          </div>
-          <figcaption className="mt-3 text-[15px] leading-snug text-stage-ink">{study.hero.caption}</figcaption>
-        </figure>
+        <div className="grid max-w-[400px] grid-cols-2 items-start gap-4 sm:gap-5">
+          <PhoneClip
+            clip={study.hero.clip}
+            name={study.hero.clipName}
+            caption={<p className="text-[13.5px] leading-snug text-stage-ink sm:text-[14.5px]">{study.hero.caption}</p>}
+          />
+          <Shot shot={study.hero.shot} sizes="(min-width: 1024px) 190px, 45vw" high />
+        </div>
       }
     >
+      <CaseRow
+        id="tool-title"
+        title={H.tool}
+        wide
+        visual={
+          // Three across from 640px; on phones a row you swipe, so it stays one screen tall.
+          <ul className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible sm:px-0 sm:pb-0 lg:gap-16">
+            {study.tool.loops.map((l) => (
+              <li key={l.title} className="w-[66%] shrink-0 snap-center sm:w-full">
+                <PhoneClip
+                  clip={l.clip}
+                  name={l.title}
+                  className="mx-auto max-w-[270px]"
+                  caption={
+                    <p className="text-[15.5px] leading-snug text-fg">
+                      <strong className="block font-bold">{l.title}</strong>
+                      {l.text}
+                    </p>
+                  }
+                />
+              </li>
+            ))}
+          </ul>
+        }
+      >
+        <Lead>{study.tool.lead}</Lead>
+      </CaseRow>
+
       <CaseRow
         id="rebuilt-title"
         title={H.rebuilt}
@@ -99,15 +134,8 @@ export default function KbtPage() {
         id="going-title"
         title={H.going}
         visual={
-          // The Shopify app on the demo store: three screens in one row, then the caption.
-          <figure className="max-w-[480px]">
-            <ul className="grid grid-cols-3 gap-3 sm:gap-4">
-              {study.widget.shots.map((s) => (
-                <li key={s.src}>
-                  <Phone shot={s} sizes="(min-width: 640px) 150px, 30vw" small />
-                </li>
-              ))}
-            </ul>
+          <figure className="max-w-[560px]">
+            <Shot shot={study.widget.shot} sizes="(min-width: 1024px) 520px, 90vw" />
             <Caption>{study.widget.caption}</Caption>
           </figure>
         }

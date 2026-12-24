@@ -232,9 +232,6 @@ section[id],
   /* "Looking for…": the green dot breathes. */
   @keyframes live-pulse { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(2.8); } }
   .live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: var(--color-go); animation: live-pulse 2s ease-out infinite; }
-  /* The KBT fit card straightens up when you point at it. */
-  .fit-card { transition: rotate 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); }
-  .fit-card:hover { rotate: 0deg; }
 
   /* Respawn: a short glow on the HUD when a level is reached. */
   @keyframes respawn-levelup {
@@ -296,18 +293,6 @@ section[id],
 }
 @media (prefers-reduced-motion: reduce) {
   .route-pulse { display: none; }
-}
-
-/* Hero fit figure: labels fade in when the size changes. */
-@keyframes fit-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.fit-fade {
-  animation: fit-fade 150ms ease-out;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fit-fade { animation: none; }
 }
 
 /* Image fallbacks: while an image loads, or if it fails, it shows a calm block in the site's palette,
